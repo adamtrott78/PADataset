@@ -218,6 +218,12 @@ def osr_completed_cells():
             done=readj(od/"osr_complete.json")
             if not done or done.get("status")!="SUCCESS":
                 continue
+            pair=str(done.get("canonical_pair") or "")
+            ps=done.get("partition_seed")
+            ts=done.get("training_seed")
+            if pair in PAIRS and ps is not None and ts is not None:
+                cells.add((pair,int(ps),int(ts)))
+                continue
             rn=str(done.get("run_name",od.name))
             m=re.search(r"_(PA\d+)_(PA\d+)_p(\d+)_t(\d+)$",rn)
             if not m:
@@ -269,7 +275,14 @@ def render():
                 if cell[0] in PAIRS and (cell[1],cell[2]) in CONDS:
                     bycell[cell]="SUCCESS"
             completed_durations=[float(r["elapsed"] or 0) for r in display_rows if r["status"]=="SUCCESS" and float(r["elapsed"] or 0)>0]
-            g=gpu(); frame=[B+"MTH602 FINAL ROBUSTNESS — LOCAL PIPELINE"+RESET,DIM+"Source: HOST LOCAL ONLY | GitHub/REST/GraphQL calls per refresh: 0 | Ctrl+C detaches"+RESET]
+            g=gpu()
+            unresolved=[(pair,p,t) for pair in PAIRS for p,t in TRAINING_CONDS if bycell.get((pair,p,t)) not in {"SUCCESS","REUSED","RUNNING"}]
+            busy_gpus=sum(1 for x in g if len(x)>=4 and str(x[3]).isdigit() and int(x[3])>=50)
+            inferred_active_cell=None
+            if not any(r["status"]=="RUNNING" for r in display_rows) and len(unresolved)==1 and busy_gpus==1:
+                inferred_active_cell=unresolved[0]
+                bycell[inferred_active_cell]="RUNNING"
+            frame=[B+"MTH602 FINAL ROBUSTNESS — LOCAL PIPELINE"+RESET,DIM+"Source: HOST LOCAL ONLY | GitHub/REST/GraphQL calls per refresh: 0 | Ctrl+C detaches"+RESET]
             if g:
                 frame.append("   ".join(f"GPU{x[0]} {x[1]}/{x[2]} MiB {x[3]}%" for x in g))
             ctl=controller_liveness()
@@ -283,6 +296,9 @@ def render():
             frame.append(B+f"{'CELL':<22} {'STATE':<8} {'EPOCH':>7} {'MAC-F1':>8} {'MIN-F1':>8} {'ELAPSED':>9} {'ETA':>9} {'FINISH':>7} {'OSR':>8}"+RESET)
             frame.append("-"*98)
             active=[r for r in display_rows if r["status"]=="RUNNING"]; terminal=sorted([r for r in display_rows if r["status"]!="RUNNING"],key=lambda x:x["rn"])[-12:]
+            if inferred_active_cell is not None:
+                pair,p,t=inferred_active_cell
+                active.append({"rn":"inferred-host-gpu-active","pair":pair,"p":p,"t":t,"status":"RUNNING","epoch":None,"epochs":None,"macro":None,"minf":None,"elapsed":None,"eta":None,"osr":"-"})
             for r in active+terminal:
                 ep="-" if not r["epoch"] else f"{int(r['epoch'])}/{int(r['epochs'] or 0)}"
                 frame.append(f"{r['pair']} p{r['p']}t{r['t']:<11} {r['status']:<8} {ep:>7} {metric(r['macro']):>8} {metric(r['minf']):>8} {fmt(r['elapsed']):>9} {fmt(r['eta']):>9} {finish_text(r['eta']):>7} {r['osr']:>8}")
