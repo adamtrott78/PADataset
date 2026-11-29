@@ -24,10 +24,52 @@ def home():
     if os.geteuid()==0 and os.environ.get("SUDO_USER"): return Path(pwd.getpwnam(os.environ["SUDO_USER"]).pw_dir)
     return Path.home()
 ROOT=home()/".cache/workspace-control/mth602-robustness-pipeline"
+REPO_ROOT=Path(__file__).resolve().parents[1]
+TRAINING_CONDS=[(1,0),(2,0),(3,0),(4,0),(0,1)]
 
 def readj(p):
     try:return json.loads(Path(p).read_text())
     except Exception:return None
+
+def declared_reuse_cells():
+    cells=set()
+    plan=readj(REPO_ROOT/"manifests/mth602_final_robustness_reduced_v1.json") or {}
+    pairs=list(plan.get("canonical_pairs") or PAIRS)
+    if int(plan.get("reuse_p00t00_backbones",0) or 0)>0:
+        cells.update((str(pair),0,0) for pair in pairs)
+    for pair in plan.get("already_completed_p00t01",[]) or []:
+        cells.add((str(pair),0,1))
+
+    admission=readj(REPO_ROOT/"manifests/mth602_final_robustness_reduced_admission_v1.json") or {}
+    reused=(admission.get("reused_canonical_p00t00") or {})
+    if reused.get("retrain") is False:
+        cells.update((str(pair),0,0) for pair in admission.get("canonical_pairs",pairs))
+    for item in admission.get("excluded_existing",[]) or []:
+        try:
+            cells.add((
+                str(item["canonical_pair"]),
+                int(item["partition_seed"]),
+                int(item["training_seed"]),
+            ))
+        except Exception:
+            continue
+    return cells
+
+def campaign_display_rows(rows):
+    """Prefer final-run observations, but fill missing cells from accepted earlier/pilot rows."""
+    selected={}
+    for r in rows:
+        key=(r["pair"],int(r["p"]),int(r["t"]))
+        if key[0] not in PAIRS or (key[1],key[2]) not in CONDS:
+            continue
+        if r["rn"].startswith("mth602_final_robust_"):
+            selected[key]=r
+    for r in rows:
+        key=(r["pair"],int(r["p"]),int(r["t"]))
+        if key[0] not in PAIRS or (key[1],key[2]) not in CONDS:
+            continue
+        selected.setdefault(key,r)
+    return list(selected.values())
 
 def fmt(sec):
     if sec is None:return "-"
@@ -120,7 +162,7 @@ def identity_from_cfg(cfg):
     return rr.get("canonical_pair"),int(rr.get("partition_seed",0)),int(rr.get("training_seed",0))
 
 def glyph(status):
-    return {"SUCCESS":GREEN+"✓"+RESET,"RUNNING":YELLOW+"▶"+RESET,"ERROR":RED+"×"+RESET,"OSR":CYAN+"O"+RESET}.get(status,DIM+"·"+RESET)
+    return {"SUCCESS":GREEN+"✓"+RESET,"RUNNING":YELLOW+"▶"+RESET,"ERROR":RED+"×"+RESET,"OSR":CYAN+"O"+RESET,"REUSED":CYAN+"R"+RESET}.get(status,DIM+"·"+RESET)
 
 def osr_results(final_only=False):
     directions=[]
@@ -164,6 +206,25 @@ def osr_results(final_only=False):
     directions.sort(key=lambda x:(x["mtime"],x["run_name"],x["target"],x["surrogate"]),reverse=True)
     return directions,method_values
 
+def osr_completed_cells():
+    cells=set()
+    osr_root=ROOT/"osr"
+    if not osr_root.is_dir():
+        return cells
+    for pat in ("mth602_robust_*","mth602_final_robust_*"):
+        for od in osr_root.glob(pat):
+            done=readj(od/"osr_complete.json")
+            if not done or done.get("status")!="SUCCESS":
+                continue
+            rn=str(done.get("run_name",od.name))
+            m=re.search(r"_(PA\d+)_(PA\d+)_p(\d+)_t(\d+)$",rn)
+            if not m:
+                continue
+            pa,pb,ps,ts=m.groups()
+            pair="-".join(sorted((pa,pb),key=lambda z:int(z[2:])))
+            cells.add((pair,int(ps),int(ts)))
+    return cells
+
 def mean_metric(vals):
     return metric(statistics.mean(vals)) if vals else "-"
 
@@ -197,8 +258,12 @@ def render():
                 osrstate="SUCCESS" if osrdone else ("RUNNING" if any((od/f).exists() for f in ["progress_PA1_from_PA2.json"]) else "-")
                 rows.append({"rn":rn,"pair":pair,"p":ps,"t":ts,"status":st,"epoch":epoch,"epochs":epochs,"macro":macro if macro is not None else best_macro,"minf":minf if minf is not None else best_min,"elapsed":elapsed,"eta":eta,"osr":osrstate})
             final_rows=[r for r in rows if r["rn"].startswith("mth602_final_robust_")]
-            display_rows=final_rows if final_rows else rows
-            bycell={(r["pair"],r["p"],r["t"]):r["status"] for r in display_rows}
+            display_rows=campaign_display_rows(rows)
+            bycell={cell:"REUSED" for cell in declared_reuse_cells()}
+            bycell.update({(r["pair"],r["p"],r["t"]):r["status"] for r in display_rows})
+            for cell in osr_completed_cells():
+                if cell[0] in PAIRS and (cell[1],cell[2]) in CONDS:
+                    bycell[cell]="SUCCESS"
             completed_durations=[float(r["elapsed"] or 0) for r in display_rows if r["status"]=="SUCCESS" and float(r["elapsed"] or 0)>0]
             g=gpu(); frame=[B+"MTH602 FINAL ROBUSTNESS — LOCAL PIPELINE"+RESET,DIM+"Source: HOST LOCAL ONLY | GitHub/REST/GraphQL calls per refresh: 0 | Ctrl+C detaches"+RESET]
             if g:
@@ -207,7 +272,7 @@ def render():
             if ctl:
                 frame.append("   ".join(f"{x['lane']} CTRL {x['state']} pid={x['pid']} restarts={x['restarts']}" for x in ctl))
             frame.append("")
-            frame.append(B+"SEED GRID  (✓ success, ▶ running, · not observed)"+RESET)
+            frame.append(B+"SEED GRID  (✓ success, ▶ running, R reused, · not observed)"+RESET)
             frame.append(f"{'PAIR':<9} "+" ".join(f"p{p}t{t}" for p,t in CONDS))
             for pair in PAIRS:frame.append(f"{pair:<9} "+"   ".join(glyph(bycell.get((pair,p,t),"WAITING")) for p,t in CONDS))
             frame.append("")
@@ -218,7 +283,7 @@ def render():
                 ep="-" if not r["epoch"] else f"{int(r['epoch'])}/{int(r['epochs'] or 0)}"
                 frame.append(f"{r['pair']} p{r['p']}t{r['t']:<11} {r['status']:<8} {ep:>7} {metric(r['macro']):>8} {metric(r['minf']):>8} {fmt(r['elapsed']):>9} {fmt(r['eta']):>9} {finish_text(r['eta']):>7} {r['osr']:>8}")
             total=50
-            done=sum(1 for r in display_rows if r["status"]=="SUCCESS" and r["t"] in (0,1))
+            done=sum(1 for pair in PAIRS for p,t in TRAINING_CONDS if bycell.get((pair,p,t)) in {"SUCCESS","REUSED"})
             med=statistics.median([x for x in completed_durations if x>0]) if any(x>0 for x in completed_durations) else None
             active_frac=0.0
             for r in active:
@@ -229,7 +294,7 @@ def render():
             frame.append("-"*98)
             frame.append(f"TRAINING {done}/{total} + active={active_frac:.2f}  completion≈{progress*100:5.1f}%  median completed={fmt(med)}  campaign ETA={fmt(overall_eta)}  projected finish={finish_text(overall_eta)}")
 
-            osrdirs,osrvals=osr_results(final_only=bool(final_rows))
+            osrdirs,osrvals=osr_results(final_only=False)
             completed_dirs=len(osrdirs)
             if completed_dirs:
                 frame.append("")
