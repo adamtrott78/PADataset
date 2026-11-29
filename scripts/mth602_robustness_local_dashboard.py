@@ -55,8 +55,9 @@ def declared_reuse_cells():
             continue
     return cells
 
-def campaign_display_rows(rows):
-    """Prefer final-run observations, but fill missing cells from accepted earlier/pilot rows."""
+def campaign_display_rows(rows,accepted_legacy_cells=None):
+    """Prefer final-run observations; use earlier/pilot rows only when separately accepted."""
+    accepted=set(accepted_legacy_cells or ())
     selected={}
     for r in rows:
         key=(r["pair"],int(r["p"]),int(r["t"]))
@@ -68,7 +69,8 @@ def campaign_display_rows(rows):
         key=(r["pair"],int(r["p"]),int(r["t"]))
         if key[0] not in PAIRS or (key[1],key[2]) not in CONDS:
             continue
-        selected.setdefault(key,r)
+        if key in accepted:
+            selected.setdefault(key,r)
     return list(selected.values())
 
 def fmt(sec):
@@ -258,10 +260,12 @@ def render():
                 osrstate="SUCCESS" if osrdone else ("RUNNING" if any((od/f).exists() for f in ["progress_PA1_from_PA2.json"]) else "-")
                 rows.append({"rn":rn,"pair":pair,"p":ps,"t":ts,"status":st,"epoch":epoch,"epochs":epochs,"macro":macro if macro is not None else best_macro,"minf":minf if minf is not None else best_min,"elapsed":elapsed,"eta":eta,"osr":osrstate})
             final_rows=[r for r in rows if r["rn"].startswith("mth602_final_robust_")]
-            display_rows=campaign_display_rows(rows)
-            bycell={cell:"REUSED" for cell in declared_reuse_cells()}
+            osr_done_cells=osr_completed_cells()
+            reuse_cells=declared_reuse_cells()
+            display_rows=campaign_display_rows(rows,reuse_cells|osr_done_cells)
+            bycell={cell:"REUSED" for cell in reuse_cells}
             bycell.update({(r["pair"],r["p"],r["t"]):r["status"] for r in display_rows})
-            for cell in osr_completed_cells():
+            for cell in osr_done_cells:
                 if cell[0] in PAIRS and (cell[1],cell[2]) in CONDS:
                     bycell[cell]="SUCCESS"
             completed_durations=[float(r["elapsed"] or 0) for r in display_rows if r["status"]=="SUCCESS" and float(r["elapsed"] or 0)>0]
