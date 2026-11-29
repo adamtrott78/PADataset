@@ -30,7 +30,8 @@ def test_dashboard_merges_accepted_earlier_rows_and_declares_reuse():
         {"rn":"mth602_robust_PA1_PA2_p01_t00","pair":"PA1-PA2","p":1,"t":0,"status":"SUCCESS"},
         {"rn":"mth602_final_robust_PA1_PA2_p03_t00","pair":"PA1-PA2","p":3,"t":0,"status":"SUCCESS"},
     ]
-    merged={(r["pair"],r["p"],r["t"]):r for r in m.campaign_display_rows(rows)}
+    accepted={("PA1-PA2",1,0)}
+    merged={(r["pair"],r["p"],r["t"]):r for r in m.campaign_display_rows(rows,accepted)}
     assert ("PA1-PA2",1,0) in merged
     assert ("PA1-PA2",3,0) in merged
 
