@@ -1,0 +1,20 @@
+{
+  "schema": "padataset.l2o-directional-eval-request.v1",
+  "policy_id": "l2o_dqnguard_track_a_frozen_v1",
+  "canonical_matrix": "manifests/l2o_canonical_backbone_matrix_v1.json",
+  "evaluation_policy": "manifests/l2o_directional_eval_policy_v1.json",
+  "canonical_key": "PA3-PA8",
+  "artifact_id": 15324384386,
+  "artifact_digest": "sha256:e5f6dbe676fd9de49784a21ff46f628e8d232954adf17fae022d3dab507ce579",
+  "evaluation_target": "PA3",
+  "evaluation_surrogate": "PA8",
+  "checkpoint": "best_model",
+  "target_labels_used_for_tuning": false,
+  "status": "READY_FOR_BOUNDED_EVALUATOR",
+  "analysis_mode": "selector_geometry_pair_v1",
+  "diagnostic_role": "MTH602_FINAL_ROBUSTNESS_P02_T00_RULE_BC_NO_SELECTION_FEEDBACK",
+  "partition_seed": 2,
+  "training_seed": 0,
+  "dqn_seed": 42,
+  "final_science_eligible": true
+}
