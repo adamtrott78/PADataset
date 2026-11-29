@@ -39,3 +39,18 @@ def test_dashboard_merges_accepted_earlier_rows_and_declares_reuse():
     assert ("PA1-PA2",0,0) in reused
     assert ("PA1-PA2",0,1) in reused
     assert ("PA1-PA3",0,1) in reused
+
+
+def test_osr_completed_cells_prefers_completion_metadata(tmp_path, monkeypatch):
+    import importlib.util, json
+    p=ROOT/"scripts/mth602_robustness_local_dashboard.py"
+    spec=importlib.util.spec_from_file_location("mth602_dashboard_completion_meta",p)
+    m=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    monkeypatch.setattr(m,"ROOT",tmp_path)
+    od=tmp_path/"osr"/"legacy-name-that-does-not-encode-cell"
+    od.mkdir(parents=True)
+    (od/"osr_complete.json").write_text(json.dumps({
+        "status":"SUCCESS","canonical_pair":"PA1-PA2","partition_seed":2,"training_seed":0
+    }))
+    assert ("PA1-PA2",2,0) in m.osr_completed_cells()
