@@ -2,8 +2,8 @@
 
 **Task:** `mth602-final-multisurrogate-dqnguard-v1`  
 **Status:** IN_PROGRESS  
-**Current phase:** Phase 11 — manuscript blueprint / page architecture  
-**Immediate next action:** **build MANUSCRIPT_BLUEPRINT.md from the frozen synthesis**
+**Current phase:** Phase 12 — journal manuscript construction  
+**Immediate next action:** **source setup, then evidence-heavy drafting: Methodology -> Experimental Design -> Results -> Discussion**
 
 This file is deliberately concise. The full production authority is `PAPER_PRODUCTION_CHECKLIST.md`.
 
@@ -223,23 +223,36 @@ Key frozen synthesis decisions:
 
 No additional exemplar is currently justified.
 
-## Immediate next action — Phase 11 blueprint
+## Phase 11 status — COMPLETE
 
-Create `MANUSCRIPT_BLUEPRINT.md` and freeze:
-- working title;
-- 3–5 sentence core narrative;
-- contribution list;
-- section order;
-- page/column budget;
-- F1–F8 / T1–T4 placement;
-- main-text versus secondary visuals;
-- MILCOM disclosure/evidence-partition location;
-- RQ placement;
-- prerequisites before equations/figures;
-- Discussion questions;
-- limitations list.
+The frozen manuscript architecture is:
+`MANUSCRIPT_BLUEPRINT.md`
 
-Only after that should broad manuscript drafting begin.
+Key frozen decisions:
+- working title: **DQNGuard: Robust Target-Blind Surrogate Selection for Open-World RF Preliminary-Action Detection**;
+- four RQs;
+- explicit MILCOM-to-journal extension disclosure;
+- approximately 11.3–11.6-page working composition target including references;
+- main Results sequence: F1 -> F2/F3/T1 -> F4/T2 -> F5 -> F6 -> F7;
+- F8/T3/T4 are page-pressure candidates;
+- real Discussion with ten predefined questions;
+- ten-item limitations list frozen before prose drafting.
+
+## Immediate next action — Phase 12 manuscript construction
+
+1. create/verify the IEEE journal LaTeX source root without modifying the MILCOM source;
+2. reuse inherited MILCOM material only where scientific truth is unchanged;
+3. wire the generated journal figures/tables;
+4. establish bibliography/build environment;
+5. draft evidence-heavy sections first:
+   - Methodology additions;
+   - Experimental Design;
+   - Results RQ1–RQ4;
+   - Discussion / Limitations;
+6. draft Related Work / Introduction / Conclusion next;
+7. write Abstract last.
+
+Scientific experimentation remains frozen unless drafting exposes a genuine evidence gap.
 
 ## Paper-production doctrine that must survive handoff
 

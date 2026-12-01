@@ -1,5 +1,7 @@
 # Journal manuscript adaptation plan
 
+> **Status note:** Phase 10 synthesis and Phase 11 blueprint are complete. For section order, page budget, RQ structure, visual placement, conference-extension disclosure, and limitations, `MANUSCRIPT_BLUEPRINT.md` now governs this plan.
+
 ## Principle
 
 Do not rewrite the MILCOM paper from scratch.

@@ -485,23 +485,23 @@ Create one synthesized rule set covering:
 
 ---
 
-# 11. Manuscript blueprint / page architecture — PENDING
+# 11. Manuscript blueprint / page architecture — COMPLETE
 
 Only after Phase 10.
 
-- [ ] Decide final working article title.
-- [ ] Freeze core journal narrative in 3–5 sentences.
-- [ ] Freeze contribution list.
-- [ ] Freeze section order.
-- [ ] Build approximate page/column budget from actual journal exemplars.
-- [ ] Assign F1–F8 / T1–T4 to sections.
-- [ ] Decide which visuals are main-text vs optional/appendix/supplement candidates.
-- [ ] Decide where historical MILCOM results are introduced.
-- [ ] Decide conference-extension disclosure language.
-- [ ] Decide whether explicit RQ1/RQ2/etc. improves readability.
-- [ ] Define what the reader must know before each equation/figure.
-- [ ] Define Discussion questions.
-- [ ] Define limitations list before prose drafting.
+- [x] Decide final working article title.
+- [x] Freeze core journal narrative in 3–5 sentences.
+- [x] Freeze contribution list.
+- [x] Freeze section order.
+- [x] Build approximate page/column budget from actual journal exemplars.
+- [x] Assign F1–F8 / T1–T4 to sections.
+- [x] Decide which visuals are main-text vs optional/appendix/supplement candidates.
+- [x] Decide where historical MILCOM results are introduced.
+- [x] Decide conference-extension disclosure language.
+- [x] Decide whether explicit RQ1/RQ2/etc. improves readability.
+- [x] Define what the reader must know before each equation/figure.
+- [x] Define Discussion questions.
+- [x] Define limitations list before prose drafting.
 
 ### Working page target
 
@@ -510,7 +510,7 @@ Only after Phase 10.
 - Do **not** treat 12 pages as an official IoT-J hard limit.
 - Do not prematurely compress to an assumed journal billing threshold before the science/story is stable.
 
-**Output:** `MANUSCRIPT_BLUEPRINT.md`
+**Output:** `MANUSCRIPT_BLUEPRINT.md` — COMPLETE.
 
 ---
 

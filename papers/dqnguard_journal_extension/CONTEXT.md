@@ -65,8 +65,8 @@ Current phase:
 - priority three-view exemplar ingestion is complete for Exemplars 1–6;
 - Phase 9 cross-paper completion audit is complete;
 - Phase 10 journal-specific heuristic synthesis is complete at `reference_notes/JOURNAL_COMPOSITION_HEURISTICS.md`;
-- next: Phase 11 manuscript blueprint/page architecture;
-- broad drafting remains gated on completion of that blueprint.
+- Phase 11 manuscript blueprint/page architecture is complete at `MANUSCRIPT_BLUEPRINT.md`;
+- next: Phase 12 journal manuscript construction, beginning with source setup and evidence-heavy sections.
 
 Authoritative phase/status:
 - `PAPER_PRODUCTION_CHECKLIST.md`
