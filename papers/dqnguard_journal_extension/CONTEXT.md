@@ -62,9 +62,11 @@ Completed:
 - journal exemplar strategy / registry / search log setup.
 
 Current phase:
-- **priority three-view exemplar ingestion is complete for Exemplars 1–6**;
-- next: Phase 9 cross-paper completion check and Phase 10 journal-specific heuristic synthesis;
-- after synthesis: manuscript blueprint/page architecture, then drafting.
+- priority three-view exemplar ingestion is complete for Exemplars 1–6;
+- Phase 9 cross-paper completion audit is complete;
+- Phase 10 journal-specific heuristic synthesis is complete at `reference_notes/JOURNAL_COMPOSITION_HEURISTICS.md`;
+- next: Phase 11 manuscript blueprint/page architecture;
+- broad drafting remains gated on completion of that blueprint.
 
 Authoritative phase/status:
 - `PAPER_PRODUCTION_CHECKLIST.md`

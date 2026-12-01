@@ -2,8 +2,8 @@
 
 **Task:** `mth602-final-multisurrogate-dqnguard-v1`  
 **Status:** IN_PROGRESS  
-**Current phase:** Phase 9/10 transition — exemplar set complete; synthesis next  
-**Immediate next action:** **cross-paper completion check, then JOURNAL_COMPOSITION_HEURISTICS.md synthesis**
+**Current phase:** Phase 11 — manuscript blueprint / page architecture  
+**Immediate next action:** **build MANUSCRIPT_BLUEPRINT.md from the frozen synthesis**
 
 This file is deliberately concise. The full production authority is `PAPER_PRODUCTION_CHECKLIST.md`.
 
@@ -204,18 +204,42 @@ Do not emulate:
 - limited replication/uncertainty emphasis relative to our six-rep study;
 - re-deriving inherited machinery at excessive length.
 
-## Immediate next action — Phase 9/10 synthesis
+## Phase 9/10 status — COMPLETE
 
-All six priority exemplars have complete three-view verification and individual exemplar cards.
+All six priority exemplar cards passed the cross-paper completion audit.
 
-Do next:
+The synthesized journal-specific rule set is now:
+`reference_notes/JOURNAL_COMPOSITION_HEURISTICS.md`
 
-1. perform the Phase 9 cross-paper individual-analysis completion check;
-2. synthesize repeated and paper-specific lessons into `reference_notes/JOURNAL_COMPOSITION_HEURISTICS.md`;
-3. only after that, build the manuscript blueprint/page architecture;
-4. only then begin broad manuscript drafting.
+Key frozen synthesis decisions:
+- explicit conference-paper -> journal-extension boundary in the Introduction;
+- four compact RQs controlling Results;
+- 10–12-page working budget with Results as the largest body section;
+- inherited MILCOM machinery compressed;
+- KR kept visible beside unknown-detection gains;
+- F1–F7 prioritized for main-text argument; F8/T3/T4 are page-pressure candidates;
+- real Discussion with concrete residual failures and scope limits;
+- diagnostic oracles labeled non-deployable everywhere.
 
-Do not add more exemplars merely to enlarge the library. Add another paper only if synthesis exposes a named communication gap.
+No additional exemplar is currently justified.
+
+## Immediate next action — Phase 11 blueprint
+
+Create `MANUSCRIPT_BLUEPRINT.md` and freeze:
+- working title;
+- 3–5 sentence core narrative;
+- contribution list;
+- section order;
+- page/column budget;
+- F1–F8 / T1–T4 placement;
+- main-text versus secondary visuals;
+- MILCOM disclosure/evidence-partition location;
+- RQ placement;
+- prerequisites before equations/figures;
+- Discussion questions;
+- limitations list.
+
+Only after that should broad manuscript drafting begin.
 
 ## Paper-production doctrine that must survive handoff
 

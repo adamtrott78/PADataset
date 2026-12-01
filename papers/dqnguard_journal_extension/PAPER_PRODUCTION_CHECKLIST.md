@@ -399,91 +399,89 @@ For **each** priority exemplar:
 
 ---
 
-# 9. Individual exemplar analysis — PENDING
+# 9. Individual exemplar analysis — COMPLETE
 
 For every fully ingested paper, answer independently:
 
-- [ ] Why is this paper in the library?
-- [ ] Which specific manuscript section/artifact does it teach?
-- [ ] What does it do unusually well?
-- [ ] What is its rendered total length?
-- [ ] Approximately how much page area/space does each major section consume?
-- [ ] How does page 1 establish the problem and contribution?
-- [ ] How does it transition from prior work / prior feasibility to the new archival question?
-- [ ] How does it explain method inputs/outputs/assumptions?
-- [ ] How does it stage equations relative to prose/figures?
-- [ ] How many figures/tables appear and where?
-- [ ] What job does each major figure/table perform?
-- [ ] How does Results progress from aggregate metrics to conditions/mechanisms/failures?
-- [ ] How are negative results / failure regimes treated?
-- [ ] What does Discussion do that Results does not?
-- [ ] How are limitations stated?
-- [ ] How is reproducibility communicated?
-- [ ] What prose rhythms / paragraph structures improve readability?
-- [ ] What should be emulated?
-- [ ] What should **not** transfer?
-- [ ] What concrete transferable heuristics emerge?
-- [ ] Which heuristics are specific to this paper versus repeated across exemplars?
+- [x] Why is this paper in the library?
+- [x] Which specific manuscript section/artifact does it teach?
+- [x] What does it do unusually well?
+- [x] What is its rendered total length?
+- [x] Approximately how much page area/space does each major section consume?
+- [x] How does page 1 establish the problem and contribution?
+- [x] How does it transition from prior work / prior feasibility to the new archival question?
+- [x] How does it explain method inputs/outputs/assumptions?
+- [x] How does it stage equations relative to prose/figures?
+- [x] How many figures/tables appear and where?
+- [x] What job does each major figure/table perform?
+- [x] How does Results progress from aggregate metrics to conditions/mechanisms/failures?
+- [x] How are negative results / failure regimes treated?
+- [x] What does Discussion do that Results does not?
+- [x] How are limitations stated?
+- [x] How is reproducibility communicated?
+- [x] What prose rhythms / paragraph structures improve readability?
+- [x] What should be emulated?
+- [x] What should **not** transfer?
+- [x] What concrete transferable heuristics emerge?
+- [x] Which heuristics are specific to this paper versus repeated across exemplars?
 
 **Output per paper:** final exemplar card under `reference_notes/papers/<slug>/exemplar_card.md`.
 
 ---
 
-# 10. Journal heuristic synthesis — PENDING
+# 10. Journal heuristic synthesis — COMPLETE
 
 Do not draft broadly until this synthesis exists.
 
 Create one synthesized rule set covering:
 
 ## 10.1 Overall article architecture
-- [ ] Best conference->journal extension framing.
-- [ ] Best 10–12-page working manuscript pacing for the MTH602 draft.
-- [ ] What belongs early vs late.
-- [ ] Whether explicit research questions help this paper.
-- [ ] Related Work placement.
-- [ ] Discussion placement and function.
-- [ ] Reproducibility placement.
+- [x] Best conference->journal extension framing.
+- [x] Best 10–12-page working manuscript pacing for the MTH602 draft.
+- [x] What belongs early vs late.
+- [x] Whether explicit research questions help this paper.
+- [x] Related Work placement.
+- [x] Discussion placement and function.
+- [x] Reproducibility placement.
 
 ## 10.2 Section-specific heuristics
-- [ ] Abstract.
-- [ ] Introduction.
-- [ ] Background / Related Work.
-- [ ] Methodology.
-- [ ] Experimental Design.
-- [ ] Results.
-- [ ] Discussion / Limitations.
-- [ ] Conclusion / Future Work.
+- [x] Abstract.
+- [x] Introduction.
+- [x] Background / Related Work.
+- [x] Methodology.
+- [x] Experimental Design.
+- [x] Results.
+- [x] Discussion / Limitations.
+- [x] Conclusion / Future Work.
 
 ## 10.3 Visual heuristics
-- [ ] figure density;
-- [ ] table density;
-- [ ] single-column vs double-column roles;
-- [ ] caption length/style;
-- [ ] figure introduction order;
-- [ ] how much prose each visual needs;
-- [ ] how to sequence F1–F8 / T1–T4 without overwhelming the reader.
+- [x] figure density;
+- [x] table density;
+- [x] single-column vs double-column roles;
+- [x] caption length/style;
+- [x] figure introduction order;
+- [x] how much prose each visual needs;
+- [x] how to sequence F1–F8 / T1–T4 without overwhelming the reader.
 
 ## 10.4 Writing-style heuristics
-- [ ] paragraph purpose and length;
-- [ ] orientation sentences;
-- [ ] equation setup;
-- [ ] claim->evidence->interpretation pattern;
-- [ ] mechanism explanation;
-- [ ] transitions;
-- [ ] how much repetition is helpful vs wasteful in a journal article;
-- [ ] terminology discipline.
+- [x] paragraph purpose and length;
+- [x] orientation sentences;
+- [x] equation setup;
+- [x] claim->evidence->interpretation pattern;
+- [x] mechanism explanation;
+- [x] transitions;
+- [x] how much repetition is helpful vs wasteful in a journal article;
+- [x] terminology discipline.
 
 ## 10.5 Reviewer-proof heuristics
-- [ ] hostile-reviewer ambiguity traps.
-- [ ] low-effort-reviewer cognitive-load traps.
-- [ ] plain-language definitions required.
-- [ ] no-leakage explanation requirements.
-- [ ] deployable-vs-diagnostic oracle labels.
-- [ ] operating-point / known-rejection explanation.
+- [x] hostile-reviewer ambiguity traps.
+- [x] low-effort-reviewer cognitive-load traps.
+- [x] plain-language definitions required.
+- [x] no-leakage explanation requirements.
+- [x] deployable-vs-diagnostic oracle labels.
+- [x] operating-point / known-rejection explanation.
 
-**Output:** a journal-specific synthesized heuristic document.  
-Suggested path:
-`reference_notes/JOURNAL_COMPOSITION_HEURISTICS.md`
+**Output:** `reference_notes/JOURNAL_COMPOSITION_HEURISTICS.md` — COMPLETE.
 
 ---
 

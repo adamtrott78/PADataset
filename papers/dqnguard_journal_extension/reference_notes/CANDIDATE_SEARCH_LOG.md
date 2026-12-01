@@ -117,3 +117,21 @@ Important non-transfer lessons:
 - avoid absolute language such as "tamper-proof" or "100% effectiveness" when the stated attacker/evidence scope is narrower;
 - do not substitute estimated deployment cost for measured cost when a claim depends on it;
 - do not let proposed extensions blur into evaluated contributions.
+
+
+## Priority exemplar set synthesis decision
+
+Phase 9/10 completion review found no remaining named communication gap that justifies another priority exemplar before drafting.
+
+The six-paper set collectively covers:
+- conference-to-journal extension framing;
+- RF/open-set terminology and method density;
+- known-vs-unknown operating tradeoffs;
+- hard-condition and distribution-shift Results sequencing;
+- fixed-operating-point robustness/calibration/error analysis;
+- Discussion/limitations/deployment claim boundaries.
+
+Cross-paper rules are synthesized in:
+`reference_notes/JOURNAL_COMPOSITION_HEURISTICS.md`
+
+**Stop rule satisfied:** do not add another exemplar unless manuscript construction exposes a specific uncovered communication problem.
