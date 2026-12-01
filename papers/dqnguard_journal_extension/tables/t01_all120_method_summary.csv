@@ -1,0 +1,4 @@
+Method,uf1_mean,uf1_sd,kr_mean,kr_sd,osr_macro_f1_mean,osr_macro_f1_sd
+DQNGuard,0.6975,0.3056,0.0557,0.009,0.8037,0.1375
+DQN-IDS-style,0.3106,0.3477,0.1782,0.3042,0.5579,0.1449
+VarMax,0.7184,0.2099,0.1459,0.0289,0.7599,0.0867
