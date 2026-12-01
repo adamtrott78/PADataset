@@ -316,11 +316,13 @@ For **each** priority exemplar:
 - [ ] Inspect every page at readable scale, not only the contact sheet.
 
 ### 8.1 Watching Watts
-- [ ] exact PDF ingested into journal-local library.
-- [ ] all page PNGs verified.
-- [ ] MMD verified.
-- [x] initial analysis exists.
-- [ ] initial analysis upgraded to final exemplar card after three-view inspection.
+- [x] exact 14-page accepted-manuscript PDF version frozen and hash-verified.
+- [x] all 14 pages rendered and visually audited.
+- [x] Mathpix Markdown verified complete through references; linked figure crops present.
+- [x] verification manifest recorded.
+- [x] final exemplar card completed after PDF + page-render + Mathpix inspection.
+
+**Identity:** DOI `10.1109/JIOT.2026.3702795`; PDF SHA-256 `89607d8e5d38b69e43cabaecf4f4154bede205f982a37bf45c20db756402fc8a`.
 
 ### 8.2 RF few-shot open-set RFFI
 - [ ] PDF.
