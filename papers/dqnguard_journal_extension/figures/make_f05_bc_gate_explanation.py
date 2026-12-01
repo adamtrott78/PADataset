@@ -57,32 +57,23 @@ def main() -> None:
     ax.axvline(FINAL_REFIT_THRESHOLD, linestyle="--", linewidth=1.0)
     ax.axhline(0.0, linestyle=":", linewidth=0.9)
 
-    catastrophic = df.loc[
-        (df["target"].eq("PA2") & df["rep"].eq("p0t1"))
-        | (df["target"].eq("PA4") & df["rep"].eq("p0t1"))
-    ]
-    for row in catastrophic.itertuples(index=False):
-        ax.annotate(
-            f"{PA_NAME[row.target]} {row.rep}",
-            (row.b_margin, row.delta_c_minus_b_uf1),
-            xytext=(5, -12),
-            textcoords="offset points",
-            fontsize=7,
-        )
-
     ax.set_xlabel("Rule-B top1 − top2 score margin", fontsize=8)
     ax.set_ylabel("Unknown F1(C) − Unknown F1(B)", fontsize=8)
     ax.tick_params(labelsize=7.2)
     ax.legend(fontsize=7, ncol=3, frameon=False)
+
     ax.text(
         FINAL_REFIT_THRESHOLD,
-        ax.get_ylim()[1],
-        "  gate threshold",
-        va="top",
-        fontsize=7,
+        1.02,
+        "Gate threshold",
+        transform=ax.get_xaxis_transform(),
+        ha="center",
+        va="bottom",
+        fontsize=7.2,
+        clip_on=False,
     )
 
-    fig.tight_layout(pad=0.35)
+    fig.tight_layout(pad=0.5)
 
     pdf = OUTDIR / "f05_bc_gate_margin_vs_delta_uf1.pdf"
     png = OUTDIR / "f05_bc_gate_margin_vs_delta_uf1.png"
