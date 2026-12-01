@@ -1,5 +1,7 @@
 # DQNGuard journal extension context
 
+> **Resume authority:** before substantive work, read `PAPER_PRODUCTION_CHECKLIST.md` and resume from its first unchecked active phase. The checklist supersedes stale historical "next action" text in older notes.
+
 This workspace is the paper-production owner for the post-MILCOM DQNGuard robustness and target-blind surrogate-selection extension.
 
 Venue is currently expected to be an IEEE journal in the IoT/RF-security space; final venue/template details are intentionally not frozen here yet.
@@ -41,26 +43,28 @@ Synthetic/generated surrogate unknowns remain Future Work.
 
 ## Shared deliverables
 
-The same canonical data/figures should feed:
+The same canonical data/figures feed:
 
-1. MTH602 final presentation;
-2. MTH602 final paper/report;
-3. journal manuscript.
+1. MTH602 final report = the actual IEEE-style journal manuscript draft;
+2. MTH602 final presentation;
+3. eventual journal submission candidate.
 
-Do not manually re-enter numerical values in slides or LaTeX when a generated asset/table can be reused.
+Do not create a separate course-only scientific story. Do not manually re-enter numerical values when generated assets/tables can be reused.
 
-## Current next action
+## Current production state
 
-Generate **Figure 1 only** first:
+Completed:
+- scientific evidence freeze;
+- F1–F8 / T1–T4 shared evidence package;
+- MILCOM composition-method recovery;
+- transferable-heuristic workflow recovery;
+- hostile/low-effort-reader clarity doctrine recovery;
+- journal exemplar strategy / registry / search log setup.
 
-**DQNGuard six-rep averaged 20-cell Target--Surrogate U-F1 heatmap.**
+Current phase:
+- **full three-view ingestion and analysis of the six priority journal exemplars**, followed by journal-specific heuristic synthesis.
 
-Input:
-- `docs/experiments/multisurrogate_dqnguard/results/all_seed_l2o_cell_summary_v1.csv`
+Authoritative phase/status:
+- `PAPER_PRODUCTION_CHECKLIST.md`
 
-Figure order and output contract:
-- `FIGURE_PLAN.md`
-
-Data/provenance:
-- `DATA_REGISTRY.md`
-- `PAPER_EVIDENCE_MAP.md`
+Do not start broad manuscript drafting until the journal-specific heuristic synthesis is complete.
