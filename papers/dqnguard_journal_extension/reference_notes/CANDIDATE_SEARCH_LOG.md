@@ -17,7 +17,7 @@ Status vocabulary:
 | Paper | Venue/year | Length | Primary gap | Status |
 |---|---|---:|---|---|
 | Catching Hackers by Watching Watts: A Measurement Study of Power-Only Attack Detection on Consumer IoT Devices | IEEE IoT-J 2026 | 14 pp. | ROBUSTNESS_STUDY_MODEL; FAILURE_REGIME_MODEL; RESULTS_NARRATIVE_MODEL; DISCUSSION_LIMITATIONS_MODEL | INGEST_NEXT |
-| A Novel Radio Frequency Fingerprint Identification Scheme for Few-Shot Open-Set Recognition | IEEE IoT-J 2025 | 16 pp. | JOURNAL_VENUE_STYLE_MODEL; RF_OPEN_SET_MODEL; METHOD_EXPOSITION_MODEL; EXPERIMENT_DESIGN_MODEL | INGEST_NEXT |
+| A Novel Radio Frequency Fingerprint Identification Scheme for Few-Shot Open-Set Recognition | IEEE IoT-J 2025 | 16 pp. | JOURNAL_VENUE_STYLE_MODEL; RF_OPEN_SET_MODEL; METHOD_EXPOSITION_MODEL; EXPERIMENT_DESIGN_MODEL | ANALYZED |
 | Deep Q-Network-Based Open-Set Intrusion Detection Solution for Industrial Internet of Things | IEEE IoT-J 2024 | 15 pp. | DQN_OPEN_SET_MODEL; LONG_FORM_METHOD_EXPOSITION_MODEL; BASELINE_NARRATIVE_MODEL | INGEST_NEXT |
 | An Open-Set Supervised Anomaly Detection Method for Unauthorized Broadcasting Identification | IEEE IoT-J 2025 | 13 pp. | RF_OPEN_SET_MODEL; JOURNAL_VENUE_STYLE_MODEL; RESULTS_NARRATIVE_MODEL | INGEST_NEXT |
 | GRETEL: A Graph Attention Network for Low-SNR Spectrum Anomaly Detection in IoT Communications | IEEE IoT-J 2026 | 14 pp. | RF_ROBUSTNESS_MODEL; COMPUTATIONAL_ANALYSIS_MODEL; MULTI_FIGURE_RESULTS_NARRATIVE_MODEL | INGEST_NEXT |
