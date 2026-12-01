@@ -525,7 +525,7 @@ The MTH602 final report **is this manuscript**, not a separate school-only repor
 - [x] Reuse MILCOM source selectively where scientific truth is unchanged.
 - [x] Wire generated journal figures/tables.
 - [x] Establish references.bib.
-- [ ] Add prior-conference-paper disclosure as appropriate.
+- [x] Add prior-conference-paper disclosure as appropriate.
 - [ ] Confirm build environment.
 
 ## 12.2 Draft order — evidence-heavy sections first
@@ -585,32 +585,32 @@ The MTH602 final report **is this manuscript**, not a separate school-only repor
 ## 12.3 Adapt front matter after technical core stabilizes
 
 ### Introduction
-- [ ] operational RF problem.
-- [ ] fixed-surrogate MILCOM success.
-- [ ] unresolved robustness question.
-- [ ] why surrogate-transfer risk matters.
-- [ ] journal contribution.
-- [ ] explicit distinction from “conference paper + more experiments.”
+- [x] operational RF problem.
+- [x] fixed-surrogate MILCOM success.
+- [x] unresolved robustness question.
+- [x] why surrogate-transfer risk matters.
+- [x] journal contribution.
+- [x] explicit distinction from “conference paper + more experiments.”
 
 ### Related Work
-- [ ] OSR/OOD/calibration lineage.
-- [ ] varMax.
-- [ ] DQN-IDS.
-- [ ] RF multi-domain/open-set lineage.
-- [ ] targeted robustness/generalization/model-selection references.
-- [ ] no broad literature padding.
+- [x] OSR/OOD/calibration lineage.
+- [x] varMax.
+- [x] DQN-IDS.
+- [x] RF multi-domain/open-set lineage.
+- [x] targeted robustness/generalization/model-selection references.
+- [x] no broad literature padding.
 
 ### Abstract — write late
-- [ ] 150–250 words if IoT-J remains the target.
-- [ ] one paragraph.
-- [ ] same story as body.
-- [ ] key result numbers verified from generated evidence.
-- [ ] no hidden caveats.
+- [x] 150–250 words if IoT-J remains the target.
+- [x] one paragraph.
+- [x] same story as body.
+- [x] key result numbers verified from generated evidence.
+- [x] no hidden caveats.
 
 ### Conclusion — write last
-- [ ] summarize answered journal question.
-- [ ] no new claims.
-- [ ] concise future-work boundary.
+- [x] summarize answered journal question.
+- [x] no new claims.
+- [x] concise future-work boundary.
 
 ---
 

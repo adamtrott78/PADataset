@@ -243,13 +243,9 @@ Key frozen decisions:
 1. **DONE:** isolated IEEE journal LaTeX source root created at `manuscript/`; MILCOM source preserved unchanged; bibliography seeded from MILCOM plus a prior-paper entry; asset/build commands defined.
 2. **FIRST EVIDENCE-HEAVY DRAFT COMPLETE:** Methodology, Experimental Design, Results RQ1–RQ4, and Discussion/Limitations now contain evidence-grounded prose and F1–F7/T1–T2 wiring.
 3. one provenance gap is intentionally still visible: the repository's frozen summary identifies Rule A only as the historical Rule-A selector and does not carry its exact score definition. The manuscript has a TODO rather than an inferred definition.
-4. remaining technical-core cleanup:
-   - recover exact Rule-A selector provenance;
-   - decide whether F8 seed-responsiveness belongs in main text or supplement and add prose if retained;
-   - add the explicit reproducibility statement;
-   - compile/validate the asset and LaTeX build.
-5. then draft Related Work / Introduction / Conclusion;
-6. write Abstract last and run the three-view manuscript audit.
+4. **DONE:** Rule-A provenance recovered; F8 retained in the first complete draft as the replication-level diagnostic; reproducibility statement added.
+5. **DONE:** Related Work, Introduction, Conclusion, and Abstract drafted against the stable technical body.
+6. next: regenerate assets in the manuscript source environment, compile the full IEEE journal PDF, repair any LaTeX/layout/citation defects, then perform the first complete three-view manuscript audit.
 
 Scientific experimentation remains frozen unless drafting exposes a genuine evidence gap.
 

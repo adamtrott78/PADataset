@@ -1,5 +1,29 @@
-% Draft after evidence-heavy sections.
-% Required content is frozen in ../MANUSCRIPT_BLUEPRINT.md:
-% operational problem -> prior MILCOM feasibility -> unresolved surrogate-transfer risk
-% -> explicit conference/journal extension disclosure -> contributions -> RQ1-RQ4.
-\TODO{Introduction drafting follows Method/Experimental Design/Results/Discussion stabilization.}
+Modern military operations increasingly depend on decisions made across cyberspace and the electromagnetic spectrum (EMS). Radio-frequency behavior observed before, during, or around a cyber operation can provide precursor evidence that a system is scanning, interfering, replaying, sustaining access, or shifting emissions. In the Quantifiable and Resilient Cyberspace Windows of Superiority (QR-CWoS) setting, the timing of that evidence matters: a defender benefits from recognizing useful preliminary behavior before the opportunity to act has closed.
+
+Closed-set RF classifiers are poorly matched to this setting because they assign every input to a known class, even when the observed behavior lies outside the training taxonomy. Open-set recognition (OSR) instead preserves recognition of known classes while allowing nonconforming inputs to be rejected as unknown~\cite{scheirer2013toward,bendale2016openmax}. Confidence calibration, energy-based uncertainty, and confidence-geometry methods further show that closed-set outputs can carry useful novelty evidence even when softmax probabilities are overconfident under distribution shift~\cite{guo2017calibration,liu2020energy,wang2021eow,baye2024varmax,broggi2025varmax}.
+
+We study this problem for RF preliminary actions (PAs): Scan, Burst, Sustain, Hop, and Replay. These labels represent precursor-level RF behavior rather than final ATT\&CK or electronic-warfare technique labels. Known PA detections can support later reasoning, while rejected unknowns can be preserved for label-making, analyst review, or continual behavior discovery.
+
+Our prior MILCOM study introduced DQNGuard, a budgeted OSR decision layer over a multi-domain PA backbone, and established strong fixed-surrogate open-world detection while preserving a low known-rejection operating point~\cite{trott2026dqnguardjournalprior}. That study also exposed an unresolved deployment problem: surrogate-open calibration is target dependent. A surrogate that provides useful unknown evidence for one target can fail badly for another. The prior result therefore established feasibility, but not robustness to surrogate identity, target identity, or replication.
+
+This journal extension addresses that unresolved question directly. We evaluate every ordered target--surrogate pairing among the five PAs over six replications, producing 120 directional cases. We then ask whether target-blind evidence can choose a safer surrogate without observing the held-out unknown target. The expanded evidence partition is not a direct repetition of the historical fixed-surrogate MILCOM comparison; it is a robustness and selection study designed around a different archival question.
+
+The main contributions are:
+\begin{enumerate}
+    \item We provide a complete surrogate-transfer robustness characterization over 20 ordered target--surrogate directions and six replications per direction, showing that surrogate identity is a major and structured source of DQNGuard transfer risk.
+    \item We compare DQNGuard, an RF-adapted DQN-IDS-style decision head, and VarMax over the complete 120-case directional study using unknown F1 (U-F1), known rejection (KR), and OSR macro-F1.
+    \item We evaluate three target-blind surrogate selectors, Rules A/B/C, over 30 target$\times$rep decision groups and quantify their gains and failure modes relative to uniform random surrogate selection.
+    \item We introduce a complementary-expert B/C gate that uses the Rule-B top1--top2 confidence-geometry margin to decide whether to trust Rule B or Rule C.
+    \item We evaluate the gate with outer leave-one-target-out cross-fitting, preventing held-out target outcomes from tuning that target's threshold, and show U-F1 0.9104 with KR 0.0562 and OSR macro-F1 0.9039.
+    \item We characterize tail risk and remaining selection opportunity: the gate demotes Rule C in all seven groups where C loses to B by at least 0.10 U-F1, while an observed Hop/PA4 miss and diagnostic-oracle gap preserve clear limitations and Future Work.
+\end{enumerate}
+
+The study is organized around four research questions:
+\begin{itemize}
+    \item \textbf{RQ1---Surrogate sensitivity:} How strongly does surrogate identity affect DQNGuard across target PAs and replications?
+    \item \textbf{RQ2---Method robustness:} How do DQNGuard, RF-adapted DQN-IDS-style, and VarMax behave across the complete transfer matrix when unknown detection is interpreted together with known rejection?
+    \item \textbf{RQ3---Target-blind selection:} Can target-blind surrogate evidence improve DQNGuard selection without observing the held-out unknown target?
+    \item \textbf{RQ4---Residual risk:} Which failure regimes remain after the cross-fitted B/C gate, and what do they imply about deployment and generalization?
+\end{itemize}
+
+The remainder of the paper follows these questions. Section~\ref{sec:related} summarizes relevant OSR, confidence-calibration, DQN-style, and RF sensing work. Section~\ref{sec:methodology} defines the target-blind selectors and gate; Section~\ref{sec:experiments} describes the expanded robustness protocol; Section~\ref{sec:results} answers RQ1--RQ4; Section~\ref{sec:discussion} discusses implications, limitations, and reproducibility; and Section~\ref{sec:conclusion} concludes.

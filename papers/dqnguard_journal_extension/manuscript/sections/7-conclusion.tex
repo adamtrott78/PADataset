@@ -1,2 +1,5 @@
-% Draft after Results and Discussion stabilize.
-\TODO{Conclusion is intentionally deferred until the evidence-heavy body is stable.}
+This journal extension examined the robustness of DQNGuard when surrogate-open calibration is no longer treated as a fixed experimental choice. Across 20 ordered target--surrogate directions and six replications, surrogate identity produces large and structured changes in DQNGuard unknown-class performance, establishing surrogate choice as a material source of transfer risk.
+
+Target-blind Rules A/B/C recover substantial performance over uniform random surrogate selection, but no single frozen selector is robust in every regime. A complementary B/C confidence-margin gate, evaluated with outer leave-one-target-out cross-fitting, reaches 0.9104 U-F1 with 0.0562 known rejection and 0.9039 OSR macro-F1. The gate suppresses all seven observed cases where Rule C loses to Rule B by at least 0.10 U-F1, while preserving an explicit residual Hop/PA4 miss and a remaining gap to the non-deployable full-surrogate oracle.
+
+The result is therefore a robustness and target-blind selection mechanism, not a claim that surrogate dependence has been eliminated. The present evidence is limited to five PA identities and one OTA data/capture lineage, assumes a finite candidate-surrogate pool, and evaluates one held-out target unknown at a time. Generated surrogate unknowns, multiple simultaneous unknown behaviors, and broader independent datasets remain important Future Work.
