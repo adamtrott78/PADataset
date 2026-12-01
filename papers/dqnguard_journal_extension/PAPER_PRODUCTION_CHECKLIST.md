@@ -325,10 +325,13 @@ For **each** priority exemplar:
 **Identity:** DOI `10.1109/JIOT.2026.3702795`; PDF SHA-256 `89607d8e5d38b69e43cabaecf4f4154bede205f982a37bf45c20db756402fc8a`.
 
 ### 8.2 RF few-shot open-set RFFI
-- [ ] PDF.
-- [ ] PNG pages.
-- [ ] MMD.
-- [ ] exemplar card.
+- [x] exact 16-page IEEE Xplore published PDF obtained and hash-verified.
+- [x] all 16 pages rendered and visually audited.
+- [x] Mathpix Markdown verified complete through references/author biographies; linked figure crops present.
+- [x] verification manifest recorded.
+- [x] final exemplar card completed.
+
+**Identity:** DOI `10.1109/JIOT.2025.3559183`; PDF SHA-256 `25863ea83a5f9a3648c6784304a696a88141fd1c82e5ef62847cdb4592852294`.
 
 ### 8.3 DQN open-set IIoT
 - [ ] PDF.
