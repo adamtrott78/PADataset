@@ -42,6 +42,7 @@ jobs:
             texlive-latex-extra \
             texlive-fonts-recommended \
             texlive-science \
+            texlive-publishers \
             poppler-utils
 
       - name: Regenerate frozen paper assets
