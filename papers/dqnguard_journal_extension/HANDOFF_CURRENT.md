@@ -3,7 +3,7 @@
 **Task:** `mth602-final-multisurrogate-dqnguard-v1`  
 **Status:** IN_PROGRESS  
 **Current phase:** Phase 8 — journal exemplar three-view ingestion  
-**Immediate next paper:** **Exemplar 5 only — GRETEL**
+**Immediate next paper:** **Exemplar 6 only — HADES-IoT Extended Version**
 
 This file is deliberately concise. The full production authority is `PAPER_PRODUCTION_CHECKLIST.md`.
 
@@ -57,9 +57,41 @@ For one exemplar, complete ALL of the following before opening the next:
 - candidate-log status update;
 - Workspace Control progress update.
 
-**Do not inspect Exemplar 5 while Exemplar 4 is still in progress.**
+**Do not inspect Exemplar 6 while Exemplar 5 is still in progress.**
 
 ## Completed exemplar state
+
+### Exemplar 5 — Hussain et al. GRETEL — COMPLETE
+
+Identity:
+- title: `GRETEL: A Graph Attention Network for Low-SNR Spectrum Anomaly Detection in IoT Communications`
+- DOI: `10.1109/JIOT.2026.3702837`
+- 14-page IEEE IoT-J published PDF.
+- PDF SHA-256: `889714dc23dd390a5beb0f57f835443fceec1b721f0f038aa989f1f9d08c1de6`
+- Mathpix SHA-256: `aaa236fa824ccda932ccc820549ccbac0be506d1064973f67da3b24b4c439557`
+
+Role:
+- strongest current RF robustness / fixed-operating-point Results exemplar;
+- computational/edge deployment analysis model;
+- calibration, ablation, and error-analysis model;
+- useful negative exemplar for reviewer-proof consistency.
+
+Critical extracted heuristic:
+- hold an explicit operating constraint fixed, then answer robustness as separate reviewer questions: severe-condition behavior, mechanism, calibration, error modes, and deployment cost.
+- For DQNGuard: keep KR visible while each U-F1/selector/gate robustness claim is made.
+
+Do not emulate:
+- inconsistent anomaly-score definitions between Eq. (12) and Algorithm 2;
+- undefined score-to-probability mapping for reliability analysis;
+- switching from 1% false-alarm calibration to a 0.5 confusion-matrix threshold without reconciling operating conditions;
+- duplicated/overlapping architecture exposition;
+- lack of a dedicated Discussion/limitations section;
+- claims of deployment/generalization broader than the directly shown evidence.
+
+Final card:
+`reference_notes/papers/2026_gretel_spectrum_anomaly/exemplar_card.md`
+
+
 
 ### Exemplar 4 — Zhang et al. Unauthorized Broadcasting — COMPLETE
 
@@ -141,32 +173,31 @@ Do not emulate:
 - limited replication/uncertainty emphasis relative to our six-rep study;
 - re-deriving inherited machinery at excessive length.
 
-## Immediate next action — Exemplar 5 ONLY
+## Immediate next action — Exemplar 6 ONLY
 
-**Paper:** GRETEL: A Graph Attention Network for Low-SNR Spectrum Anomaly Detection in IoT Communications  
-**DOI:** `10.1109/JIOT.2026.3702837`  
-**Length:** 14 pages
+**Paper:** HADES-IoT: A Practical and Effective Host-Based Anomaly Detection System for IoT Devices (Extended Version)  
+**DOI:** `10.1109/JIOT.2021.3135789`  
+**Length:** 19 pages
 
 The exact PDF/Mathpix identities are recorded in:
 `reference_notes/REMAINING_EXEMPLAR_SOURCE_MANIFEST.md`
 
-If the new chat does not have the original attachments, ask the user to re-upload **only Exemplar 5 PDF + MD**, verify their hashes, then perform the full-depth pass.
+If the new chat does not have the original attachments, ask the user to re-upload **only Exemplar 6 PDF + MD**, verify their hashes, then perform the full-depth pass.
 
 Expected roles:
-- RF_ROBUSTNESS_MODEL
-- COMPUTATIONAL_ANALYSIS_MODEL
-- MULTI_FIGURE_RESULTS_NARRATIVE_MODEL
-- JOURNAL_VENUE_STYLE_MODEL
+- CONFERENCE_EXTENSION_MODEL
+- LONG_FORM_SYSTEM_EVALUATION_MODEL
+- JOURNAL_EXTENSION_STRUCTURE_MODEL
+- DISCUSSION_LIMITATIONS_MODEL
 
-## After Exemplar 5
+## After Exemplar 6
 
-Only after Exemplar 5 is fully completed and promoted:
+Only after Exemplar 6 is fully completed and promoted:
 
-1. Exemplar 6 — HADES-IoT Extended Version.
-2. Phase 9 cross-paper individual-analysis completion check.
-3. Phase 10 — synthesize `reference_notes/JOURNAL_COMPOSITION_HEURISTICS.md`.
-4. Phase 11 — manuscript blueprint/page architecture.
-5. Then manuscript drafting.
+1. Phase 9 cross-paper individual-analysis completion check.
+2. Phase 10 — synthesize `reference_notes/JOURNAL_COMPOSITION_HEURISTICS.md`.
+3. Phase 11 — manuscript blueprint/page architecture.
+4. Then manuscript drafting.
 
 ## Paper-production doctrine that must survive handoff
 

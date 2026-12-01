@@ -20,7 +20,7 @@ Status vocabulary:
 | A Novel Radio Frequency Fingerprint Identification Scheme for Few-Shot Open-Set Recognition | IEEE IoT-J 2025 | 16 pp. | JOURNAL_VENUE_STYLE_MODEL; RF_OPEN_SET_MODEL; METHOD_EXPOSITION_MODEL; EXPERIMENT_DESIGN_MODEL | ANALYZED |
 | Deep Q-Network-Based Open-Set Intrusion Detection Solution for Industrial Internet of Things | IEEE IoT-J 2024 | 15 pp. | DQN_OPEN_SET_MODEL; LONG_FORM_METHOD_EXPOSITION_MODEL; BASELINE_NARRATIVE_MODEL | ANALYZED |
 | An Open-Set Supervised Anomaly Detection Method for Unauthorized Broadcasting Identification | IEEE IoT-J 2025 | 13 pp. | RF_OPEN_SET_MODEL; JOURNAL_VENUE_STYLE_MODEL; RESULTS_NARRATIVE_MODEL; CLAIM_BOUNDARY_MODEL | ANALYZED |
-| GRETEL: A Graph Attention Network for Low-SNR Spectrum Anomaly Detection in IoT Communications | IEEE IoT-J 2026 | 14 pp. | RF_ROBUSTNESS_MODEL; COMPUTATIONAL_ANALYSIS_MODEL; MULTI_FIGURE_RESULTS_NARRATIVE_MODEL | INGEST_NEXT |
+| GRETEL: A Graph Attention Network for Low-SNR Spectrum Anomaly Detection in IoT Communications | IEEE IoT-J 2026 | 14 pp. | RF_ROBUSTNESS_MODEL; COMPUTATIONAL_ANALYSIS_MODEL; MULTI_FIGURE_RESULTS_NARRATIVE_MODEL; FIXED_OPERATING_POINT_MODEL; ERROR_ANALYSIS_MODEL | ANALYZED |
 | HADES-IoT: A Practical and Effective Host-Based Anomaly Detection System for IoT Devices (Extended Version) | IEEE IoT-J 2022 | 19 pp. | CONFERENCE_EXTENSION_MODEL; LONG_FORM_SYSTEM_EVALUATION_MODEL | INGEST_NEXT |
 
 ## Secondary candidates
@@ -66,3 +66,28 @@ This paper contributes a useful five-stage long-form Results pattern:
 5. close with adaptation/efficiency cost rather than accuracy alone.
 
 For DQNGuard, transfer the sequencing discipline, not the paper's lack of a dedicated Discussion. Our manuscript should preserve the corresponding operating-cost signal (KR), residual failure cases, no-leakage boundary, and explicit limitations beside the robustness results.
+
+
+## Exemplar 5 extracted heuristic — GRETEL
+
+GRETEL's strongest transferable pattern is **reviewer-question decomposition under a declared operating constraint**. Rather than reporting one aggregate benchmark, it separately asks about:
+
+1. computational/edge feasibility;
+2. end-to-end qualitative behavior;
+3. uncertainty and teacher-student bias under low SNR;
+4. component necessity through ablation;
+5. calibration/reliability;
+6. aggregate benchmark performance;
+7. severe-interference degradation at a fixed 1% false-alarm rate;
+8. false-positive/false-negative structure through confusion matrices.
+
+For DQNGuard, reuse the decomposition discipline: keep the known-rejection operating cost visible while separately answering heterogeneity, method comparison, selector mechanism, cross-fitted gate behavior, tail suppression, and residual failures.
+
+Important non-transfer lessons from close reading:
+- Eq. (12) and Algorithm 2 specify different anomaly-score terms;
+- the reliability diagram uses anomaly probabilities without clearly defining the score-to-probability mapping;
+- most robustness plots use a threshold calibrated to 1% false-alarm rate, while the confusion-matrix analysis switches to a fixed threshold of 0.5;
+- the text says "six baseline anomaly detectors" while naming five;
+- there is no dedicated post-results Discussion/limitations section.
+
+These are useful hostile-reviewer traps to prevent in the DQNGuard manuscript.

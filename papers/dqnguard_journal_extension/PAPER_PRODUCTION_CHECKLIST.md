@@ -361,11 +361,22 @@ For **each** priority exemplar:
 
 **Key transfer:** stage Results from hard operating condition -> temporal/generalization shift -> component/mechanism evidence -> broader-domain validation -> efficiency/adaptation tradeoff; preserve a dedicated Discussion/limitations section even though this exemplar omits one.
 
-### 8.5 GRETEL
-- [ ] PDF.
-- [ ] PNG pages.
-- [ ] MMD.
-- [ ] exemplar card.
+### 8.5 GRETEL — COMPLETE
+- [x] exact 14-page IEEE Xplore published PDF verified against `reference_notes/REMAINING_EXEMPLAR_SOURCE_MANIFEST.md`.
+- [x] PDF SHA-256 verified: `889714dc23dd390a5beb0f57f835443fceec1b721f0f038aa989f1f9d08c1de6`.
+- [x] all 14 pages rendered at 200 DPI and visually inspected at readable scale.
+- [x] contact sheet created and used for orientation.
+- [x] Mathpix MD SHA-256 verified: `aaa236fa824ccda932ccc820549ccbac0be506d1064973f67da3b24b4c439557`.
+- [x] Mathpix verified complete from title/abstract/DOI through reference [48] and author biographies.
+- [x] cross-checked 11 figure captions, Table I, two algorithm blocks, section headings, and numbered equations (1)–(12) against the PDF.
+- [x] full individual exemplar analysis completed.
+- [x] final exemplar card + verification manifest written.
+- [x] checklist, registry, candidate log, handoff, and Workspace Control progress updated.
+
+**Final card:** `reference_notes/papers/2026_gretel_spectrum_anomaly/exemplar_card.md`  
+**Verification:** `reference_notes/papers/2026_gretel_spectrum_anomaly/manifest_verified.json`
+
+**Key transfer:** hold an explicit operating constraint fixed, then decompose robustness into distinct reviewer questions: severe-condition behavior, mechanism/ablation, calibration, error modes, and computational/deployment cost. Preserve the strong question-by-question Results organization, but not GRETEL's internal score-definition and threshold inconsistencies or its lack of a dedicated Discussion/limitations section.
 
 ### 8.6 HADES-IoT extended
 - [ ] PDF.
@@ -779,11 +790,11 @@ Presentation:
 
 **Current phase:** Phase 8 — strict one-paper-at-a-time journal exemplar ingestion.
 
-**Completed:** Exemplars 1–4.
+**Completed:** Exemplars 1–5.
 
-**Do next:** **Exemplar 5 ONLY — GRETEL: A Graph Attention Network for Low-SNR Spectrum Anomaly Detection in IoT Communications.** Verify its exact uploaded PDF + Mathpix MD against `reference_notes/REMAINING_EXEMPLAR_SOURCE_MANIFEST.md`, complete the full page/semantic analysis, write its final exemplar card/manifest, then promote it before opening Exemplar 6.
+**Do next:** **Exemplar 6 ONLY — HADES-IoT: A Practical and Effective Host-Based Anomaly Detection System for IoT Devices (Extended Version).** Verify its exact uploaded PDF + Mathpix MD against `reference_notes/REMAINING_EXEMPLAR_SOURCE_MANIFEST.md`, complete the full page/semantic analysis, write its final exemplar card/manifest, then promote it before cross-paper synthesis.
 
-**After Exemplar 5:** Exemplar 6 HADES-IoT Extended, then journal-specific heuristic synthesis.
+**After Exemplar 6:** complete the Phase-9 individual-analysis check, synthesize `reference_notes/JOURNAL_COMPOSITION_HEURISTICS.md`, then build the manuscript blueprint/page architecture.
 
 **Do not do next:** batch-analyze multiple exemplars, broad manuscript drafting, new experiments, synthetic-surrogate generation, or presentation authoring.
 

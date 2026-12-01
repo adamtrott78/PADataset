@@ -14,7 +14,7 @@
 | 2025_rffi_fewshot_open_set_iotj | ANALYZED / SECTION_MODEL | IoT-J RF open-set; venue/method density | Venue style, Methods, Experiments |
 | 2024_dqn_open_set_iiot | ANALYZED / TECHNICAL-LINEAGE / SECTION_MODEL | DQN open-set; known-vs-unknown tradeoff; long-form method | Related work, comparator framing, operating-tradeoff exposition |
 | 2025_unauthorized_broadcast_open_set | ANALYZED / CORE_MODEL | RF open-set anomaly; IoT-J results sequencing; claim boundaries; update-cost tradeoff | Venue style, Results architecture, hard-condition/generalization narrative, claim boundaries |
-| 2026_gretel_spectrum_anomaly | INGEST_NEXT / CORE_MODEL | RF robustness; low-SNR; computational analysis | Results sequencing, robustness, deployment |
+| 2026_gretel_spectrum_anomaly | ANALYZED / CORE_MODEL | RF robustness; low-SNR/ISR; calibration; error analysis; computational deployment | Results architecture, fixed-operating-point robustness, ablation/calibration, deployment-cost analysis |
 | 2022_hades_iot_extended | INGEST_NEXT / CORE_MODEL | conference-to-journal extension | Journal-extension structure |
 
 ## Technical lineage retained separately
