@@ -32,7 +32,7 @@ The conference study showed that surrogate-open calibration can work well, but t
 \subsection{Target-Blind Surrogate Selectors}
 \label{subsec:selectors}
 
-For every target and replication, each of the four eligible surrogate candidates is assigned target-blind diagnostic scores. We retain three frozen selector rules, denoted A, B, and C. Each selector ranks the four candidates independently and nominates one surrogate.
+For every target and replication, each of the four eligible surrogate candidates is assigned target-blind diagnostic scores. We evaluate three predefined selector rules, denoted A, B, and C. Each selector ranks the four candidates independently and nominates one surrogate.
 
 \paragraph{Rule A}
 Rule A scores each candidate by its surrogate calibration-open recall at the known-only rejection threshold; higher is better. Let $a(s)$ denote this calibration-open recall for candidate surrogate $s$. Rule A selects
@@ -41,7 +41,7 @@ Rule A scores each candidate by its surrogate calibration-open recall at the kno
     =
     \arg\max_{s\in\mathcal{S}_t} a(s).
 \end{equation}
-This definition is recovered from the frozen 30-decision selector analysis and does not consume target-open performance.
+This definition is fixed before target-open evaluation and does not consume target-open performance.
 
 \paragraph{Rule B}
 Rule B measures how strongly a candidate surrogate perturbs the known-class confidence geometry. For each candidate, it combines three surrogate-open calibration changes: the drop in top-1 class probability, the drop in the top-two probability gap, and the rise in predictive entropy. Each component is standardized across the four eligible surrogate candidates within the same target$\times$rep group and summed:
@@ -54,7 +54,7 @@ Rule B measures how strongly a candidate surrogate perturbs the known-class conf
     +
     z\!\left(\Delta H(s)\right).
 \end{equation}
-The tracked implementation field is \texttt{confidence\_geometry\_score}; higher values indicate a stronger open-like confidence shift. Rule B selects
+The implemented Rule-B score is \texttt{confidence\_geometry\_score}; higher values indicate a stronger open-like confidence shift. Rule B selects
 \begin{equation}
     s_B
     =
@@ -62,14 +62,14 @@ The tracked implementation field is \texttt{confidence\_geometry\_score}; higher
 \end{equation}
 
 \paragraph{Rule C}
-Rule C uses a feature-geometry diagnostic rather than output-confidence geometry. The tracked score \texttt{sur\_centroid\_margin\_median} summarizes the median centroid-margin of the surrogate calibration-open samples relative to the known-class feature geometry; larger values indicate a surrogate that is more separated from the known manifold. Let $c(s)$ denote this score. Rule C selects
+Rule C uses a feature-geometry diagnostic rather than output-confidence geometry. The implemented Rule-C score \texttt{sur\_centroid\_margin\_median} summarizes the median centroid-margin of the surrogate calibration-open samples relative to the known-class feature geometry; larger values indicate a surrogate that is more separated from the known manifold. Let $c(s)$ denote this score. Rule C selects
 \begin{equation}
     s_C
     =
     \arg\max_{s\in\mathcal{S}_t} c(s).
 \end{equation}
 
-Rules B and C are treated as complementary experts rather than globally ordered selectors. In the frozen evidence, each rule succeeds in regimes where the other can fail badly. The journal method therefore does not attempt to average their raw scores, because the scores have different semantics. Instead, it learns when to trust one expert over the other.
+Rules B and C are treated as complementary experts rather than globally ordered selectors. Across the evaluated selector outcomes, each rule succeeds in regimes where the other can fail badly. The journal method therefore does not attempt to average their raw scores, because the scores have different semantics. Instead, it learns when to trust one expert over the other.
 
 \subsection{B/C Confidence-Margin Gate}
 \label{subsec:bc_gate}
@@ -98,7 +98,7 @@ Thus, the gate never directly ranks all four surrogates using target performance
 
 The gate threshold is evaluated with outer leave-one-target-out cross-fitting. There are five target identities and six replication groups per target. For one held-out target, all six groups belonging to that target are removed. The scalar threshold $\theta$ is fit using only the remaining four targets (24 groups), where target outcomes are permitted only as training labels indicating which expert, B or C, was better. The fitted threshold is then applied unchanged to the six groups of the held-out target.
 
-At gate inference for the held-out target, the available information is limited to surrogate-side quantities: Rule-B candidate scores and ranks, the margin $m_B$, Rule-C candidate scores, and the two expert nominations. The gate does not consume the held-out target's samples, labels, U-F1, KR, OSR macro-F1, or target-aware test diagnostics. Target outcomes are revealed only after the gate decision is frozen for evaluation.
+At gate inference for the held-out target, the available information is limited to surrogate-side quantities: Rule-B candidate scores and ranks, the margin $m_B$, Rule-C candidate scores, and the two expert nominations. The gate does not consume the held-out target's samples, labels, U-F1, KR, OSR macro-F1, or target-aware test diagnostics. Target outcomes are revealed only after the gate decision is fixed for evaluation.
 
 The five held-out-target thresholds are 43.119873 for Scan, 39.370673 for Burst, 39.370673 for Sustain, 39.370673 for Hop, and 37.094547 for Replay. A final historical refit on all 30 groups gives $\theta=39.370673$ and reproduces the same 30 decisions. Journal performance claims nevertheless use the cross-fitted decisions; the full-data refit is a deployment-form rule fit after evaluation rather than an independent test result.
 

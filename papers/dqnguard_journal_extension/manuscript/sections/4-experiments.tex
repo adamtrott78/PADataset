@@ -16,7 +16,7 @@ For each target PA, every other PA is evaluated as a surrogate-open candidate. W
 \end{equation}
 ordered target--surrogate directions. In each direction, the target and surrogate are excluded from the three-class known set. The target remains unavailable to the main selector/calibration process and appears only during held-out evaluation.
 
-Each of the 20 directions is evaluated under six frozen replication settings, producing exactly 120 directional cases. We report both aggregate behavior across these 120 cases and the six-rep mean/dispersion for each Target--Surrogate cell. This design separates structural target/surrogate effects from a single favorable replication.
+Each of the 20 directions is evaluated under six predefined replication settings, producing exactly 120 directional cases. We report both aggregate behavior across these 120 cases and the six-rep mean/dispersion for each Target--Surrogate cell. This design separates structural target/surrogate effects from a single favorable replication.
 
 \subsection{Decision-Head Comparison}
 \label{subsec:method_comparison_design}
@@ -40,7 +40,7 @@ For each of the five targets and six replications, the four eligible DQNGuard su
 \end{equation}
 groups, each with four candidate surrogates.
 
-We evaluate uniform random surrogate selection, Rules A/B/C, the frozen cross-fitted B/C margin gate, a retrospective B/C meta-oracle, and the full four-surrogate oracle. The random baseline is the group-wise average over all four candidates and measures expected performance when no surrogate information is used. The two oracles are diagnostic and are never treated as deployable policies.
+We evaluate uniform random surrogate selection, Rules A/B/C, the cross-fitted B/C margin gate, a retrospective B/C meta-oracle, and the full four-surrogate oracle. The random baseline is the group-wise average over all four candidates and measures expected performance when no surrogate information is used. The two oracles are diagnostic and are never treated as deployable policies.
 
 The B/C gate uses outer leave-one-target-out threshold fitting as described in Section~\ref{subsec:crossfit}. For each held-out target, all six groups for that target are excluded while the threshold is fit on the other 24 groups.
 
@@ -49,11 +49,11 @@ The B/C gate uses outer leave-one-target-out threshold fitting as described in S
 
 The primary unknown-detection metric is unknown-class F1 (U-F1). We also report known rejection rate (KR), the fraction of known test samples rejected as unknown, and OSR macro-F1, which averages the known classes and unknown class. KR is an operating-cost metric: a method cannot be interpreted as improving unknown detection if the improvement comes from rejecting excessive known samples.
 
-For the all-direction method comparison, means and sample standard deviations are computed over the 120 directional cases. For selector policies, the unit is the 30 target$\times$rep decision groups. For the frozen gate, we additionally report 95\% confidence intervals for selected U-F1 and KR, together with selected-surrogate rank and U-F1 regret relative to the retrospective best of the four candidate surrogates.
+For the all-direction method comparison, means and sample standard deviations are computed over the 120 directional cases. For selector policies, the unit is the 30 target$\times$rep decision groups. For the gate, we additionally report 95\% confidence intervals for selected U-F1 and KR, together with selected-surrogate rank and U-F1 regret relative to the retrospective best of the four candidate surrogates.
 
 \subsection{Evidence Partitions and Provenance}
 \label{subsec:evidence_partitions}
 
 The historical MILCOM fixed-Scan-surrogate result and the journal all-direction study are different evidence partitions. The conference result establishes fixed-surrogate feasibility; the journal results characterize robustness across every ordered target--surrogate direction and six replications. We therefore do not treat the all-direction mean as a direct repetition of the historical conference average.
 
-All journal figures and tables are generated from tracked CSV/JSON evidence. The canonical 120-direction table, six-rep cell summary, selector-group outcomes, cross-fitted gate decisions, and gate summary are treated as authority over manuscript prose. The surviving experimental lineage uses pooled length 16,384; the accepted conference manuscript's historical 8,192 wording is preserved as a provenance conflict rather than silently rewritten.
+All journal figures and tables are generated from version-controlled CSV/JSON evidence. The canonical 120-direction table, six-rep cell summary, selector-group outcomes, cross-fitted gate decisions, and gate summary are treated as authority over manuscript prose. The surviving experiment lineage used for the journal evidence resolves to pooled feature length $L=16{,}384$ in the tracked cache configuration; the accepted conference manuscript reports 8,192 without corresponding surviving rerun provenance. We retain this discrepancy as a provenance conflict rather than silently relabeling measured results.

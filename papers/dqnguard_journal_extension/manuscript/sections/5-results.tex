@@ -1,4 +1,4 @@
-The Results section follows the four research questions from the manuscript blueprint. The sequence moves from the robustness phenomenon, to method-level operating behavior, to target-blind selection, and finally to tail risk and residual failure.
+The Results section follows the four research questions introduced in Section~\ref{sec:introduction}. The sequence moves from the robustness phenomenon, to method-level operating behavior, to target-blind selection, and finally to tail risk and residual failure.
 
 \subsection{RQ1: Surrogate Identity Creates Large Transfer Variability}
 \label{subsec:rq1_results}
@@ -71,16 +71,16 @@ The previous results establish both a problem and an opportunity: the four candi
     \input{../tables/t02_selector_summary.tex}
 \end{table}
 
-Uniform random surrogate selection yields U-F1 0.6975, KR 0.0557, and OSR macro-F1 0.8037. The three frozen selectors improve expected U-F1: Rule A reaches 0.8289, Rule B 0.8534, and Rule C 0.8285, while keeping KR near 0.055--0.058. No single rule is sufficient, however, because Rules B and C have complementary failure regimes.
+Uniform random surrogate selection yields U-F1 0.6975, KR 0.0557, and OSR macro-F1 0.8037. The three predefined selectors improve expected U-F1: Rule A reaches 0.8289, Rule B 0.8534, and Rule C 0.8285, while keeping KR near 0.055--0.058. No single rule is sufficient, however, because Rules B and C have complementary failure regimes.
 
-The cross-fitted B/C gate raises selected U-F1 to $0.9104\pm0.1093$ with 95\% CI $[0.8696,0.9512]$, while selected KR remains $0.0562\pm0.0060$ with 95\% CI $[0.0539,0.0584]$. OSR macro-F1 is $0.9039\pm0.0718$. Relative to the strongest single frozen selector, Rule B, the paired U-F1 gain is 0.0570; relative to Rule C it is 0.0819; and relative to random surrogate expectation it is 0.2129.
+The cross-fitted B/C gate raises selected U-F1 to $0.9104\pm0.1093$ with 95\% CI $[0.8696,0.9512]$, while selected KR remains $0.0562\pm0.0060$ with 95\% CI $[0.0539,0.0584]$. OSR macro-F1 is $0.9039\pm0.0718$. Relative to the strongest single selector, Rule B, the paired U-F1 gain is 0.0570; relative to Rule C it is 0.0819; and relative to random surrogate expectation it is 0.2129.
 
-Figure~\ref{fig:f05_gate} explains the gate rather than serving as its performance estimate. The horizontal axis is the Rule-B top1--top2 score margin, and the vertical axis is the realized held-out difference U-F1(C)$-$U-F1(B). The historical full-data refit threshold is shown only as a descriptive regime marker; the quantitative gate results above use outer leave-one-target-out thresholds.
+Figure~\ref{fig:f05_gate} explains the gate rather than serving as its performance estimate. The horizontal axis is the Rule-B top1--top2 score margin, and the vertical axis is the realized held-out difference U-F1(C)$-$U-F1(B). The full-data refit threshold is shown only as a descriptive regime marker; the quantitative gate results above use outer leave-one-target-out thresholds.
 
 \begin{figure*}[!b]
     \centering
     \includegraphics[width=0.72\textwidth]{f05_bc_gate_margin_vs_delta_uf1.pdf}
-    \caption{Relationship between the Rule-B score margin and the held-out U-F1 difference between Rule C and Rule B. The vertical line is the historical full-data refit threshold used only to visualize the learned regime; performance claims use outer cross-fitted thresholds.}
+    \caption{Relationship between the Rule-B score margin and the held-out U-F1 difference between Rule C and Rule B. The vertical line is the full-data refit threshold used only to visualize the learned regime; performance claims use outer cross-fitted thresholds.}
     \label{fig:f05_gate}
 \end{figure*}
 
@@ -89,7 +89,7 @@ The gate chooses the better B/C expert in 24/30 groups (80.0\%) and in 22/28 gro
 \subsection{RQ4: The Gate Suppresses Catastrophic Selector Failures but Does Not Eliminate Risk}
 \label{subsec:rq4_results}
 
-Mean improvement alone would hide the main robustness benefit. Rule C loses to Rule B by at least 0.10 U-F1 in seven of the 30 decision groups. The frozen gate demotes Rule C in all 7/7 of those cases.
+Mean improvement alone would hide the main robustness benefit. Rule C loses to Rule B by at least 0.10 U-F1 in seven of the 30 decision groups. The cross-fitted gate demotes Rule C in all 7/7 of those cases.
 
 \begin{figure*}[!t]
     \centering
@@ -110,7 +110,7 @@ The remaining selector error is summarized in Fig.~\ref{fig:f07_regret}. The gat
     \label{fig:f07_regret}
 \end{figure*}
 
-The gate therefore reduces surrogate risk substantially without making surrogate dependence disappear. The tracked replication-level choice diagnostic (F8 in the reproducibility package) further shows that selector nominations are not globally fixed across replications: choices can change with the target$\times$rep evidence, and those changes can be compared with the retrospective oracle-best surrogate rather than treated as arbitrary switching. We retain that grid as a supplementary/page-pressure diagnostic rather than interrupting the main Results--Discussion flow with another full-width figure.
+The gate therefore reduces surrogate risk substantially without making surrogate dependence disappear. A replication-level choice diagnostic further shows that selector nominations are not globally fixed across replications: choices can change with the target$\times$rep evidence, and comparison with the retrospective oracle-best surrogate confirms that the selector can respond to replication-specific surrogate evidence rather than collapsing to one global surrogate choice.
 
 The residual Hop miss and the remaining gap to the full oracle motivate the scope and Future Work boundaries discussed next.
 
