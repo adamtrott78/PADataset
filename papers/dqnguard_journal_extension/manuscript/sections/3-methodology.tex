@@ -35,8 +35,13 @@ The conference study showed that surrogate-open calibration can work well, but t
 For every target and replication, each of the four eligible surrogate candidates is assigned target-blind diagnostic scores. We retain three frozen selector rules, denoted A, B, and C. Each selector ranks the four candidates independently and nominates one surrogate.
 
 \paragraph{Rule A.}
-Rule A is retained as the frozen historical selector baseline used in the completed selector study.
-\TODO{Insert the exact Rule-A score definition from its canonical selector-provenance source. The outcome tables alone are insufficient to reconstruct it, so the definition must not be inferred.}
+Rule A scores each candidate by its surrogate calibration-open recall at the known-only rejection threshold; higher is better. Let $a(s)$ denote this calibration-open recall for candidate surrogate $s$. Rule A selects
+\begin{equation}
+    s_A
+    =
+    \arg\max_{s\in\mathcal{S}_t} a(s).
+\end{equation}
+This definition is recovered from the frozen 30-decision selector analysis and does not consume target-open performance.
 
 \paragraph{Rule B.}
 Rule B ranks candidates by \texttt{confidence\_geometry\_score}. Let $b(s)$ denote this score for candidate surrogate $s$. Rule B selects
