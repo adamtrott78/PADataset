@@ -505,3 +505,52 @@ Final-project closeout only:
 4. produce final DQNGuard vs DQN-IDS vs VarMax vs random vs picker vs oracle comparison;
 5. write methods, results/discussion, limitations, reproducibility, and Future Work;
 6. keep synthetic/learned pseudo-unknown surrogate generation in journal Future Work.
+
+
+## Paper-production workspace ready
+
+**2026-12-01 — data/evidence package frozen; figure generation is next.**
+
+Journal/MTH602 shared paper workspace:
+
+- `papers/dqnguard_journal_extension/CONTEXT.md`
+- `papers/dqnguard_journal_extension/DATA_REGISTRY.md`
+- `papers/dqnguard_journal_extension/PAPER_GROUND_TRUTH.md`
+- `papers/dqnguard_journal_extension/PAPER_EVIDENCE_MAP.md`
+- `papers/dqnguard_journal_extension/FIGURE_PLAN.md`
+- `papers/dqnguard_journal_extension/PAPER_PLAN.md`
+
+Tracked paper-ready numerical sources:
+
+- `results/canonical_final_osr_120_v1.csv` — exact 120 directional cases;
+- `results/all_seed_l2o_cell_summary_v1.csv` — six-rep mean/SD for 20 directions × 3 methods;
+- `results/final_method_comparison_v1.csv` — method/selector/oracle progression;
+- `results/surrogate_all_bc_gate_crossfit_v1.csv` — exact 30 cross-fitted gate decisions;
+- `results/surrogate_all_bc_gate_summary_v1.json` — frozen protocol/metrics;
+- `results/bc_gate_explanation_v1.csv` — B-margin vs C-minus-B outcomes;
+- `results/selector_group_outcomes_v1.csv` — per-group Rule A/B/C/gate/oracle choices, ranks and regrets.
+
+No new experiment data are required for the present MTH602 or journal package. Generated/synthetic surrogate work is Future Work.
+
+### Frozen figure order
+
+1. DQNGuard six-rep averaged 20-cell Target--Surrogate U-F1 heatmap.
+2. Matching DQNGuard / DQN-IDS-style / VarMax three-panel heatmap.
+3. Overall 120-direction method comparison.
+4. Random → A → B → C → B/C Gate → meta-oracle → full oracle progression.
+5. Gate-explanation scatter: Rule-B top1–top2 margin vs U-F1(C) − U-F1(B), target-colored, threshold reference 39.370673.
+6. Per-target B/C/gate plot emphasizing PA2 tail suppression.
+7. Selector regret/rank distribution.
+8. Seed-responsiveness / surrogate-choice grid.
+
+### Immediate next action
+
+**Create Figure 1 only** from:
+
+`docs/experiments/multisurrogate_dqnguard/results/all_seed_l2o_cell_summary_v1.csv`
+
+using the historical MILCOM Target--Surrogate matrix generator as the style/reproducibility starting point:
+
+`papers/milcom2026/figures/target_surrogate_matrix/make_target_surrogate_matrix.py`
+
+Write the new generator/output under `papers/dqnguard_journal_extension/figures/`. Do not modify historical MILCOM assets.
