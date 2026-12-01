@@ -520,11 +520,11 @@ The MTH602 final report **is this manuscript**, not a separate school-only repor
 
 ## 12.1 Source setup
 
-- [ ] Create/verify IEEE journal LaTeX source root.
-- [ ] Preserve MILCOM paper unchanged.
+- [x] Create/verify IEEE journal LaTeX source root.
+- [x] Preserve MILCOM paper unchanged.
 - [ ] Reuse MILCOM source selectively where scientific truth is unchanged.
 - [ ] Wire generated journal figures/tables.
-- [ ] Establish references.bib.
+- [x] Establish references.bib.
 - [ ] Add prior-conference-paper disclosure as appropriate.
 - [ ] Confirm build environment.
 

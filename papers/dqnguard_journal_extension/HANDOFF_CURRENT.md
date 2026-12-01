@@ -240,17 +240,16 @@ Key frozen decisions:
 
 ## Immediate next action — Phase 12 manuscript construction
 
-1. create/verify the IEEE journal LaTeX source root without modifying the MILCOM source;
-2. reuse inherited MILCOM material only where scientific truth is unchanged;
-3. wire the generated journal figures/tables;
-4. establish bibliography/build environment;
-5. draft evidence-heavy sections first:
+1. **DONE:** isolated IEEE journal LaTeX source root created at `manuscript/`; MILCOM source preserved unchanged; bibliography seeded from MILCOM plus a prior-paper entry; asset/build commands defined.
+2. next, reuse inherited MILCOM material only where scientific truth is unchanged and draft evidence-heavy sections first:
    - Methodology additions;
    - Experimental Design;
    - Results RQ1–RQ4;
    - Discussion / Limitations;
-6. draft Related Work / Introduction / Conclusion next;
-7. write Abstract last.
+3. wire generated figures/tables directly into those sections as the prose stabilizes;
+4. draft Related Work / Introduction / Conclusion next;
+5. write Abstract last;
+6. compile and visually audit the rendered manuscript.
 
 Scientific experimentation remains frozen unless drafting exposes a genuine evidence gap.
 
