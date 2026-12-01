@@ -1,6 +1,6 @@
 # DQNGuard journal extension context
 
-> **Resume authority:** before substantive work, read `PAPER_PRODUCTION_CHECKLIST.md` and resume from its first unchecked active phase. The checklist supersedes stale historical "next action" text in older notes.
+> **Resume authority:** before substantive work, read `HANDOFF_CURRENT.md` and `PAPER_PRODUCTION_CHECKLIST.md`; resume from the exact current paper specified there. The checklist supersedes stale historical "next action" text in older notes.
 
 This workspace is the paper-production owner for the post-MILCOM DQNGuard robustness and target-blind surrogate-selection extension.
 
@@ -62,7 +62,7 @@ Completed:
 - journal exemplar strategy / registry / search log setup.
 
 Current phase:
-- **full three-view ingestion and analysis of the six priority journal exemplars**, followed by journal-specific heuristic synthesis.
+- **strict one-paper-at-a-time exemplar ingestion; Exemplars 1–3 complete; Exemplar 4 (Unauthorized Broadcasting) is the sole next paper**, followed by Exemplar 5 GRETEL and Exemplar 6 HADES-IoT, then journal-specific heuristic synthesis.
 
 Authoritative phase/status:
 - `PAPER_PRODUCTION_CHECKLIST.md`
