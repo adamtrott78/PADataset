@@ -1,5 +1,7 @@
 # Frozen figure build order
 
+> **Build status:** F1–F8 and T1–T4 have been generated from tracked data and regenerated successfully on Lambda. This file now records the finalized build contract; it is not the current task queue. Current phase lives in `PAPER_PRODUCTION_CHECKLIST.md`.
+
 Generate figures in this exact order. Each generator must read tracked CSV/JSON inputs and write both publication PDF and review PNG; where useful, also write the exact plotted CSV.
 
 Use the existing MILCOM matrix style as a starting point, not as immutable presentation.
@@ -77,7 +79,10 @@ Scatter:
 
 The descriptive full-data threshold line explains the learned regime. Performance claims remain based on outer cross-fitted thresholds.
 
-Explicitly label catastrophic Rule-C misses, especially Burst/PA2 p0t1.
+Final v2 presentation choice:
+- do **not** label individual seed points on the scatter;
+- center the "Gate threshold" label above the vertical dashed line and outside the top plotting border;
+- explain catastrophic Rule-C misses such as Burst/PA2 p0t1 in the caption/results prose instead of point annotations.
 
 ## 6. Per-target B/C/gate performance
 
@@ -86,6 +91,7 @@ Input:
 
 Compare Rule B, Rule C, frozen gate by target over six reps.
 Make Burst/PA2 tail suppression visible without hiding the residual Hop/PA4 miss.
+Final v2 presentation choice: place the legend in the upper-left so it does not cover bars.
 
 ## 7. Selector regret / rank distribution
 
@@ -97,6 +103,12 @@ Key frozen-gate values:
 - median regret 0;
 - mean 0.0314;
 - worst 0.2947.
+
+Final v2 boxplot presentation:
+- orange line = median;
+- green triangle = mean;
+- hollow black circles = outliers;
+- show these three definitions in an upper-left legend.
 
 ## 8. Seed responsiveness / surrogate-choice grid
 
