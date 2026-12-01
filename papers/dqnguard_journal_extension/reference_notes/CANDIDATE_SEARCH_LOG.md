@@ -1,0 +1,55 @@
+# Journal exemplar candidate search log
+
+## Admission rule
+
+Do not collect papers randomly. Every candidate must fill a named manuscript-design gap.
+
+Status vocabulary:
+
+- INGEST_NEXT: obtain exact PDF + page PNGs + MMD and analyze.
+- CANDIDATE: metadata/abstract promising; close reading not yet complete.
+- CARRY_FORWARD: prior MILCOM exemplar whose heuristics remain relevant.
+- TECHNICAL_ONLY: useful citation/definition but not a composition model.
+- REJECT: does not fill a current gap.
+
+## Priority new IoT-J candidates
+
+| Paper | Venue/year | Length | Primary gap | Status |
+|---|---|---:|---|---|
+| Catching Hackers by Watching Watts: A Measurement Study of Power-Only Attack Detection on Consumer IoT Devices | IEEE IoT-J 2026 | 14 pp. | ROBUSTNESS_STUDY_MODEL; FAILURE_REGIME_MODEL; RESULTS_NARRATIVE_MODEL; DISCUSSION_LIMITATIONS_MODEL | INGEST_NEXT |
+| A Novel Radio Frequency Fingerprint Identification Scheme for Few-Shot Open-Set Recognition | IEEE IoT-J 2025 | 16 pp. | JOURNAL_VENUE_STYLE_MODEL; RF_OPEN_SET_MODEL; METHOD_EXPOSITION_MODEL; EXPERIMENT_DESIGN_MODEL | INGEST_NEXT |
+| Deep Q-Network-Based Open-Set Intrusion Detection Solution for Industrial Internet of Things | IEEE IoT-J 2024 | 15 pp. | DQN_OPEN_SET_MODEL; LONG_FORM_METHOD_EXPOSITION_MODEL; BASELINE_NARRATIVE_MODEL | INGEST_NEXT |
+| An Open-Set Supervised Anomaly Detection Method for Unauthorized Broadcasting Identification | IEEE IoT-J 2025 | 13 pp. | RF_OPEN_SET_MODEL; JOURNAL_VENUE_STYLE_MODEL; RESULTS_NARRATIVE_MODEL | INGEST_NEXT |
+| GRETEL: A Graph Attention Network for Low-SNR Spectrum Anomaly Detection in IoT Communications | IEEE IoT-J 2026 | 14 pp. | RF_ROBUSTNESS_MODEL; COMPUTATIONAL_ANALYSIS_MODEL; MULTI_FIGURE_RESULTS_NARRATIVE_MODEL | INGEST_NEXT |
+| HADES-IoT: A Practical and Effective Host-Based Anomaly Detection System for IoT Devices (Extended Version) | IEEE IoT-J 2022 | 19 pp. | CONFERENCE_EXTENSION_MODEL; LONG_FORM_SYSTEM_EVALUATION_MODEL | INGEST_NEXT |
+
+## Secondary candidates
+
+| Paper | Venue/year | Length | Potential role | Status |
+|---|---|---:|---|---|
+| Empowering Anomaly Detection in IoT Traffic Through Multiview Subspace Learning | IEEE IoT-J 2025 | 15 pp. | MULTIVIEW_METHOD_MODEL; EXPERIMENT_DESIGN_MODEL; COMPUTATIONAL_COMPARISON_MODEL | CANDIDATE |
+| Device Identification and Anomaly Detection in IoT Environments | IEEE IoT-J 2025 | 19 pp. | LONG_FORM_EXPERIMENT_MODEL; SYSTEM_EVALUATION_MODEL | CANDIDATE |
+| Multi-Channel CNN-Based Open-Set RF Fingerprint Identification for LTE Devices | IEEE TCCN 2024 | 13 pp. | RF_OPEN_SET_MODEL; CROSS_CONDITION_ROBUSTNESS_MODEL | CANDIDATE |
+| Meta-RFF: Meta-Task Adaptive-Based Few-Shot Open-Set Incremental Learning for RF Fingerprint Recognition | IEEE TCCN 2025 | 16 pp. | RF_OPEN_SET_THRESHOLD_MODEL; GENERALIZATION_MODEL | CANDIDATE |
+| CAUTION: A Robust WiFi-Based Human Authentication System via Few-Shot Open-Set Recognition | IEEE IoT-J 2022 | 11 pp. | PAGE_BUDGET_MODEL; OPEN_SET_THRESHOLD_MODEL | CANDIDATE |
+
+## Carry-forward MILCOM exemplars
+
+Searchlight, Stitching the Spectrum, SpecForce, HyperAdv, Stealth Spectrum Sensing, Sensing-Throughput Tradeoffs, Wei multi-domain EMS, plus the technical OSR/OOD/calibration lineage already preserved under `papers/milcom2026/reference_notes/`.
+
+Do not automatically duplicate all old papers into the journal library. Link to their existing packages and carry forward only the heuristics needed by the current manuscript.
+
+## First journal-specific heuristic discovered
+
+The 2026 IoT-J paper *Catching Hackers by Watching Watts* provides a highly relevant archival-extension pattern:
+
+> feasibility has already been demonstrated; the journal contribution is a systematic characterization of when the approach remains reliable under realistic variation, when it degrades, and what structural factors explain those regimes.
+
+This maps naturally to DQNGuard:
+
+- MILCOM: fixed-surrogate feasibility and strong initial OSR result.
+- Journal: surrogate/target/replication robustness characterization.
+- Journal mechanism: target-blind selector evidence and B/C expert gate.
+- Journal limitations: residual target-specific failures and restricted PA/dataset scope.
+
+This is a composition analogy only, not a scientific equivalence.
