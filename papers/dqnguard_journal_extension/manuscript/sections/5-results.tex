@@ -77,7 +77,7 @@ The cross-fitted B/C gate raises selected U-F1 to $0.9104\pm0.1093$ with 95\% CI
 
 Figure~\ref{fig:f05_gate} explains the gate rather than serving as its performance estimate. The horizontal axis is the Rule-B top1--top2 score margin, and the vertical axis is the realized held-out difference U-F1(C)$-$U-F1(B). The historical full-data refit threshold is shown only as a descriptive regime marker; the quantitative gate results above use outer leave-one-target-out thresholds.
 
-\begin{figure*}[t]
+\begin{figure*}[!b]
     \centering
     \includegraphics[width=0.72\textwidth]{f05_bc_gate_margin_vs_delta_uf1.pdf}
     \caption{Relationship between the Rule-B score margin and the held-out U-F1 difference between Rule C and Rule B. The vertical line is the historical full-data refit threshold used only to visualize the learned regime; performance claims use outer cross-fitted thresholds.}
@@ -91,7 +91,7 @@ The gate chooses the better B/C expert in 24/30 groups (80.0\%) and in 22/28 gro
 
 Mean improvement alone would hide the main robustness benefit. Rule C loses to Rule B by at least 0.10 U-F1 in seven of the 30 decision groups. The frozen gate demotes Rule C in all 7/7 of those cases.
 
-\begin{figure*}[t]
+\begin{figure*}[!t]
     \centering
     \includegraphics[width=0.78\textwidth]{f06_per_target_bc_gate_uf1.pdf}
     \caption{Per-target U-F1 for Rule B, Rule C, and the cross-fitted B/C gate across six replications. The plot makes the Burst/PA2 Rule-C tail and the remaining Hop/PA4 weakness explicit.}
@@ -102,7 +102,7 @@ Burst/PA2 is routed to Rule B in all 6/6 replications. This suppresses the entir
 
 The remaining selector error is summarized in Fig.~\ref{fig:f07_regret}. The gate selects the full-oracle top surrogate in 18/30 groups and a top-two surrogate in 24/30. Its mean U-F1 regret is 0.0314, the median regret is zero, and the worst regret is 0.2947. The residual worst case is Hop/PA4 p1t0, where the gate trusts Rule B although Rule C would have improved U-F1 by 0.2947.
 
-\begin{figure*}[t]
+\begin{figure*}[!b]
     \centering
     \includegraphics[width=0.48\textwidth]{f07a_selector_uf1_regret.pdf}\hfill
     \includegraphics[width=0.48\textwidth]{f07b_selector_rank_distribution.pdf}

@@ -8,6 +8,8 @@
 \usepackage{xcolor}
 \usepackage{multirow}
 \usepackage{placeins}
+\usepackage{stfloats}
+\usepackage{balance}
 
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
@@ -25,6 +27,7 @@
 }
 
 \begin{document}
+\raggedbottom
 
 \maketitle
 
@@ -64,6 +67,7 @@ open-set recognition, RF signal classification, preliminary actions, target-blin
 \label{sec:conclusion}
 \input{sections/7-conclusion}
 
+\balance
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 
