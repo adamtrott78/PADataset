@@ -44,7 +44,7 @@ We next compare the complete directional behavior of DQNGuard, RF-adapted DQN-ID
     \caption{All-120 Direction Method Summary}
     \label{tab:t01_methods}
     \small
-    \input{../tables/t01_all120_method_summary.tex}
+    \resizebox{\columnwidth}{!}{\input{../tables/t01_all120_method_summary.tex}}
 \end{table}
 
 Across all 120 cases, DQNGuard obtains U-F1 $0.6975\pm0.3056$, KR $0.0557\pm0.0090$, and OSR macro-F1 $0.8037\pm0.1375$. VarMax has a slightly higher mean U-F1 of $0.7184\pm0.2099$, but its KR is substantially higher at $0.1459\pm0.0289$, and its OSR macro-F1 is lower at $0.7599\pm0.0867$. RF-adapted DQN-IDS-style is weaker on the expanded study, with U-F1 $0.3106\pm0.3477$, KR $0.1782\pm0.3042$, and OSR macro-F1 $0.5579\pm0.1449$.
@@ -115,7 +115,7 @@ The gate therefore reduces surrogate risk substantially without making surrogate
 \begin{figure*}[t]
     \centering
     \includegraphics[width=0.9\textwidth]{f08_seed_responsiveness_choice_grid.pdf}
-    \caption{Replication-level surrogate choices for Rules A/B/C, the frozen B/C gate, and the retrospective full four-surrogate oracle. This diagnostic separates selector responsiveness from a single fixed-surrogate policy; the oracle column is non-deployable and is shown only for comparison.}
+    \caption{Replication-level surrogate choices for Rules A/B/C, the frozen B/C gate, and the retrospective full four-surrogate oracle. Cell labels use S=Scan, B=Burst, Su=Sustain, H=Hop, and R=Replay. This diagnostic separates selector responsiveness from a single fixed-surrogate policy; the oracle column is non-deployable and is shown only for comparison.}
     \label{fig:f08_choices}
 \end{figure*}
 

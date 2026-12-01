@@ -34,7 +34,7 @@ The conference study showed that surrogate-open calibration can work well, but t
 
 For every target and replication, each of the four eligible surrogate candidates is assigned target-blind diagnostic scores. We retain three frozen selector rules, denoted A, B, and C. Each selector ranks the four candidates independently and nominates one surrogate.
 
-\paragraph{Rule A.}
+\paragraph{Rule A}
 Rule A scores each candidate by its surrogate calibration-open recall at the known-only rejection threshold; higher is better. Let $a(s)$ denote this calibration-open recall for candidate surrogate $s$. Rule A selects
 \begin{equation}
     s_A
@@ -43,7 +43,7 @@ Rule A scores each candidate by its surrogate calibration-open recall at the kno
 \end{equation}
 This definition is recovered from the frozen 30-decision selector analysis and does not consume target-open performance.
 
-\paragraph{Rule B.}
+\paragraph{Rule B}
 Rule B ranks candidates by \texttt{confidence\_geometry\_score}. Let $b(s)$ denote this score for candidate surrogate $s$. Rule B selects
 \begin{equation}
     s_B
@@ -51,7 +51,7 @@ Rule B ranks candidates by \texttt{confidence\_geometry\_score}. Let $b(s)$ deno
     \arg\max_{s\in\mathcal{S}_t} b(s).
 \end{equation}
 
-\paragraph{Rule C.}
+\paragraph{Rule C}
 Rule C independently ranks candidates by \texttt{sur\_centroid\_margin\_median}. Let $c(s)$ denote this score. Rule C selects
 \begin{equation}
     s_C
@@ -90,7 +90,7 @@ The gate threshold is evaluated with outer leave-one-target-out cross-fitting. T
 
 At gate inference for the held-out target, the available information is limited to surrogate-side quantities: Rule-B candidate scores and ranks, the margin $m_B$, Rule-C candidate scores, and the two expert nominations. The gate does not consume the held-out target's samples, labels, U-F1, KR, OSR macro-F1, or target-aware test diagnostics. Target outcomes are revealed only after the gate decision is frozen for evaluation.
 
-The five held-out-target thresholds are 43.119873 for Scan, 39.370673 for Burst, 39.370673 for Sustain, 39.370673 for Hop, and 37.094547 for Replay. A final historical refit on all 30 groups gives $\theta=39.37067277177854$ and reproduces the same 30 decisions. Journal performance claims nevertheless use the cross-fitted decisions; the full-data refit is a deployment-form rule fit after evaluation rather than an independent test result.
+The five held-out-target thresholds are 43.119873 for Scan, 39.370673 for Burst, 39.370673 for Sustain, 39.370673 for Hop, and 37.094547 for Replay. A final historical refit on all 30 groups gives $\theta=39.370673$ and reproduces the same 30 decisions. Journal performance claims nevertheless use the cross-fitted decisions; the full-data refit is a deployment-form rule fit after evaluation rather than an independent test result.
 
 \subsection{Diagnostic Oracles}
 \label{subsec:oracles}
