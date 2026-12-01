@@ -16,8 +16,6 @@ The matrix exposes a large structured surrogate effect. For Scan, Hop is the str
 
 These differences are too large to treat surrogate identity as a benign calibration detail. The journal problem is therefore not only whether DQNGuard can reject an unknown PA, but whether a deployment can choose surrogate evidence without already knowing the target unknown.
 
-\FloatBarrier
-
 \subsection{RQ2: Method Robustness Must Be Interpreted With Known Rejection}
 \label{subsec:rq2_results}
 
@@ -53,8 +51,6 @@ Across all 120 cases, DQNGuard obtains U-F1 $0.6975\pm0.3056$, KR $0.0557\pm0.00
 
 The operating-point distinction is important. A higher unknown score is not automatically preferable if it is obtained by rejecting much more known traffic. DQNGuard's all-direction mean is therefore best interpreted jointly with its low KR and higher OSR macro-F1, not as a single-metric ranking. These all-direction results also use a different evidence partition from the historical fixed-surrogate MILCOM comparison and are not presented as a direct repeat.
 
-\FloatBarrier
-
 \subsection{RQ3: Target-Blind Selection Recovers Much of the Surrogate Opportunity}
 \label{subsec:rq3_results}
 
@@ -89,8 +85,6 @@ Figure~\ref{fig:f05_gate} explains the gate rather than serving as its performan
 \end{figure*}
 
 The gate chooses the better B/C expert in 24/30 groups (80.0\%) and in 22/28 groups (78.6\%) where B and C disagree. It closes 87.1\% of the U-F1 gap between random surrogate expectation and the retrospective best of all four surrogates, leaving only 0.0174 U-F1 to the retrospective B/C meta-oracle. The result shows that a single target-blind confidence-margin signal captures much of the useful expert-regime structure without consuming the held-out target's outcomes.
-
-\FloatBarrier
 
 \subsection{RQ4: The Gate Suppresses Catastrophic Selector Failures but Does Not Eliminate Risk}
 \label{subsec:rq4_results}
