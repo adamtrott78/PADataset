@@ -7,7 +7,7 @@
 - Working branch: `mth602-final-multisurrogate-dqnguard-v1`
 - Branch base: `a8f952c7cf964730a01b2dc5c6cd75850912f94f`
 - Course role: MTH 602 final-project research implementation
-- Status: ACTIVE — design/baseline freeze
+- Status: ACTIVE — frozen B/C gate; final-project closeout
 - Scientific owner: PADataset
 - Class-facing owner: `adamtrott78/MTH602-AdamTrott/project/`
 
@@ -427,3 +427,81 @@ The contract fixes per-target identity, metrics, known-only threshold semantics,
 architecture-specific provenance, deterministic smoke invariants, and reducer
 rules. Architecture C may now enter Stage 03 smoke implementation; target-test
 labels remain forbidden for tuning.
+
+## Current MTH602 surrogate-all closeout status
+
+**2026-12-01 — B/C GATE FROZEN; STOP RULE MET.**
+
+Authoritative execution/recovery state:
+
+- Workspace Control durable task: `mth602-final-multisurrogate-dqnguard-v1`
+- PADataset execution SHA verified by Workspace Shell:
+  `befe383fd67c8bca8d8ce370344b33c7e13cd52f`
+- Frozen robustness inventory: 120 target←surrogate directions, 30 target×rep selector groups, four surrogate candidates/group.
+- No target-test outcome is consumed by the gate at inference.
+
+Frozen gate:
+
+1. Compute Rule B (`confidence_geometry_score`) for all four surrogate candidates.
+2. Rank Rule-B scores descending and compute
+   `B_margin = top1_score - top2_score`.
+3. Rule B and Rule C each nominate one surrogate.
+4. `TRUST_RULE_C` iff `B_margin >= threshold`; otherwise
+   `TRUST_RULE_B`.
+
+Outer leave-one-target-out cross-fit thresholds:
+
+- hold PA1: `43.11987258921783`
+- hold PA2: `39.37067277177854`
+- hold PA3: `39.37067277177854`
+- hold PA4: `39.37067277177854`
+- hold PA8: `37.09454743902094`
+
+Final refit threshold using all 30 historical groups:
+
+`39.37067277177854`
+
+The final refit reproduces the same 30 decisions as the cross-fitted fold-specific thresholds.
+
+Cross-fitted result:
+
+- B-vs-C expert choice: **24/30 (80.0%)**
+- selected DQNGuard U-F1: **0.910396 ± 0.109285**
+- selected KR: **0.056167 ± 0.006046**
+- selected OSR macro-F1: **0.903917 ± 0.071835**
+- top-1 surrogate: **18/30**
+- top-2 surrogate: **24/30**
+- mean / median / worst U-F1 regret:
+  **0.031426 / 0.000000 / 0.294674**
+- paired U-F1 gain vs Rule B: **+0.056960**
+- paired U-F1 gain vs Rule C: **+0.081894**
+- paired U-F1 gain vs random/all-surrogate expectation: **+0.212871**
+- full four-surrogate oracle-gap closure from random: **87.14%**
+- remaining U-F1 gap to retrospective B/C meta-oracle: **0.017438**
+
+Catastrophic-tail result:
+
+- Rule C loses to Rule B by at least 0.10 U-F1 in 7/30 groups.
+- The frozen gate demotes C in **all 7/7** of those cases.
+- PA2 is `TRUST_RULE_B` on **6/6** reps, suppressing the full Rule-C PA2 tail, including the p0t1 B-vs-C delta of **0.668978 U-F1**.
+- PA4 p0t1, where C loses **0.584405 U-F1** to B, is also correctly demoted.
+
+### MTH602 stop decision
+
+The predeclared stop rule is satisfied: approximately U-F1 >= 0.90,
+KR <= 0.06, with material Rule-C catastrophic-tail suppression.
+
+**Freeze the simple gate. Do not run the shallow tree, logistic gate, direct
+four-way surrogate-all selector, or generated/synthetic-surrogate experiments
+for the MTH602 final project.**
+
+### Next executable work
+
+Final-project closeout only:
+
+1. persist canonical machine-readable gate tables and provenance;
+2. produce robustness and Rule A/B/C/gate comparison tables/figures;
+3. produce picker regret/rank and seed-responsiveness/choice figures;
+4. produce final DQNGuard vs DQN-IDS vs VarMax vs random vs picker vs oracle comparison;
+5. write methods, results/discussion, limitations, reproducibility, and Future Work;
+6. keep synthetic/learned pseudo-unknown surrogate generation in journal Future Work.
