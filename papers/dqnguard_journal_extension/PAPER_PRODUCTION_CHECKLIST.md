@@ -301,6 +301,8 @@ Secondary candidates are recorded in:
 
 For **each** priority exemplar:
 
+> **Processing rule:** handle exemplars strictly one at a time. Do not open/analyze the next paper until the current paper has its exact-file verification, complete page audit, Mathpix cross-check, final exemplar card, and checklist/registry promotion finished.
+
 - [ ] Acquire the exact paper version chosen for analysis.
 - [ ] Store the exact PDF.
 - [ ] Record source URL/DOI/version/date.
@@ -334,10 +336,13 @@ For **each** priority exemplar:
 **Identity:** DOI `10.1109/JIOT.2025.3559183`; PDF SHA-256 `25863ea83a5f9a3648c6784304a696a88141fd1c82e5ef62847cdb4592852294`.
 
 ### 8.3 DQN open-set IIoT
-- [ ] PDF.
-- [ ] PNG pages.
-- [ ] MMD.
-- [ ] exemplar card.
+- [x] exact 15-page IEEE Xplore published PDF obtained and hash-verified.
+- [x] all 15 pages rendered and visually audited.
+- [x] Mathpix Markdown verified complete through references/author biographies.
+- [x] verification manifest recorded.
+- [x] final exemplar card completed.
+
+**Identity:** DOI `10.1109/JIOT.2023.3333903`; PDF SHA-256 `d38961bd2c5df2e2581140d602af87e3bd8d6de61578f28caae1aa3b4979fdbc`.
 
 ### 8.4 Unauthorized-broadcast open-set anomaly
 - [ ] PDF.
