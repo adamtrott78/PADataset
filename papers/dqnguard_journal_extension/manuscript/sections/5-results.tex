@@ -1,2 +1,113 @@
-% Phase-12 evidence-heavy drafting target.
-\TODO{Draft RQ1-RQ4 in the frozen visual order from MANUSCRIPT_BLUEPRINT.md.}
+The Results section follows the four research questions from the manuscript blueprint. The sequence moves from the robustness phenomenon, to method-level operating behavior, to target-blind selection, and finally to tail risk and residual failure.
+
+\subsection{RQ1: Surrogate Identity Creates Large Transfer Variability}
+\label{subsec:rq1_results}
+
+Figure~\ref{fig:f01_ts} asks the first question: how strongly does DQNGuard depend on the surrogate-open PA? Rows are held-out target PAs, columns are surrogate candidates, and each cell is the mean U-F1 across six replications.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.72\textwidth]{f01_dqnguard_allseed_ts_uf1.pdf}
+    \caption{DQNGuard target--surrogate robustness across the five PA identities. Each off-diagonal cell reports mean U-F1 over six replications for one ordered target--surrogate direction; the diagonal is invalid because the target cannot serve as its own surrogate.}
+    \label{fig:f01_ts}
+\end{figure*}
+
+The matrix exposes a large structured surrogate effect. For Scan, Hop is the strongest surrogate (0.9019 mean U-F1), whereas Burst and Replay yield only 0.2191 and 0.2113. Burst is even more sensitive: Replay reaches 0.9847, while Hop collapses to 0.0920. Sustain is comparatively stable across its four surrogates (0.8873--0.9528), whereas Hop ranges from 0.2690 with Burst to 0.8666 with Scan. Replay is best paired with Burst at 0.9770.
+
+These differences are too large to treat surrogate identity as a benign calibration detail. The journal problem is therefore not only whether DQNGuard can reject an unknown PA, but whether a deployment can choose surrogate evidence without already knowing the target unknown.
+
+\subsection{RQ2: Method Robustness Must Be Interpreted With Known Rejection}
+\label{subsec:rq2_results}
+
+We next compare the complete directional behavior of DQNGuard, RF-adapted DQN-IDS-style, and VarMax. Figure~\ref{fig:f02_methods} preserves the same target/surrogate ordering and U-F1 scale for all three methods, while Fig.~\ref{fig:f03_methods} and Table~\ref{tab:t01_methods} summarize the 120-case operating tradeoff.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.32\textwidth]{f02_dqnguard_allseed_ts_uf1.pdf}\hfill
+    \includegraphics[width=0.32\textwidth]{f02_dqn_ids_style_allseed_ts_uf1.pdf}\hfill
+    \includegraphics[width=0.32\textwidth]{f02_varmax_allseed_ts_uf1.pdf}
+    \caption{Directional U-F1 for DQNGuard (left), RF-adapted DQN-IDS-style (center), and VarMax (right) over the same 20 target--surrogate cells, each averaged across six replications with a common [0,1] scale.}
+    \label{fig:f02_methods}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.32\textwidth]{f03a_overall_120_uf1.pdf}\hfill
+    \includegraphics[width=0.32\textwidth]{f03b_overall_120_kr.pdf}\hfill
+    \includegraphics[width=0.32\textwidth]{f03c_overall_120_osr_macro_f1.pdf}
+    \caption{Overall method behavior across the 120 directional cases: U-F1 (left), known rejection rate (center; lower is better), and OSR macro-F1 (right). Error bars represent dispersion across the complete directional set.}
+    \label{fig:f03_methods}
+\end{figure*}
+
+\begin{table}[t]
+    \centering
+    \caption{All-120 Direction Method Summary}
+    \label{tab:t01_methods}
+    \small
+    \input{../tables/t01_all120_method_summary.tex}
+\end{table}
+
+Across all 120 cases, DQNGuard obtains U-F1 $0.6975\pm0.3056$, KR $0.0557\pm0.0090$, and OSR macro-F1 $0.8037\pm0.1375$. VarMax has a slightly higher mean U-F1 of $0.7184\pm0.2099$, but its KR is substantially higher at $0.1459\pm0.0289$, and its OSR macro-F1 is lower at $0.7599\pm0.0867$. RF-adapted DQN-IDS-style is weaker on the expanded study, with U-F1 $0.3106\pm0.3477$, KR $0.1782\pm0.3042$, and OSR macro-F1 $0.5579\pm0.1449$.
+
+The operating-point distinction is important. A higher unknown score is not automatically preferable if it is obtained by rejecting much more known traffic. DQNGuard's all-direction mean is therefore best interpreted jointly with its low KR and higher OSR macro-F1, not as a single-metric ranking. These all-direction results also use a different evidence partition from the historical fixed-surrogate MILCOM comparison and are not presented as a direct repeat.
+
+\subsection{RQ3: Target-Blind Selection Recovers Much of the Surrogate Opportunity}
+\label{subsec:rq3_results}
+
+The previous results establish both a problem and an opportunity: the four candidate surrogates within one target$\times$rep group can differ substantially. Figure~\ref{fig:f04_selectors} and Table~\ref{tab:t02_selectors} compare target-blind selectors with random selection and two retrospective diagnostic oracles.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{f04_selector_progression_uf1.pdf}
+    \caption{Selector progression from uniform random surrogate expectation through Rules A/B/C and the cross-fitted B/C gate. The B/C meta-oracle and full four-surrogate oracle are retrospective diagnostics, not deployable policies.}
+    \label{fig:f04_selectors}
+\end{figure}
+
+\begin{table}[t]
+    \centering
+    \caption{Target-Blind Selector and Diagnostic-Oracle Summary}
+    \label{tab:t02_selectors}
+    \small
+    \input{../tables/t02_selector_summary.tex}
+\end{table}
+
+Uniform random surrogate selection yields U-F1 0.6975, KR 0.0557, and OSR macro-F1 0.8037. The three frozen selectors improve expected U-F1: Rule A reaches 0.8289, Rule B 0.8534, and Rule C 0.8285, while keeping KR near 0.055--0.058. No single rule is sufficient, however, because Rules B and C have complementary failure regimes.
+
+The cross-fitted B/C gate raises selected U-F1 to $0.9104\pm0.1093$ with 95\% CI $[0.8696,0.9512]$, while selected KR remains $0.0562\pm0.0060$ with 95\% CI $[0.0539,0.0584]$. OSR macro-F1 is $0.9039\pm0.0718$. Relative to the strongest single frozen selector, Rule B, the paired U-F1 gain is 0.0570; relative to Rule C it is 0.0819; and relative to random surrogate expectation it is 0.2129.
+
+Figure~\ref{fig:f05_gate} explains the gate rather than serving as its performance estimate. The horizontal axis is the Rule-B top1--top2 score margin, and the vertical axis is the realized held-out difference U-F1(C)$-$U-F1(B). The historical full-data refit threshold is shown only as a descriptive regime marker; the quantitative gate results above use outer leave-one-target-out thresholds.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.72\textwidth]{f05_bc_gate_margin_vs_delta_uf1.pdf}
+    \caption{Relationship between the Rule-B score margin and the held-out U-F1 difference between Rule C and Rule B. The vertical line is the historical full-data refit threshold used only to visualize the learned regime; performance claims use outer cross-fitted thresholds.}
+    \label{fig:f05_gate}
+\end{figure*}
+
+The gate chooses the better B/C expert in 24/30 groups (80.0\%) and in 22/28 groups (78.6\%) where B and C disagree. It closes 87.1\% of the U-F1 gap between random surrogate expectation and the retrospective best of all four surrogates, leaving only 0.0174 U-F1 to the retrospective B/C meta-oracle. The result shows that a single target-blind confidence-margin signal captures much of the useful expert-regime structure without consuming the held-out target's outcomes.
+
+\subsection{RQ4: The Gate Suppresses Catastrophic Selector Failures but Does Not Eliminate Risk}
+\label{subsec:rq4_results}
+
+Mean improvement alone would hide the main robustness benefit. Rule C loses to Rule B by at least 0.10 U-F1 in seven of the 30 decision groups. The frozen gate demotes Rule C in all 7/7 of those cases.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.78\textwidth]{f06_per_target_bc_gate_uf1.pdf}
+    \caption{Per-target U-F1 for Rule B, Rule C, and the cross-fitted B/C gate across six replications. The plot makes the Burst/PA2 Rule-C tail and the remaining Hop/PA4 weakness explicit.}
+    \label{fig:f06_tail}
+\end{figure*}
+
+Burst/PA2 is routed to Rule B in all 6/6 replications. This suppresses the entire Rule-C Burst tail, including p0t1, where Rule C is 0.6690 U-F1 worse than Rule B. Hop/PA4 p0t1, where Rule C is 0.5844 worse than Rule B, is also correctly demoted. These are not small mean effects; they are large target-specific failures that the gate prevents.
+
+The remaining selector error is summarized in Fig.~\ref{fig:f07_regret}. The gate selects the full-oracle top surrogate in 18/30 groups and a top-two surrogate in 24/30. Its mean U-F1 regret is 0.0314, the median regret is zero, and the worst regret is 0.2947. The residual worst case is Hop/PA4 p1t0, where the gate trusts Rule B although Rule C would have improved U-F1 by 0.2947.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.48\textwidth]{f07a_selector_uf1_regret.pdf}\hfill
+    \includegraphics[width=0.48\textwidth]{f07b_selector_rank_distribution.pdf}
+    \caption{Selector error relative to the retrospective full four-surrogate oracle. Left: U-F1 regret distribution. Right: selected-surrogate rank distribution. The oracle is diagnostic and is used only to quantify remaining selection opportunity.}
+    \label{fig:f07_regret}
+\end{figure*}
+
+The gate therefore reduces surrogate risk substantially without making surrogate dependence disappear. The residual Hop miss and the remaining gap to the full oracle motivate the scope and Future Work boundaries discussed next.

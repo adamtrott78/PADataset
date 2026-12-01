@@ -1,2 +1,59 @@
-% Phase-12 evidence-heavy drafting target.
-\TODO{Draft 20 directions x six replications, 120 cases, three methods, selector groups, cross-fitting, metrics, uncertainty, and evidence partition.}
+The experimental design is constructed to test robustness rather than merely increase sample count. Each experiment preserves the target-open firewall, the known-rejection operating semantics, and the distinction between the historical fixed-surrogate conference evidence and the expanded journal evidence.
+
+\subsection{RF Dataset and PA Taxonomy}
+\label{subsec:journal_dataset}
+
+We retain the OTA RF corpus and five preliminary-action classes from the conference study: Scan, Burst, Sustain, Hop, and Replay~\cite{trott2026dqnguardjournalprior}. The corpus contains WiFi, Bluetooth, and Zigbee emissions captured with two Ettus USRP N210 radios. The historical capture setup used a 2.437~GHz center frequency with TX/RX gains of 30/10~dB. Each spliced OTA window contains 400,000 complex I/Q samples; at 12.5~MS/s this corresponds to 32~ms.
+
+The journal extension does not alter the underlying PA meaning or backbone evidence contract. Its new experimental unit is the ordered target--surrogate direction.
+
+\subsection{Complete Target--Surrogate Design}
+\label{subsec:complete_ts_design}
+
+For each target PA, every other PA is evaluated as a surrogate-open candidate. With five PAs, this yields
+\begin{equation}
+    5\times4=20
+\end{equation}
+ordered target--surrogate directions. In each direction, the target and surrogate are excluded from the three-class known set. The target remains unavailable to the main selector/calibration process and appears only during held-out evaluation.
+
+Each of the 20 directions is evaluated under six frozen replication settings, producing exactly 120 directional cases. We report both aggregate behavior across these 120 cases and the six-rep mean/dispersion for each Target--Surrogate cell. This design separates structural target/surrogate effects from a single favorable replication.
+
+\subsection{Decision-Head Comparison}
+\label{subsec:method_comparison_design}
+
+The canonical robustness table evaluates three decision-head families over the same 20-direction structure:
+
+\begin{itemize}
+    \item \textbf{DQNGuard}, using the inherited known-budgeted decision layer;
+    \item \textbf{RF-adapted DQN-IDS-style}, a confidence-state DQN comparison head adapted to the RF backbone outputs; and
+    \item \textbf{VarMax}, the confidence/uncertainty decision-layer baseline.
+\end{itemize}
+
+The DQN-IDS-style label is deliberate: we compare an RF-adapted decision head motivated by the original DQN-IDS mechanism rather than claiming a literal reproduction of its original non-RF system.
+
+\subsection{Selector and Gate Evaluation}
+\label{subsec:selector_eval}
+
+For each of the five targets and six replications, the four eligible DQNGuard surrogate candidates form one selector decision group. The selector study therefore contains
+\begin{equation}
+    5\times6=30
+\end{equation}
+groups, each with four candidate surrogates.
+
+We evaluate uniform random surrogate selection, Rules A/B/C, the frozen cross-fitted B/C margin gate, a retrospective B/C meta-oracle, and the full four-surrogate oracle. The random baseline is the group-wise average over all four candidates and measures expected performance when no surrogate information is used. The two oracles are diagnostic and are never treated as deployable policies.
+
+The B/C gate uses outer leave-one-target-out threshold fitting as described in Section~\ref{subsec:crossfit}. For each held-out target, all six groups for that target are excluded while the threshold is fit on the other 24 groups.
+
+\subsection{Metrics and Uncertainty}
+\label{subsec:journal_metrics}
+
+The primary unknown-detection metric is unknown-class F1 (U-F1). We also report known rejection rate (KR), the fraction of known test samples rejected as unknown, and OSR macro-F1, which averages the known classes and unknown class. KR is an operating-cost metric: a method cannot be interpreted as improving unknown detection if the improvement comes from rejecting excessive known samples.
+
+For the all-direction method comparison, means and sample standard deviations are computed over the 120 directional cases. For selector policies, the unit is the 30 target$\times$rep decision groups. For the frozen gate, we additionally report 95\% confidence intervals for selected U-F1 and KR, together with selected-surrogate rank and U-F1 regret relative to the retrospective best of the four candidate surrogates.
+
+\subsection{Evidence Partitions and Provenance}
+\label{subsec:evidence_partitions}
+
+The historical MILCOM fixed-Scan-surrogate result and the journal all-direction study are different evidence partitions. The conference result establishes fixed-surrogate feasibility; the journal results characterize robustness across every ordered target--surrogate direction and six replications. We therefore do not treat the all-direction mean as a direct repetition of the historical conference average.
+
+All journal figures and tables are generated from tracked CSV/JSON evidence. The canonical 120-direction table, six-rep cell summary, selector-group outcomes, cross-fitted gate decisions, and gate summary are treated as authority over manuscript prose. The surviving experimental lineage uses pooled length 16,384; the accepted conference manuscript's historical 8,192 wording is preserved as a provenance conflict rather than silently rewritten.

@@ -241,15 +241,15 @@ Key frozen decisions:
 ## Immediate next action — Phase 12 manuscript construction
 
 1. **DONE:** isolated IEEE journal LaTeX source root created at `manuscript/`; MILCOM source preserved unchanged; bibliography seeded from MILCOM plus a prior-paper entry; asset/build commands defined.
-2. next, reuse inherited MILCOM material only where scientific truth is unchanged and draft evidence-heavy sections first:
-   - Methodology additions;
-   - Experimental Design;
-   - Results RQ1–RQ4;
-   - Discussion / Limitations;
-3. wire generated figures/tables directly into those sections as the prose stabilizes;
-4. draft Related Work / Introduction / Conclusion next;
-5. write Abstract last;
-6. compile and visually audit the rendered manuscript.
+2. **FIRST EVIDENCE-HEAVY DRAFT COMPLETE:** Methodology, Experimental Design, Results RQ1–RQ4, and Discussion/Limitations now contain evidence-grounded prose and F1–F7/T1–T2 wiring.
+3. one provenance gap is intentionally still visible: the repository's frozen summary identifies Rule A only as the historical Rule-A selector and does not carry its exact score definition. The manuscript has a TODO rather than an inferred definition.
+4. remaining technical-core cleanup:
+   - recover exact Rule-A selector provenance;
+   - decide whether F8 seed-responsiveness belongs in main text or supplement and add prose if retained;
+   - add the explicit reproducibility statement;
+   - compile/validate the asset and LaTeX build.
+5. then draft Related Work / Introduction / Conclusion;
+6. write Abstract last and run the three-view manuscript audit.
 
 Scientific experimentation remains frozen unless drafting exposes a genuine evidence gap.
 

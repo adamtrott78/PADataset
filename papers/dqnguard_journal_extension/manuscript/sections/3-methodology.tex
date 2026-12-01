@@ -1,2 +1,93 @@
-% Phase-12 evidence-heavy drafting target.
-\TODO{Draft target-blind surrogate selection, Rules A/B/C, B-margin, B/C gate, cross-fitting, leakage firewall, and diagnostic-oracle boundary.}
+This section first summarizes the inherited DQNGuard evidence flow and then defines the journal-specific target-blind surrogate-selection layer. The journal novelty is not a new RF backbone. It is a robustness and selection mechanism that operates over candidate surrogate-open calibrations while preserving the original known-rejection constraint.
+
+\subsection{Inherited DQNGuard Evidence Flow}
+\label{subsec:inherited_dqnguard}
+
+We retain the RF preliminary-action (PA) formulation and the multi-domain DQNGuard decision layer from the prior conference study~\cite{trott2026dqnguardjournalprior}. The evaluated PA taxonomy contains Scan, Burst, Sustain, Hop, and Replay. For an OTA RF window $x$, the inherited backbone fuses IQ, FFT, DCT, and polar representations and produces a closed-set PA prediction together with confidence, logit, and intermediate-feature evidence. DQNGuard then decides whether the closed-set prediction should be retained as known PA evidence or routed as an unknown behavior for downstream analysis.
+
+The final open-set operating threshold remains known-budgeted. Let $r(x)$ denote the DQNGuard nonconformity score for a known calibration sample and let $\beta$ be the allowed known-rejection budget. The threshold is
+\begin{equation}
+    \tau_{\beta}
+    =
+    Q_{1-\beta}
+    \left(
+        r(x)\mid x\in\mathcal{D}_{\mathrm{cal}}^{\mathrm{known}}
+    \right),
+\end{equation}
+with $\beta=0.05$ in the present study. A test window is rejected as unknown when $r(x)\geq\tau_\beta$. This constraint is central to the journal analysis: improved unknown detection is not useful if it is obtained by indiscriminately discarding known PA evidence.
+
+\subsection{Target--Surrogate Robustness Problem}
+\label{subsec:target_surrogate_problem}
+
+Surrogate-open calibration withholds one non-target PA as open evidence while a different PA is held out as the target unknown. For target $t$, let
+\begin{equation}
+    \mathcal{S}_t
+    =
+    \{s:\;s\neq t\}
+\end{equation}
+denote the four eligible surrogate candidates. The remaining three PAs form the known set. Each candidate $s\in\mathcal{S}_t$ therefore induces a valid DQNGuard calibration/evaluation configuration without exposing target-open examples to the selector.
+
+The conference study showed that surrogate-open calibration can work well, but the complete Target--Surrogate matrix also showed that surrogate candidates are not interchangeable. The journal problem is therefore a selection problem: choose a useful surrogate from $\mathcal{S}_t$ using only evidence available without the held-out target's open-set outcomes.
+
+\subsection{Target-Blind Surrogate Selectors}
+\label{subsec:selectors}
+
+For every target and replication, each of the four eligible surrogate candidates is assigned target-blind diagnostic scores. We retain three frozen selector rules, denoted A, B, and C. Each selector ranks the four candidates independently and nominates one surrogate.
+
+\paragraph{Rule A.}
+Rule A is retained as the frozen historical selector baseline used in the completed selector study.
+\TODO{Insert the exact Rule-A score definition from its canonical selector-provenance source. The outcome tables alone are insufficient to reconstruct it, so the definition must not be inferred.}
+
+\paragraph{Rule B.}
+Rule B ranks candidates by \texttt{confidence\_geometry\_score}. Let $b(s)$ denote this score for candidate surrogate $s$. Rule B selects
+\begin{equation}
+    s_B
+    =
+    \arg\max_{s\in\mathcal{S}_t} b(s).
+\end{equation}
+
+\paragraph{Rule C.}
+Rule C independently ranks candidates by \texttt{sur\_centroid\_margin\_median}. Let $c(s)$ denote this score. Rule C selects
+\begin{equation}
+    s_C
+    =
+    \arg\max_{s\in\mathcal{S}_t} c(s).
+\end{equation}
+
+Rules B and C are treated as complementary experts rather than globally ordered selectors. In the frozen evidence, each rule succeeds in regimes where the other can fail badly. The journal method therefore does not attempt to average their raw scores, because the scores have different semantics. Instead, it learns when to trust one expert over the other.
+
+\subsection{B/C Confidence-Margin Gate}
+\label{subsec:bc_gate}
+
+Let $b_{(1)}$ and $b_{(2)}$ be the largest and second-largest Rule-B scores among the four surrogate candidates. We define the Rule-B margin
+\begin{equation}
+    m_B = b_{(1)} - b_{(2)}.
+    \label{eq:b_margin}
+\end{equation}
+The margin is a regime indicator; it is not itself a claim that Rule B should be trusted when its margin is large. Empirically, the training-target groups show that sufficiently large Rule-B separation identifies regimes in which Rule C is more often the better expert.
+
+For scalar threshold $\theta$, the gate selects
+\begin{equation}
+s_{\mathrm{gate}}
+=
+\begin{cases}
+s_C, & m_B \geq \theta,\\
+s_B, & m_B < \theta.
+\end{cases}
+\label{eq:bc_gate}
+\end{equation}
+Thus, the gate never directly ranks all four surrogates using target performance. It only chooses between two target-blind expert nominations.
+
+\subsection{Leakage-Safe Threshold Fitting}
+\label{subsec:crossfit}
+
+The gate threshold is evaluated with outer leave-one-target-out cross-fitting. There are five target identities and six replication groups per target. For one held-out target, all six groups belonging to that target are removed. The scalar threshold $\theta$ is fit using only the remaining four targets (24 groups), where target outcomes are permitted only as training labels indicating which expert, B or C, was better. The fitted threshold is then applied unchanged to the six groups of the held-out target.
+
+At gate inference for the held-out target, the available information is limited to surrogate-side quantities: Rule-B candidate scores and ranks, the margin $m_B$, Rule-C candidate scores, and the two expert nominations. The gate does not consume the held-out target's samples, labels, U-F1, KR, OSR macro-F1, or target-aware test diagnostics. Target outcomes are revealed only after the gate decision is frozen for evaluation.
+
+The five held-out-target thresholds are 43.119873 for Scan, 39.370673 for Burst, 39.370673 for Sustain, 39.370673 for Hop, and 37.094547 for Replay. A final historical refit on all 30 groups gives $\theta=39.37067277177854$ and reproduces the same 30 decisions. Journal performance claims nevertheless use the cross-fitted decisions; the full-data refit is a deployment-form rule fit after evaluation rather than an independent test result.
+
+\subsection{Diagnostic Oracles}
+\label{subsec:oracles}
+
+Two retrospective quantities bound the remaining selection gap. The B/C meta-oracle chooses whichever of Rules B and C achieved higher held-out U-F1 after observing the outcomes. The full four-surrogate oracle retrospectively chooses the best of all four candidate surrogates. Neither oracle is deployable; both are used only to measure how much selection opportunity remains after the target-blind gate.

@@ -522,8 +522,8 @@ The MTH602 final report **is this manuscript**, not a separate school-only repor
 
 - [x] Create/verify IEEE journal LaTeX source root.
 - [x] Preserve MILCOM paper unchanged.
-- [ ] Reuse MILCOM source selectively where scientific truth is unchanged.
-- [ ] Wire generated journal figures/tables.
+- [x] Reuse MILCOM source selectively where scientific truth is unchanged.
+- [x] Wire generated journal figures/tables.
 - [x] Establish references.bib.
 - [ ] Add prior-conference-paper disclosure as appropriate.
 - [ ] Confirm build environment.
@@ -531,55 +531,55 @@ The MTH602 final report **is this manuscript**, not a separate school-only repor
 ## 12.2 Draft order — evidence-heavy sections first
 
 ### Methodology additions
-- [ ] target-blind surrogate selection problem.
+- [x] target-blind surrogate selection problem.
 - [ ] Rules A/B/C.
-- [ ] Rule B / Rule C complementary-expert interpretation.
-- [ ] B-margin definition.
-- [ ] B/C gate.
-- [ ] outer leave-one-target-out threshold fit.
-- [ ] leakage firewall.
-- [ ] deployable vs diagnostic quantities.
+- [x] Rule B / Rule C complementary-expert interpretation.
+- [x] B-margin definition.
+- [x] B/C gate.
+- [x] outer leave-one-target-out threshold fit.
+- [x] leakage firewall.
+- [x] deployable vs diagnostic quantities.
 
 ### Experimental Design
-- [ ] PA/task definition needed for this journal article.
-- [ ] 20 ordered target-surrogate directions.
-- [ ] six replication settings.
-- [ ] 120 directional cases.
-- [ ] DQNGuard / DQN-IDS-style / VarMax.
-- [ ] selector evaluation.
-- [ ] random expectation.
-- [ ] diagnostic oracles.
-- [ ] metrics: U-F1, KR, OSR macro-F1.
-- [ ] uncertainty/statistical reporting.
-- [ ] exact provenance and evidence boundaries.
+- [x] PA/task definition needed for this journal article.
+- [x] 20 ordered target-surrogate directions.
+- [x] six replication settings.
+- [x] 120 directional cases.
+- [x] DQNGuard / DQN-IDS-style / VarMax.
+- [x] selector evaluation.
+- [x] random expectation.
+- [x] diagnostic oracles.
+- [x] metrics: U-F1, KR, OSR macro-F1.
+- [x] uncertainty/statistical reporting.
+- [x] exact provenance and evidence boundaries.
 
 ### Results
-- [ ] surrogate-transfer heterogeneity.
-- [ ] method-level comparison.
-- [ ] selector A/B/C behavior.
-- [ ] B/C complementarity.
-- [ ] gate mechanism.
-- [ ] cross-fitted gate performance.
-- [ ] catastrophic-tail suppression.
-- [ ] PA2/Burst story.
-- [ ] residual PA4/Hop miss.
-- [ ] regret/rank.
+- [x] surrogate-transfer heterogeneity.
+- [x] method-level comparison.
+- [x] selector A/B/C behavior.
+- [x] B/C complementarity.
+- [x] gate mechanism.
+- [x] cross-fitted gate performance.
+- [x] catastrophic-tail suppression.
+- [x] PA2/Burst story.
+- [x] residual PA4/Hop miss.
+- [x] regret/rank.
 - [ ] seed responsiveness.
-- [ ] oracle-gap accounting.
+- [x] oracle-gap accounting.
 
 ### Discussion / limitations / reproducibility
-- [ ] why surrogate identity matters.
-- [ ] structural vs random instability.
-- [ ] why direct VarMax common-threshold competition does not mechanically transfer to surrogate-specific DQNGuard scorers.
-- [ ] B/C gate as expert-selection adaptation of surrogate-all philosophy.
-- [ ] five-PA taxonomy limitation.
-- [ ] single dataset/capture lineage limitation.
-- [ ] surrogate-availability assumption.
-- [ ] residual failure cases.
-- [ ] diagnostic-oracle boundary.
-- [ ] generated surrogates as future work.
-- [ ] multiple simultaneous unknowns as future work.
-- [ ] broader protocols/datasets as future work.
+- [x] why surrogate identity matters.
+- [x] structural vs random instability.
+- [x] why direct VarMax common-threshold competition does not mechanically transfer to surrogate-specific DQNGuard scorers.
+- [x] B/C gate as expert-selection adaptation of surrogate-all philosophy.
+- [x] five-PA taxonomy limitation.
+- [x] single dataset/capture lineage limitation.
+- [x] surrogate-availability assumption.
+- [x] residual failure cases.
+- [x] diagnostic-oracle boundary.
+- [x] generated surrogates as future work.
+- [x] multiple simultaneous unknowns as future work.
+- [x] broader protocols/datasets as future work.
 - [ ] reproducibility statement.
 
 ## 12.3 Adapt front matter after technical core stabilizes
