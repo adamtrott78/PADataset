@@ -19,7 +19,7 @@ Status vocabulary:
 | Catching Hackers by Watching Watts: A Measurement Study of Power-Only Attack Detection on Consumer IoT Devices | IEEE IoT-J 2026 | 14 pp. | ROBUSTNESS_STUDY_MODEL; FAILURE_REGIME_MODEL; RESULTS_NARRATIVE_MODEL; DISCUSSION_LIMITATIONS_MODEL | ANALYZED |
 | A Novel Radio Frequency Fingerprint Identification Scheme for Few-Shot Open-Set Recognition | IEEE IoT-J 2025 | 16 pp. | JOURNAL_VENUE_STYLE_MODEL; RF_OPEN_SET_MODEL; METHOD_EXPOSITION_MODEL; EXPERIMENT_DESIGN_MODEL | ANALYZED |
 | Deep Q-Network-Based Open-Set Intrusion Detection Solution for Industrial Internet of Things | IEEE IoT-J 2024 | 15 pp. | DQN_OPEN_SET_MODEL; LONG_FORM_METHOD_EXPOSITION_MODEL; BASELINE_NARRATIVE_MODEL | ANALYZED |
-| An Open-Set Supervised Anomaly Detection Method for Unauthorized Broadcasting Identification | IEEE IoT-J 2025 | 13 pp. | RF_OPEN_SET_MODEL; JOURNAL_VENUE_STYLE_MODEL; RESULTS_NARRATIVE_MODEL | INGEST_NEXT |
+| An Open-Set Supervised Anomaly Detection Method for Unauthorized Broadcasting Identification | IEEE IoT-J 2025 | 13 pp. | RF_OPEN_SET_MODEL; JOURNAL_VENUE_STYLE_MODEL; RESULTS_NARRATIVE_MODEL; CLAIM_BOUNDARY_MODEL | ANALYZED |
 | GRETEL: A Graph Attention Network for Low-SNR Spectrum Anomaly Detection in IoT Communications | IEEE IoT-J 2026 | 14 pp. | RF_ROBUSTNESS_MODEL; COMPUTATIONAL_ANALYSIS_MODEL; MULTI_FIGURE_RESULTS_NARRATIVE_MODEL | INGEST_NEXT |
 | HADES-IoT: A Practical and Effective Host-Based Anomaly Detection System for IoT Devices (Extended Version) | IEEE IoT-J 2022 | 19 pp. | CONFERENCE_EXTENSION_MODEL; LONG_FORM_SYSTEM_EVALUATION_MODEL | INGEST_NEXT |
 
@@ -53,3 +53,16 @@ This maps naturally to DQNGuard:
 - Journal limitations: residual target-specific failures and restricted PA/dataset scope.
 
 This is a composition analogy only, not a scientific equivalence.
+
+
+## Exemplar 4 extracted heuristic — Unauthorized Broadcasting
+
+This paper contributes a useful five-stage long-form Results pattern:
+
+1. evaluate the main method under the hardest operational condition;
+2. test temporal/distribution shift explicitly;
+3. isolate component and boundary behavior with ablation/sensitivity evidence;
+4. validate transfer on a distinct public RF dataset;
+5. close with adaptation/efficiency cost rather than accuracy alone.
+
+For DQNGuard, transfer the sequencing discipline, not the paper's lack of a dedicated Discussion. Our manuscript should preserve the corresponding operating-cost signal (KR), residual failure cases, no-leakage boundary, and explicit limitations beside the robustness results.

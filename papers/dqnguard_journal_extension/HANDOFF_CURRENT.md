@@ -3,7 +3,7 @@
 **Task:** `mth602-final-multisurrogate-dqnguard-v1`  
 **Status:** IN_PROGRESS  
 **Current phase:** Phase 8 — journal exemplar three-view ingestion  
-**Immediate next paper:** **Exemplar 4 only — Unauthorized Broadcasting**
+**Immediate next paper:** **Exemplar 5 only — GRETEL**
 
 This file is deliberately concise. The full production authority is `PAPER_PRODUCTION_CHECKLIST.md`.
 
@@ -61,6 +61,33 @@ For one exemplar, complete ALL of the following before opening the next:
 
 ## Completed exemplar state
 
+### Exemplar 4 — Zhang et al. Unauthorized Broadcasting — COMPLETE
+
+Identity:
+- title: `An Open-Set Supervised Anomaly Detection Method for Unauthorized Broadcasting Identification`
+- DOI: `10.1109/JIOT.2025.3621324`
+- 13-page IEEE IoT-J published PDF.
+- PDF SHA-256: `ba8488a38f575b6b458644244a3fcc19c64dc922e4bfa29343e2eccb5c785570`
+- Mathpix SHA-256: `27209c096826b6ac357946089b20ac7ac7f32120eddf5c54594d8b4f355900db`
+
+Role:
+- RF/open-set anomaly venue/style model;
+- strongest current multi-stage RF Results-sequencing exemplar;
+- useful claim-boundary and efficiency/adaptation tradeoff model.
+
+Critical extracted heuristic:
+- stage evidence from hard operating condition -> temporal/generalization shift -> component/mechanism evidence -> broader-domain validation -> adaptation/efficiency tradeoff.
+
+Do not emulate:
+- omission of a dedicated Discussion/limitations section;
+- promotional extrapolation beyond directly tested settings;
+- causal/mechanistic language that is stronger than the ablation evidence.
+
+Final card:
+`reference_notes/papers/2025_unauthorized_broadcast_open_set/exemplar_card.md`
+
+
+
 ### Exemplar 1 — Catching Hackers by Watching Watts — COMPLETE
 
 Role:
@@ -114,33 +141,32 @@ Do not emulate:
 - limited replication/uncertainty emphasis relative to our six-rep study;
 - re-deriving inherited machinery at excessive length.
 
-## Immediate next action — Exemplar 4 ONLY
+## Immediate next action — Exemplar 5 ONLY
 
-**Paper:** An Open-Set Supervised Anomaly Detection Method for Unauthorized Broadcasting Identification  
-**DOI:** `10.1109/JIOT.2025.3621324`  
-**Length:** 13 pages
+**Paper:** GRETEL: A Graph Attention Network for Low-SNR Spectrum Anomaly Detection in IoT Communications  
+**DOI:** `10.1109/JIOT.2026.3702837`  
+**Length:** 14 pages
 
 The exact PDF/Mathpix identities are recorded in:
 `reference_notes/REMAINING_EXEMPLAR_SOURCE_MANIFEST.md`
 
-If the new chat does not have the original attachments, ask the user to re-upload **only Exemplar 4 PDF + MD**, verify their hashes, then perform the full-depth pass.
+If the new chat does not have the original attachments, ask the user to re-upload **only Exemplar 5 PDF + MD**, verify their hashes, then perform the full-depth pass.
 
 Expected roles:
-- RF_OPEN_SET_MODEL
+- RF_ROBUSTNESS_MODEL
+- COMPUTATIONAL_ANALYSIS_MODEL
+- MULTI_FIGURE_RESULTS_NARRATIVE_MODEL
 - JOURNAL_VENUE_STYLE_MODEL
-- RESULTS_NARRATIVE_MODEL
-- CLAIM_BOUNDARY_MODEL
 
-## After Exemplar 4
+## After Exemplar 5
 
-Only after Exemplar 4 is fully completed and promoted:
+Only after Exemplar 5 is fully completed and promoted:
 
-1. Exemplar 5 — GRETEL.
-2. Exemplar 6 — HADES-IoT Extended Version.
-3. Phase 9 cross-paper individual-analysis completion check.
-4. Phase 10 — synthesize `reference_notes/JOURNAL_COMPOSITION_HEURISTICS.md`.
-5. Phase 11 — manuscript blueprint/page architecture.
-6. Then manuscript drafting.
+1. Exemplar 6 — HADES-IoT Extended Version.
+2. Phase 9 cross-paper individual-analysis completion check.
+3. Phase 10 — synthesize `reference_notes/JOURNAL_COMPOSITION_HEURISTICS.md`.
+4. Phase 11 — manuscript blueprint/page architecture.
+5. Then manuscript drafting.
 
 ## Paper-production doctrine that must survive handoff
 

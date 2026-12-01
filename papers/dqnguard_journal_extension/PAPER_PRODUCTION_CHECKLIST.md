@@ -344,18 +344,22 @@ For **each** priority exemplar:
 
 **Identity:** DOI `10.1109/JIOT.2023.3333903`; PDF SHA-256 `d38961bd2c5df2e2581140d602af87e3bd8d6de61578f28caae1aa3b4979fdbc`.
 
-### 8.4 Unauthorized-broadcast open-set anomaly — CURRENT NEXT PAPER
-- [ ] verify exact 13-page PDF against `reference_notes/REMAINING_EXEMPLAR_SOURCE_MANIFEST.md`.
-- [ ] verify PDF SHA-256.
-- [ ] render and inspect all 13 pages.
-- [ ] create contact sheet.
-- [ ] verify Mathpix MD SHA-256 and completeness.
-- [ ] cross-check beginning/end/equations/captions/tables against PDF.
-- [ ] complete full individual exemplar analysis.
-- [ ] write final exemplar card + verification manifest.
-- [ ] update checklist, registry, candidate log, and Workspace Control before opening Exemplar 5.
+### 8.4 Unauthorized-broadcast open-set anomaly — COMPLETE
+- [x] exact 13-page IEEE Xplore published PDF verified against `reference_notes/REMAINING_EXEMPLAR_SOURCE_MANIFEST.md`.
+- [x] PDF SHA-256 verified: `ba8488a38f575b6b458644244a3fcc19c64dc922e4bfa29343e2eccb5c785570`.
+- [x] all 13 pages rendered at 200 DPI and visually inspected at readable scale.
+- [x] contact sheet created and used for orientation.
+- [x] Mathpix MD SHA-256 verified: `27209c096826b6ac357946089b20ac7ac7f32120eddf5c54594d8b4f355900db`.
+- [x] Mathpix verified complete from title/abstract/DOI through reference [40].
+- [x] cross-checked 16 figure captions, 8 tables, section headings, and all numbered equations (1–21, including 14a/14b) against the PDF.
+- [x] full individual exemplar analysis completed.
+- [x] final exemplar card + verification manifest written.
+- [x] checklist, registry, candidate log, handoff, and Workspace Control progress updated.
 
-**Strict rule:** do not inspect/analyze GRETEL until every Exemplar-4 item above is complete.
+**Final card:** `reference_notes/papers/2025_unauthorized_broadcast_open_set/exemplar_card.md`  
+**Verification:** `reference_notes/papers/2025_unauthorized_broadcast_open_set/manifest_verified.json`
+
+**Key transfer:** stage Results from hard operating condition -> temporal/generalization shift -> component/mechanism evidence -> broader-domain validation -> efficiency/adaptation tradeoff; preserve a dedicated Discussion/limitations section even though this exemplar omits one.
 
 ### 8.5 GRETEL
 - [ ] PDF.
@@ -775,11 +779,11 @@ Presentation:
 
 **Current phase:** Phase 8 — strict one-paper-at-a-time journal exemplar ingestion.
 
-**Completed:** Exemplars 1–3.
+**Completed:** Exemplars 1–4.
 
-**Do next:** **Exemplar 4 ONLY — An Open-Set Supervised Anomaly Detection Method for Unauthorized Broadcasting Identification.** Verify its exact uploaded PDF + Mathpix MD against `reference_notes/REMAINING_EXEMPLAR_SOURCE_MANIFEST.md`, complete the full page/semantic analysis, write its final exemplar card/manifest, then promote it in checklist/registry/candidate log before opening Exemplar 5.
+**Do next:** **Exemplar 5 ONLY — GRETEL: A Graph Attention Network for Low-SNR Spectrum Anomaly Detection in IoT Communications.** Verify its exact uploaded PDF + Mathpix MD against `reference_notes/REMAINING_EXEMPLAR_SOURCE_MANIFEST.md`, complete the full page/semantic analysis, write its final exemplar card/manifest, then promote it before opening Exemplar 6.
 
-**After Exemplar 4:** Exemplar 5 GRETEL, then Exemplar 6 HADES-IoT Extended, each one at a time.
+**After Exemplar 5:** Exemplar 6 HADES-IoT Extended, then journal-specific heuristic synthesis.
 
 **Do not do next:** batch-analyze multiple exemplars, broad manuscript drafting, new experiments, synthetic-surrogate generation, or presentation authoring.
 
