@@ -44,7 +44,17 @@ Rule A scores each candidate by its surrogate calibration-open recall at the kno
 This definition is recovered from the frozen 30-decision selector analysis and does not consume target-open performance.
 
 \paragraph{Rule B}
-Rule B ranks candidates by \texttt{confidence\_geometry\_score}. Let $b(s)$ denote this score for candidate surrogate $s$. Rule B selects
+Rule B measures how strongly a candidate surrogate perturbs the known-class confidence geometry. For each candidate, it combines three surrogate-open calibration changes: the drop in top-1 class probability, the drop in the top-two probability gap, and the rise in predictive entropy. Each component is standardized across the four eligible surrogate candidates within the same target$\times$rep group and summed:
+\begin{equation}
+    b(s)
+    =
+    z\!\left(\Delta p_1(s)\right)
+    +
+    z\!\left(\Delta g_{12}(s)\right)
+    +
+    z\!\left(\Delta H(s)\right).
+\end{equation}
+The tracked implementation field is \texttt{confidence\_geometry\_score}; higher values indicate a stronger open-like confidence shift. Rule B selects
 \begin{equation}
     s_B
     =
@@ -52,7 +62,7 @@ Rule B ranks candidates by \texttt{confidence\_geometry\_score}. Let $b(s)$ deno
 \end{equation}
 
 \paragraph{Rule C}
-Rule C independently ranks candidates by \texttt{sur\_centroid\_margin\_median}. Let $c(s)$ denote this score. Rule C selects
+Rule C uses a feature-geometry diagnostic rather than output-confidence geometry. The tracked score \texttt{sur\_centroid\_margin\_median} summarizes the median centroid-margin of the surrogate calibration-open samples relative to the known-class feature geometry; larger values indicate a surrogate that is more separated from the known manifold. Let $c(s)$ denote this score. Rule C selects
 \begin{equation}
     s_C
     =
