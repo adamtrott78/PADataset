@@ -532,7 +532,7 @@ The MTH602 final report **is this manuscript**, not a separate school-only repor
 
 ### Methodology additions
 - [x] target-blind surrogate selection problem.
-- [ ] Rules A/B/C.
+- [x] Rules A/B/C.
 - [x] Rule B / Rule C complementary-expert interpretation.
 - [x] B-margin definition.
 - [x] B/C gate.
@@ -564,7 +564,7 @@ The MTH602 final report **is this manuscript**, not a separate school-only repor
 - [x] PA2/Burst story.
 - [x] residual PA4/Hop miss.
 - [x] regret/rank.
-- [ ] seed responsiveness.
+- [x] seed responsiveness.
 - [x] oracle-gap accounting.
 
 ### Discussion / limitations / reproducibility
@@ -580,7 +580,7 @@ The MTH602 final report **is this manuscript**, not a separate school-only repor
 - [x] generated surrogates as future work.
 - [x] multiple simultaneous unknowns as future work.
 - [x] broader protocols/datasets as future work.
-- [ ] reproducibility statement.
+- [x] reproducibility statement.
 
 ## 12.3 Adapt front matter after technical core stabilizes
 

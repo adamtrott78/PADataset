@@ -110,4 +110,13 @@ The remaining selector error is summarized in Fig.~\ref{fig:f07_regret}. The gat
     \label{fig:f07_regret}
 \end{figure*}
 
-The gate therefore reduces surrogate risk substantially without making surrogate dependence disappear. The residual Hop miss and the remaining gap to the full oracle motivate the scope and Future Work boundaries discussed next.
+The gate therefore reduces surrogate risk substantially without making surrogate dependence disappear. Figure~\ref{fig:f08_choices} provides the replication-level companion view: it shows which surrogate is selected by Rules A/B/C, the frozen gate, and the retrospective full oracle for each target and replication. The selector choices are not globally fixed across replications, but the gate's changes can be compared directly with changes in the oracle-best surrogate rather than treated as arbitrary switching.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.9\textwidth]{f08_seed_responsiveness_choice_grid.pdf}
+    \caption{Replication-level surrogate choices for Rules A/B/C, the frozen B/C gate, and the retrospective full four-surrogate oracle. This diagnostic separates selector responsiveness from a single fixed-surrogate policy; the oracle column is non-deployable and is shown only for comparison.}
+    \label{fig:f08_choices}
+\end{figure*}
+
+The residual Hop miss and the remaining gap to the full oracle motivate the scope and Future Work boundaries discussed next.
