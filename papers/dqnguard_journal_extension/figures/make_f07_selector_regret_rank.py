@@ -3,6 +3,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 
 ROOT=Path(__file__).resolve().parents[3]
 SRC=ROOT/"docs/experiments/multisurrogate_dqnguard/results/selector_group_outcomes_v1.csv"
@@ -28,9 +29,24 @@ for sel,label in SELECTORS:
     vals=sub.loc[sub.selector.eq(sel),"uf1_regret"].to_numpy()
     series.append(vals); labels.append(label)
 fig,ax=plt.subplots(figsize=(5.5,2.9))
-ax.boxplot(series,labels=labels,showmeans=True)
+ax.boxplot(
+    series,
+    tick_labels=labels,
+    showmeans=True,
+    medianprops={"color":"tab:orange","linewidth":1.5},
+    meanprops={"marker":"^","markerfacecolor":"tab:green","markeredgecolor":"tab:green","markersize":7},
+    flierprops={"marker":"o","markerfacecolor":"none","markeredgecolor":"black","markersize":6,"linestyle":"none"},
+)
 ax.set_ylabel("Unknown F1 regret",fontsize=8)
 ax.tick_params(axis="x",labelsize=7.5); ax.tick_params(axis="y",labelsize=7)
+
+legend_handles=[
+    Line2D([0],[0],color="tab:orange",lw=1.5,label="Median"),
+    Line2D([0],[0],marker="^",linestyle="None",markerfacecolor="tab:green",markeredgecolor="tab:green",markersize=7,label="Mean"),
+    Line2D([0],[0],marker="o",linestyle="None",markerfacecolor="none",markeredgecolor="black",markersize=6,label="Outliers"),
+]
+ax.legend(handles=legend_handles,loc="upper left",fontsize=7,frameon=True)
+
 fig.tight_layout(pad=0.35)
 fig.savefig(OUT/"f07a_selector_uf1_regret.pdf",bbox_inches="tight")
 fig.savefig(OUT/"f07a_selector_uf1_regret.png",dpi=300,bbox_inches="tight")
