@@ -344,11 +344,18 @@ For **each** priority exemplar:
 
 **Identity:** DOI `10.1109/JIOT.2023.3333903`; PDF SHA-256 `d38961bd2c5df2e2581140d602af87e3bd8d6de61578f28caae1aa3b4979fdbc`.
 
-### 8.4 Unauthorized-broadcast open-set anomaly
-- [ ] PDF.
-- [ ] PNG pages.
-- [ ] MMD.
-- [ ] exemplar card.
+### 8.4 Unauthorized-broadcast open-set anomaly — CURRENT NEXT PAPER
+- [ ] verify exact 13-page PDF against `reference_notes/REMAINING_EXEMPLAR_SOURCE_MANIFEST.md`.
+- [ ] verify PDF SHA-256.
+- [ ] render and inspect all 13 pages.
+- [ ] create contact sheet.
+- [ ] verify Mathpix MD SHA-256 and completeness.
+- [ ] cross-check beginning/end/equations/captions/tables against PDF.
+- [ ] complete full individual exemplar analysis.
+- [ ] write final exemplar card + verification manifest.
+- [ ] update checklist, registry, candidate log, and Workspace Control before opening Exemplar 5.
+
+**Strict rule:** do not inspect/analyze GRETEL until every Exemplar-4 item above is complete.
 
 ### 8.5 GRETEL
 - [ ] PDF.
@@ -766,11 +773,15 @@ Presentation:
 
 # 19. Current resume point
 
-**Current phase:** Phase 8 — full three-view ingestion of the six priority journal exemplars.
+**Current phase:** Phase 8 — strict one-paper-at-a-time journal exemplar ingestion.
 
-**Do next:** ingest the priority exemplar PDFs using the journal-local reference tool, verify exact PDF/page-PNG/Mathpix completeness, and complete individual exemplar cards. Then synthesize `JOURNAL_COMPOSITION_HEURISTICS.md`.
+**Completed:** Exemplars 1–3.
 
-**Do not do next:** broad manuscript drafting, new experiments, synthetic-surrogate generation, or presentation authoring.
+**Do next:** **Exemplar 4 ONLY — An Open-Set Supervised Anomaly Detection Method for Unauthorized Broadcasting Identification.** Verify its exact uploaded PDF + Mathpix MD against `reference_notes/REMAINING_EXEMPLAR_SOURCE_MANIFEST.md`, complete the full page/semantic analysis, write its final exemplar card/manifest, then promote it in checklist/registry/candidate log before opening Exemplar 5.
+
+**After Exemplar 4:** Exemplar 5 GRETEL, then Exemplar 6 HADES-IoT Extended, each one at a time.
+
+**Do not do next:** batch-analyze multiple exemplars, broad manuscript drafting, new experiments, synthetic-surrogate generation, or presentation authoring.
 
 ---
 
