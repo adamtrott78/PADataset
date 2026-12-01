@@ -10,7 +10,7 @@
 | inherited_hyperadv | CARRY_FORWARD / SECTION_MODEL | operating tradeoff; baseline-vs-proposed results | Results, tables |
 | inherited_stealth_spectrum | CARRY_FORWARD / SECTION_MODEL | failure analysis; deployment assumption | Results, discussion |
 | inherited_sensing_tradeoff | CARRY_FORWARD / SECTION_MODEL | constrained operating-point narration | Method/results |
-| 2026_zhou_watching_watts | INGEST_NEXT / CORE_MODEL | robustness study; failure regimes; long-form results; limitations | Overall journal arc, Results, Discussion |
+| 2026_zhou_watching_watts | ANALYZED / CORE_MODEL | robustness study; failure regimes; long-form results; limitations | Overall journal arc, Results, Discussion |
 | 2025_rffi_fewshot_open_set_iotj | INGEST_NEXT / CORE_MODEL | IoT-J RF open-set; venue density | Venue style, Methods, Experiments |
 | 2024_dqn_open_set_iiot | INGEST_NEXT / SECTION_MODEL | DQN open-set; long-form method | Related work, baseline/method exposition |
 | 2025_unauthorized_broadcast_open_set | INGEST_NEXT / CORE_MODEL | RF open-set anomaly; 13-page IoT-J | Venue style, Results, claim boundaries |
