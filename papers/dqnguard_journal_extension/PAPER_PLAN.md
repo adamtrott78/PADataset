@@ -113,8 +113,24 @@ Include:
 
 These are not required experiments for the present manuscript.
 
-## Parallel MTH602 reuse
+## MTH602 / journal unification
 
-The MTH602 final report can use the same Methods/Experiment/Results technical material with course-appropriate framing and less extensive related-work/discussion.
+The MTH602 final report is **not** a separate course-only report. It is the actual IEEE-style journal manuscript draft built from this plan.
 
-The MTH602 presentation should reuse the exact generated figures, selecting the clearest subset rather than rebuilding them manually.
+Working target:
+- approximately 10–12 IEEE-style pages for the first complete MTH602/journal draft;
+- remain under the course 20-page maximum unless absolutely necessary;
+- do not treat 12 pages as an official IoT-J hard limit.
+
+The MTH602 presentation should be derived from the same manuscript narrative and exact generated figures/tables. Do not create a second scientific storyline.
+
+## Composition gate before drafting
+
+Broad manuscript drafting must wait until:
+1. the six priority journal exemplars have been ingested as exact PDF + per-page PNG + Mathpix MMD;
+2. individual exemplar cards are complete;
+3. `reference_notes/JOURNAL_COMPOSITION_HEURISTICS.md` has synthesized the transferable lessons;
+4. a manuscript blueprint/page architecture has been written.
+
+Authoritative production sequence:
+- `PAPER_PRODUCTION_CHECKLIST.md`
