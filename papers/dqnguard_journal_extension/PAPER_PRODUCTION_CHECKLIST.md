@@ -526,7 +526,7 @@ The MTH602 final report **is this manuscript**, not a separate school-only repor
 - [x] Wire generated journal figures/tables.
 - [x] Establish references.bib.
 - [x] Add prior-conference-paper disclosure as appropriate.
-- [ ] Confirm build environment.
+- [x] Confirm build environment (GitHub Actions exact-head workflow `dqnguard-journal-manuscript.yml`).
 
 ## 12.2 Draft order — evidence-heavy sections first
 
@@ -614,97 +614,135 @@ The MTH602 final report **is this manuscript**, not a separate school-only repor
 
 ---
 
-# 13. Manuscript three-view review loop — PENDING
+# 13. Manuscript three-view review loop — FIRST COMPLETE PASS DONE; MATHPIX VIEW PENDING
+
+Exact reviewed manuscript source:
+- PADataset commit: `cc9cb19a71b4958ee14371ea1f51c61061b52d08`
+- GitHub Actions build: `46771599470`
+- artifact: `dqnguard-journal-manuscript` / ID `15551113721`
+- PDF SHA-256: `df1e41fb3ec77aa81e987625ffdaeb9ec668b45f75c3a0ac536aace715d78ca4`
+- page count: **10**
+- review record: `manuscript/REVIEW_2026-12-01.md`
 
 After each substantial coherent revision:
 
-- [ ] Compile the intended LaTeX source.
-- [ ] Confirm build success, not merely PDF existence.
-- [ ] Record commit/diff.
-- [ ] Record PDF SHA-256.
-- [ ] Render every page to PNG.
-- [ ] Generate Mathpix MMD from the same PDF.
-- [ ] Verify page count.
-- [ ] Visually inspect every page.
-- [ ] Inspect semantic structure/equations/captions in MMD.
-- [ ] Check stale-build path risk.
-- [ ] Review page/column breaks.
-- [ ] Review whitespace.
-- [ ] Review figure/table scale.
-- [ ] Review section pacing.
-- [ ] Review claim/evidence consistency.
+- [x] Compile the intended LaTeX source.
+- [x] Confirm build success, not merely PDF existence.
+- [x] Record commit/diff.
+- [x] Record PDF SHA-256.
+- [x] Render every page to PNG at 200 DPI.
+- [ ] Generate Mathpix MMD from the same PDF — current ChatGPT tool surface has no Mathpix/MMD connector.
+- [x] Verify page count.
+- [x] Visually inspect every page individually at readable scale.
+- [ ] Inspect semantic structure/equations/captions in MMD — blocked only on the unavailable Mathpix/MMD surface; source/PDF/log semantic checks were completed but are not substituted for MMD.
+- [x] Check stale-build path risk.
+- [x] Review page/column breaks.
+- [x] Review whitespace.
+- [x] Review figure/table scale.
+- [x] Review section pacing.
+- [x] Review claim/evidence consistency.
 
-Repeat until coherent.
+Build-log result:
+- no undefined citations;
+- no undefined references;
+- only benign underfull-box warnings and one 1.4109-pt overfull vertical box;
+- generated bibliography cites the DQNGuard MILCOM paper through NSF PAR record `10720777` with no DOI.
+
+Layout result:
+- initial 11-page build had major page-7/page-9 whitespace and a mostly empty references page;
+- float/bibliography-flow revision reduced the manuscript to 10 pages;
+- the final 10-page render has no clipped content, stranded figures, broken columns, or major whitespace defect;
+- lower-half whitespace on the final references page is intentional/acceptable.
+
+Repeat the complete loop after any future material manuscript revision.
 
 ---
 
-# 14. Reviewer-style manuscript audit — PENDING
+# 14. Reviewer-style manuscript audit — COMPLETE
 
 Score diagnostically, not to maximize an artificial total.
 
-- [ ] problem framing/significance.
-- [ ] novelty/contribution clarity.
-- [ ] technical correctness.
-- [ ] method explanation.
-- [ ] experimental rigor/fairness.
-- [ ] results narrative.
-- [ ] claim/evidence alignment.
-- [ ] limitations/claim boundaries.
-- [ ] abstract quality.
-- [ ] figure/table usefulness/readability.
-- [ ] page economy.
-- [ ] overall readability / reviewer effort.
+- [x] problem framing/significance.
+- [x] novelty/contribution clarity.
+- [x] technical correctness.
+- [x] method explanation.
+- [x] experimental rigor/fairness.
+- [x] results narrative.
+- [x] claim/evidence alignment.
+- [x] limitations/claim boundaries.
+- [x] abstract quality.
+- [x] figure/table usefulness/readability.
+- [x] page economy.
+- [x] overall readability / reviewer effort.
 
-- [ ] Identify weakest reviewer-facing dimension.
-- [ ] Fix that dimension next.
-- [ ] Re-score after targeted revision.
+- [x] Identify weakest reviewer-facing dimension.
+- [x] Fix that dimension next.
+- [x] Re-score after targeted revision.
+
+Primary weaknesses found and repaired:
+1. float/page economy: page 7 and page 9 had large dead zones; repaired with bounded IEEE float-flow changes and final bibliography balancing;
+2. internal drafting jargon leaked into manuscript prose (`manuscript blueprint`, `reproducibility package`, `page-pressure`, repeated project-state `frozen` wording); removed;
+3. pooled-length provenance was sharpened to pooled feature length `L=16,384` while preserving the historical 8,192 manuscript-provenance conflict.
+
+Remaining non-blocking presentation cost:
+- F2/F3 are information-dense by design;
+- final references page is only partially filled.
 
 ---
 
-# 15. Mandatory hostile/low-effort-reader clarity pass — PENDING
+# 15. Mandatory hostile/low-effort-reader clarity pass — COMPLETE
 
-This is a distinct final rewrite phase.
+This pass was run on the complete 10-page manuscript at `cc9cb19a...`.
 
 ## Hostile-reader pass
-- [ ] Search for claims that can be interpreted more broadly than intended.
-- [ ] Search for ambiguous subject/object references.
-- [ ] Search for undefined assumptions.
-- [ ] Search for inconsistent baseline language.
-- [ ] Search for hidden calibration/evaluation leakage ambiguity.
-- [ ] Search for places a diagnostic oracle could be mistaken as deployable.
-- [ ] Search for figures whose message is not stated explicitly.
-- [ ] Search for claims whose evidence is too far away.
-- [ ] Search for missing limitations that invite overclaim objections.
+- [x] Search for claims that can be interpreted more broadly than intended.
+- [x] Search for ambiguous subject/object references.
+- [x] Search for undefined assumptions.
+- [x] Search for inconsistent baseline language.
+- [x] Search for hidden calibration/evaluation leakage ambiguity.
+- [x] Search for places a diagnostic oracle could be mistaken as deployable.
+- [x] Search for figures whose message is not stated explicitly.
+- [x] Search for claims whose evidence is too far away.
+- [x] Search for missing limitations that invite overclaim objections.
+
+Key result:
+- every oracle is labeled retrospective/diagnostic and non-deployable where introduced or interpreted;
+- held-out-target leakage boundaries are explicit across Methodology, Experimental Design, Results, and Discussion;
+- RF-adapted DQN-IDS-style is not presented as a literal reproduction;
+- KR remains paired with unknown-detection gains;
+- residual Hop/PA4 failure, five-PA scope, single-lineage scope, candidate-surrogate assumption, and unevaluated generated/multiple-unknown extensions remain explicit.
 
 ## Low-effort-reader pass
-- [ ] Can reader explain the task after Introduction?
-- [ ] Can reader explain method input/output without equations?
-- [ ] Can reader explain why a surrogate exists?
-- [ ] Can reader explain what Rule B measures?
-- [ ] Can reader explain what Rule C measures?
-- [ ] Can reader explain why the B-margin chooses between experts?
-- [ ] Can reader explain cross-fitting/no leakage?
-- [ ] Can reader explain U-F1 vs KR vs OSR macro-F1?
-- [ ] Can reader explain why random surrogate selection is a meaningful baseline?
-- [ ] Can reader explain why the oracle is diagnostic?
-- [ ] Can reader explain the PA2 catastrophic-tail result?
-- [ ] Can reader explain the remaining PA4/Hop weakness?
-- [ ] Can reader state the exact journal contribution in one sentence?
+- [x] Can reader explain the task after Introduction?
+- [x] Can reader explain method input/output without equations?
+- [x] Can reader explain why a surrogate exists?
+- [x] Can reader explain what Rule B measures?
+- [x] Can reader explain what Rule C measures?
+- [x] Can reader explain why the B-margin chooses between experts?
+- [x] Can reader explain cross-fitting/no leakage?
+- [x] Can reader explain U-F1 vs KR vs OSR macro-F1?
+- [x] Can reader explain why random surrogate selection is a meaningful baseline?
+- [x] Can reader explain why the oracle is diagnostic?
+- [x] Can reader explain the PA2 catastrophic-tail result?
+- [x] Can reader explain the remaining PA4/Hop weakness?
+- [x] Can reader state the exact journal contribution in one sentence?
 
 ## Decompression
-- [ ] Inventory compressed passages.
-- [ ] Estimate confusion risk.
-- [ ] Estimate added-line cost.
-- [ ] Rank by clarity improvement per line.
-- [ ] Spend available page budget on highest-value clarity fixes.
-- [ ] If over budget, cut redundancy before necessary explanation.
+- [x] Inventory compressed passages.
+- [x] Estimate confusion risk.
+- [x] Estimate added-line cost.
+- [x] Rank by clarity improvement per line.
+- [x] Spend available page budget on highest-value clarity fixes.
+- [x] If over budget, cut redundancy before necessary explanation.
+
+Highest-value final edits were terminology/provenance clarification rather than adding new scientific content; the final manuscript remains 10 pages.
 
 ---
 
-# 16. Professor/advisor feedback pass — PENDING
+# 16. Professor/advisor feedback pass — READY
 
-- [ ] Compile stable complete draft.
-- [ ] Provide actual rendered PDF.
+- [x] Compile stable complete draft.
+- [x] Provide actual rendered PDF.
 - [ ] Collect professor/advisor comments.
 - [ ] Classify each comment:
   - scientific correctness;
@@ -771,19 +809,19 @@ Target approximately 9–11 substantive slides, then adjust by rehearsal.
 
 Manuscript:
 
-- [ ] build from intended source root.
-- [ ] no unresolved citations.
-- [ ] no unresolved references.
-- [ ] no accidental overfull/underfull layout defects that impair reading.
-- [ ] all figures/tables referenced.
-- [ ] all captions match actual content.
-- [ ] exact experiment constants cross-checked.
-- [ ] terminology/acronyms consistent.
-- [ ] page count within MTH602 requirement.
-- [ ] PDF visually reviewed page-by-page.
-- [ ] source commit recorded.
-- [ ] final PDF SHA-256 recorded.
-- [ ] clean export package validated.
+- [x] build from intended source root.
+- [x] no unresolved citations.
+- [x] no unresolved references.
+- [x] no accidental overfull/underfull layout defects that impair reading.
+- [x] all included figures/tables referenced.
+- [x] all included captions match actual content.
+- [x] exact experiment constants cross-checked against paper ground truth / tracked evidence.
+- [x] terminology/acronyms consistent.
+- [x] page count within MTH602 requirement (10 IEEE-style pages).
+- [x] PDF visually reviewed page-by-page.
+- [x] source commit recorded.
+- [x] final reviewed PDF SHA-256 recorded.
+- [x] clean CI export artifact downloaded and validated.
 
 Presentation:
 
@@ -797,15 +835,19 @@ Presentation:
 
 # 19. Current resume point
 
-**Current phase:** Phase 8 — strict one-paper-at-a-time journal exemplar ingestion.
+**Current phase:** Phase 16 — stable manuscript ready for professor/advisor feedback; Phase 17 presentation preparation may proceed from the same frozen evidence.
 
-**Completed:** Exemplars 1–6. Priority three-view ingestion is complete.
+**Stable manuscript source:** `cc9cb19a71b4958ee14371ea1f51c61061b52d08`.
 
-**Do next:** Phase 9 cross-paper individual-analysis completion check, then Phase 10 synthesis of `reference_notes/JOURNAL_COMPOSITION_HEURISTICS.md`.
+**Stable manuscript build:** GitHub Actions run `46771599470`, 10 pages, PDF SHA-256 `df1e41fb3ec77aa81e987625ffdaeb9ec668b45f75c3a0ac536aace715d78ca4`.
 
-**After synthesis:** build the manuscript blueprint/page architecture, then begin manuscript construction. Do not add another exemplar unless the six-paper set leaves a named communication gap.
+**Completed:** six exemplars; cross-paper synthesis; manuscript blueprint; complete manuscript draft; exact-head CI build; page-layout repair; reviewer-style audit; hostile/low-effort-reader clarity pass; manuscript-side mechanical verification.
 
-**Do not do next:** batch-analyze multiple exemplars, broad manuscript drafting, new experiments, synthetic-surrogate generation, or presentation authoring.
+**Remaining manuscript tooling item:** Mathpix MMD generation + MMD semantic cross-check of the final PDF. No Mathpix/MMD connector is available in the current ChatGPT tool surface; do not falsely mark this complete.
+
+**Do next:** obtain professor/advisor feedback on the stable rendered PDF and/or begin the ~10-minute MTH602 presentation from the frozen manuscript story. Apply only targeted manuscript revisions, then rerun the build/visual/clarity loop.
+
+**Do not do next:** reopen selector experiments, generated-surrogate experiments, historical evidence mutation, or new exemplar collection without a concrete evidence/communication gap.
 
 ---
 
