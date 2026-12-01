@@ -29,3 +29,7 @@ The historical MILCOM evidence partition remains explicitly distinct from the ex
 Workspace Shell build execution was attempted against the current manuscript head and failed closed with TASK_SHA_MISMATCH because the durable task projection is stale. This is an authority/projection blocker, not evidence of a LaTeX source failure.
 
 A narrow GitHub-hosted manuscript CI workflow is added at .github/workflows/dqnguard-journal-manuscript.yml. It regenerates F1–F8/T1–T4 from tracked evidence, rejects unresolved section TODOs, compiles the exact IEEE journal source, fails on unresolved citation/reference warnings, records the PDF SHA-256, and uploads the PDF/log/BibTeX output.
+
+## CI trigger note
+
+The manuscript-build workflow was installed in the preceding commit. This follow-up commit touches the journal workspace after the workflow exists, providing an unambiguous push trigger for GitHub Actions.
