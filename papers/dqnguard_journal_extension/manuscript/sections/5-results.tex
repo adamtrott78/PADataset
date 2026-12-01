@@ -16,6 +16,8 @@ The matrix exposes a large structured surrogate effect. For Scan, Hop is the str
 
 These differences are too large to treat surrogate identity as a benign calibration detail. The journal problem is therefore not only whether DQNGuard can reject an unknown PA, but whether a deployment can choose surrogate evidence without already knowing the target unknown.
 
+\FloatBarrier
+
 \subsection{RQ2: Method Robustness Must Be Interpreted With Known Rejection}
 \label{subsec:rq2_results}
 
@@ -50,6 +52,8 @@ We next compare the complete directional behavior of DQNGuard, RF-adapted DQN-ID
 Across all 120 cases, DQNGuard obtains U-F1 $0.6975\pm0.3056$, KR $0.0557\pm0.0090$, and OSR macro-F1 $0.8037\pm0.1375$. VarMax has a slightly higher mean U-F1 of $0.7184\pm0.2099$, but its KR is substantially higher at $0.1459\pm0.0289$, and its OSR macro-F1 is lower at $0.7599\pm0.0867$. RF-adapted DQN-IDS-style is weaker on the expanded study, with U-F1 $0.3106\pm0.3477$, KR $0.1782\pm0.3042$, and OSR macro-F1 $0.5579\pm0.1449$.
 
 The operating-point distinction is important. A higher unknown score is not automatically preferable if it is obtained by rejecting much more known traffic. DQNGuard's all-direction mean is therefore best interpreted jointly with its low KR and higher OSR macro-F1, not as a single-metric ranking. These all-direction results also use a different evidence partition from the historical fixed-surrogate MILCOM comparison and are not presented as a direct repeat.
+
+\FloatBarrier
 
 \subsection{RQ3: Target-Blind Selection Recovers Much of the Surrogate Opportunity}
 \label{subsec:rq3_results}
@@ -86,6 +90,8 @@ Figure~\ref{fig:f05_gate} explains the gate rather than serving as its performan
 
 The gate chooses the better B/C expert in 24/30 groups (80.0\%) and in 22/28 groups (78.6\%) where B and C disagree. It closes 87.1\% of the U-F1 gap between random surrogate expectation and the retrospective best of all four surrogates, leaving only 0.0174 U-F1 to the retrospective B/C meta-oracle. The result shows that a single target-blind confidence-margin signal captures much of the useful expert-regime structure without consuming the held-out target's outcomes.
 
+\FloatBarrier
+
 \subsection{RQ4: The Gate Suppresses Catastrophic Selector Failures but Does Not Eliminate Risk}
 \label{subsec:rq4_results}
 
@@ -113,3 +119,5 @@ The remaining selector error is summarized in Fig.~\ref{fig:f07_regret}. The gat
 The gate therefore reduces surrogate risk substantially without making surrogate dependence disappear. The tracked replication-level choice diagnostic (F8 in the reproducibility package) further shows that selector nominations are not globally fixed across replications: choices can change with the target$\times$rep evidence, and those changes can be compared with the retrospective oracle-best surrogate rather than treated as arbitrary switching. We retain that grid as a supplementary/page-pressure diagnostic rather than interrupting the main Results--Discussion flow with another full-width figure.
 
 The residual Hop miss and the remaining gap to the full oracle motivate the scope and Future Work boundaries discussed next.
+
+\FloatBarrier
