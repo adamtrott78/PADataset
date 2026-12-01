@@ -303,19 +303,19 @@ For **each** priority exemplar:
 
 > **Processing rule:** handle exemplars strictly one at a time. Do not open/analyze the next paper until the current paper has its exact-file verification, complete page audit, Mathpix cross-check, final exemplar card, and checklist/registry promotion finished.
 
-- [ ] Acquire the exact paper version chosen for analysis.
-- [ ] Store the exact PDF.
-- [ ] Record source URL/DOI/version/date.
-- [ ] Record PDF SHA-256.
-- [ ] Render every page to PNG at legible DPI.
-- [ ] Create contact sheet for orientation.
-- [ ] Generate real Mathpix MMD from the same PDF.
-- [ ] Verify MMD is not a placeholder.
-- [ ] Verify MMD beginning/end against PDF.
-- [ ] Spot-check equations, captions, tables, section headings.
-- [ ] Verify rendered-page count equals PDF page count.
-- [ ] Record manifest.
-- [ ] Inspect every page at readable scale, not only the contact sheet.
+- [x] Acquire the exact paper version chosen for analysis.
+- [x] Store the exact PDF.
+- [x] Record source URL/DOI/version/date.
+- [x] Record PDF SHA-256.
+- [x] Render every page to PNG at legible DPI.
+- [x] Create contact sheet for orientation.
+- [x] Generate real Mathpix MMD from the same PDF.
+- [x] Verify MMD is not a placeholder.
+- [x] Verify MMD beginning/end against PDF.
+- [x] Spot-check equations, captions, tables, section headings.
+- [x] Verify rendered-page count equals PDF page count.
+- [x] Record manifest.
+- [x] Inspect every page at readable scale, not only the contact sheet.
 
 ### 8.1 Watching Watts
 - [x] exact 14-page accepted-manuscript PDF version frozen and hash-verified.
