@@ -21,7 +21,7 @@ Status vocabulary:
 | Deep Q-Network-Based Open-Set Intrusion Detection Solution for Industrial Internet of Things | IEEE IoT-J 2024 | 15 pp. | DQN_OPEN_SET_MODEL; LONG_FORM_METHOD_EXPOSITION_MODEL; BASELINE_NARRATIVE_MODEL | ANALYZED |
 | An Open-Set Supervised Anomaly Detection Method for Unauthorized Broadcasting Identification | IEEE IoT-J 2025 | 13 pp. | RF_OPEN_SET_MODEL; JOURNAL_VENUE_STYLE_MODEL; RESULTS_NARRATIVE_MODEL; CLAIM_BOUNDARY_MODEL | ANALYZED |
 | GRETEL: A Graph Attention Network for Low-SNR Spectrum Anomaly Detection in IoT Communications | IEEE IoT-J 2026 | 14 pp. | RF_ROBUSTNESS_MODEL; COMPUTATIONAL_ANALYSIS_MODEL; MULTI_FIGURE_RESULTS_NARRATIVE_MODEL; FIXED_OPERATING_POINT_MODEL; ERROR_ANALYSIS_MODEL | ANALYZED |
-| HADES-IoT: A Practical and Effective Host-Based Anomaly Detection System for IoT Devices (Extended Version) | IEEE IoT-J 2022 | 19 pp. | CONFERENCE_EXTENSION_MODEL; LONG_FORM_SYSTEM_EVALUATION_MODEL | INGEST_NEXT |
+| HADES-IoT: A Practical and Effective Host-Based Anomaly Detection System for IoT Devices (Extended Version) | IEEE IoT-J 2022 | 19 pp. | CONFERENCE_EXTENSION_MODEL; LONG_FORM_SYSTEM_EVALUATION_MODEL; DISCUSSION_LIMITATIONS_MODEL; CLAIM_BOUNDARY_MODEL | ANALYZED |
 
 ## Secondary candidates
 
@@ -91,3 +91,29 @@ Important non-transfer lessons from close reading:
 - there is no dedicated post-results Discussion/limitations section.
 
 These are useful hostile-reviewer traps to prevent in the DQNGuard manuscript.
+
+
+## Exemplar 6 extracted heuristic — HADES-IoT Extended
+
+HADES-IoT is the strongest direct conference-to-journal extension model in the current library.
+
+Its Introduction first lists the core HADES-IoT contributions and then separately states seven journal extensions beyond the preliminary AsiaCCS paper. Those extensions are not presented as a generic claim of "more experiments"; they map to concrete additions in preliminaries, deployability, remote reporting/control, authentication, firmware-update handling, signal monitoring, evaluation, and Discussion.
+
+The most useful transfer for DQNGuard is:
+
+1. disclose the prior conference contribution explicitly and early;
+2. state the archival extension as a distinct list of new scientific questions/evidence;
+3. let each extension map to a concrete section, experiment, figure/table, or Discussion question;
+4. use Evaluation to establish deployability/effectiveness/cost;
+5. use Discussion to test assumptions that the benchmark does not resolve;
+6. label proposed-but-unevaluated ideas as future/practical extensions rather than blending them into demonstrated capability.
+
+HADES-IoT's Discussion is particularly strong because it names specific boundaries: firmware-update/reprofiling burden, unsuitable volatile PC environments, code-injection attacks that do not spawn a new binary, living-off-the-land behavior, dynamic-library side loading, /dev/kmem attacks, and physical-access attackers.
+
+For DQNGuard, the analogous Discussion should name the five-PA taxonomy, one capture/dataset lineage, surrogate-availability assumption, residual PA4/Hop miss, diagnostic-oracle boundary, generated-surrogate future work, and multi-unknown future work.
+
+Important non-transfer lessons:
+- do not spend three pages on Related Work or multiple pages of inherited preliminaries in a 10–12-page working draft;
+- avoid absolute language such as "tamper-proof" or "100% effectiveness" when the stated attacker/evidence scope is narrower;
+- do not substitute estimated deployment cost for measured cost when a claim depends on it;
+- do not let proposed extensions blur into evaluated contributions.

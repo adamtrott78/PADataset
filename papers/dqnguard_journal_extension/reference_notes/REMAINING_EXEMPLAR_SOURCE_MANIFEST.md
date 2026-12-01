@@ -1,8 +1,8 @@
-# Remaining Priority Exemplar Source Manifest
+# Priority Exemplar Source Manifest — INGESTION COMPLETE
 
 Purpose: allow a fresh chat to verify re-uploaded source files exactly without storing publisher PDFs in Git.
 
-These three exemplars remain unprocessed as of the current handoff. **Process strictly one paper at a time in the order below.**
+All three source pairs below have now been hash-verified and fully processed one paper at a time. This file remains the immutable fingerprint record for the uploaded publisher PDF + Mathpix source pairs.
 
 ## Exemplar 4 — Unauthorized Broadcasting
 
@@ -18,7 +18,7 @@ Expected uploaded source pair:
 - Mathpix filename: `An_Open-Set_Supervised_Anomaly_Detection_Method_for_Unauthorized_Broadcasting_Identification(1).md`
 - Mathpix SHA-256: `27209c096826b6ac357946089b20ac7ac7f32120eddf5c54594d8b4f355900db`
 
-**This is the ONLY next exemplar to analyze.**
+**Status:** COMPLETE.
 
 ## Exemplar 5 — GRETEL
 
@@ -34,7 +34,7 @@ Expected uploaded source pair:
 - Mathpix filename: `GRETEL_A_Graph_Attention_Network_for_Low-SNR_Spectrum_Anomaly_Detection_in_IoT_Communications(1).md`
 - Mathpix SHA-256: `aaa236fa824ccda932ccc820549ccbac0be506d1064973f67da3b24b4c439557`
 
-Do not open/analyze until Exemplar 4 is fully completed, documented, and promoted in checklist/registry.
+**Status:** COMPLETE.
 
 ## Exemplar 6 — HADES-IoT Extended Version
 
@@ -50,8 +50,12 @@ Expected uploaded source pair:
 - Mathpix filename: `HADES-IoT_A_Practical_and_Effective_Host-Based_Anomaly_Detection_System_for_IoT_Devices_Extended_Ver(1).md`
 - Mathpix SHA-256: `a56f2473fbcf4630b90b4c6ac4e03ee4012ac641e13be055d584a9729be3e3ac`
 
-Do not open/analyze until Exemplars 4 and 5 are fully completed.
+**Status:** COMPLETE.
 
 ## Source handling rule
+
+Priority ingestion is complete. Preserve these fingerprints for audit/re-verification; do not request or reprocess the source files unless a later verification need arises.
+
+## Historical re-upload rule
 
 If a future chat cannot access the original conversation attachments, ask the user to re-upload **only the current exemplar's PDF + Mathpix MD**, then verify SHA-256 before analysis. Do not ask for all three again unless necessary.

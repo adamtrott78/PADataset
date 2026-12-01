@@ -2,8 +2,8 @@
 
 **Task:** `mth602-final-multisurrogate-dqnguard-v1`  
 **Status:** IN_PROGRESS  
-**Current phase:** Phase 8 — journal exemplar three-view ingestion  
-**Immediate next paper:** **Exemplar 6 only — HADES-IoT Extended Version**
+**Current phase:** Phase 9/10 transition — exemplar set complete; synthesis next  
+**Immediate next action:** **cross-paper completion check, then JOURNAL_COMPOSITION_HEURISTICS.md synthesis**
 
 This file is deliberately concise. The full production authority is `PAPER_PRODUCTION_CHECKLIST.md`.
 
@@ -57,9 +57,40 @@ For one exemplar, complete ALL of the following before opening the next:
 - candidate-log status update;
 - Workspace Control progress update.
 
-**Do not inspect Exemplar 6 while Exemplar 5 is still in progress.**
+**All six frozen priority exemplars are complete. Do not add another paper unless a named communication gap remains after synthesis.**
 
 ## Completed exemplar state
+
+### Exemplar 6 — Breitenbacher et al. HADES-IoT Extended — COMPLETE
+
+Identity:
+- title: HADES-IoT: A Practical and Effective Host-Based Anomaly Detection System for IoT Devices (Extended Version)
+- DOI: 10.1109/JIOT.2021.3135789
+- 19-page IEEE IoT-J published PDF.
+- PDF SHA-256: 7b9573e8c1fba4f7a67061a36c1721056330714e688d3f4ee0552b805c6aa65d
+- Mathpix SHA-256: a56f2473fbcf4630b90b4c6ac4e03ee4012ac641e13be055d584a9729be3e3ac
+
+Role:
+- strongest direct conference-to-journal extension exemplar;
+- strongest deployment/attacker-model Discussion exemplar in the current set;
+- long-form systems evaluation and claim-boundary model.
+
+Critical extracted heuristic:
+- explicitly separate prior-conference contributions from journal extensions in the Introduction.
+- Map each archival extension to a concrete section/evaluation/Discussion question; do not frame the journal as merely "conference paper + more experiments."
+- Results establish feasibility/effectiveness/cost; Discussion stress-tests assumptions and names what the system does not cover.
+
+Do not emulate:
+- three-page Related Work / full-page comparison-table expense in our 10–12-page target;
+- lengthy inherited OS/kernel preliminaries when they are not new scientific content;
+- absolute "tamper-proof" or "100% effectiveness" language outside the narrow evaluated attacker/lab scope;
+- estimated performance claims presented with the same force as measured results;
+- proposed extensions that are not clearly separated from evaluated capabilities.
+
+Final card:
+reference_notes/papers/2022_hades_iot_extended/exemplar_card.md
+
+
 
 ### Exemplar 5 — Hussain et al. GRETEL — COMPLETE
 
@@ -173,31 +204,18 @@ Do not emulate:
 - limited replication/uncertainty emphasis relative to our six-rep study;
 - re-deriving inherited machinery at excessive length.
 
-## Immediate next action — Exemplar 6 ONLY
+## Immediate next action — Phase 9/10 synthesis
 
-**Paper:** HADES-IoT: A Practical and Effective Host-Based Anomaly Detection System for IoT Devices (Extended Version)  
-**DOI:** `10.1109/JIOT.2021.3135789`  
-**Length:** 19 pages
+All six priority exemplars have complete three-view verification and individual exemplar cards.
 
-The exact PDF/Mathpix identities are recorded in:
-`reference_notes/REMAINING_EXEMPLAR_SOURCE_MANIFEST.md`
+Do next:
 
-If the new chat does not have the original attachments, ask the user to re-upload **only Exemplar 6 PDF + MD**, verify their hashes, then perform the full-depth pass.
+1. perform the Phase 9 cross-paper individual-analysis completion check;
+2. synthesize repeated and paper-specific lessons into `reference_notes/JOURNAL_COMPOSITION_HEURISTICS.md`;
+3. only after that, build the manuscript blueprint/page architecture;
+4. only then begin broad manuscript drafting.
 
-Expected roles:
-- CONFERENCE_EXTENSION_MODEL
-- LONG_FORM_SYSTEM_EVALUATION_MODEL
-- JOURNAL_EXTENSION_STRUCTURE_MODEL
-- DISCUSSION_LIMITATIONS_MODEL
-
-## After Exemplar 6
-
-Only after Exemplar 6 is fully completed and promoted:
-
-1. Phase 9 cross-paper individual-analysis completion check.
-2. Phase 10 — synthesize `reference_notes/JOURNAL_COMPOSITION_HEURISTICS.md`.
-3. Phase 11 — manuscript blueprint/page architecture.
-4. Then manuscript drafting.
+Do not add more exemplars merely to enlarge the library. Add another paper only if synthesis exposes a named communication gap.
 
 ## Paper-production doctrine that must survive handoff
 

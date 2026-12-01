@@ -62,7 +62,9 @@ Completed:
 - journal exemplar strategy / registry / search log setup.
 
 Current phase:
-- **strict one-paper-at-a-time exemplar ingestion; Exemplars 1–3 complete; Exemplar 4 (Unauthorized Broadcasting) is the sole next paper**, followed by Exemplar 5 GRETEL and Exemplar 6 HADES-IoT, then journal-specific heuristic synthesis.
+- **priority three-view exemplar ingestion is complete for Exemplars 1–6**;
+- next: Phase 9 cross-paper completion check and Phase 10 journal-specific heuristic synthesis;
+- after synthesis: manuscript blueprint/page architecture, then drafting.
 
 Authoritative phase/status:
 - `PAPER_PRODUCTION_CHECKLIST.md`

@@ -297,7 +297,7 @@ Secondary candidates are recorded in:
 
 ---
 
-# 8. Full three-view ingestion of priority journal exemplars — NEXT ACTIVE PHASE
+# 8. Full three-view ingestion of priority journal exemplars — COMPLETE
 
 For **each** priority exemplar:
 
@@ -378,11 +378,22 @@ For **each** priority exemplar:
 
 **Key transfer:** hold an explicit operating constraint fixed, then decompose robustness into distinct reviewer questions: severe-condition behavior, mechanism/ablation, calibration, error modes, and computational/deployment cost. Preserve the strong question-by-question Results organization, but not GRETEL's internal score-definition and threshold inconsistencies or its lack of a dedicated Discussion/limitations section.
 
-### 8.6 HADES-IoT extended
-- [ ] PDF.
-- [ ] PNG pages.
-- [ ] MMD.
-- [ ] exemplar card.
+### 8.6 HADES-IoT extended — COMPLETE
+- [x] exact 19-page IEEE Xplore published PDF verified against reference_notes/REMAINING_EXEMPLAR_SOURCE_MANIFEST.md.
+- [x] PDF SHA-256 verified: 7b9573e8c1fba4f7a67061a36c1721056330714e688d3f4ee0552b805c6aa65d.
+- [x] all 19 pages rendered at 200 DPI and visually inspected at readable scale.
+- [x] contact sheet created and used for orientation.
+- [x] Mathpix MD SHA-256 verified: a56f2473fbcf4630b90b4c6ac4e03ee4012ac641e13be055d584a9729be3e3ac.
+- [x] Mathpix verified complete from title/abstract/DOI through reference [68] and all five author biographies.
+- [x] cross-checked 7 figure captions, 5 tables, section headings, and the unnumbered/inline cryptographic expressions in Section VI against the PDF; no numbered equation sequence is used.
+- [x] full individual exemplar analysis completed.
+- [x] final exemplar card + verification manifest written.
+- [x] checklist, registry, candidate log, source manifest, context, handoff, and Workspace Control progress updated.
+
+**Final card:** reference_notes/papers/2022_hades_iot_extended/exemplar_card.md  
+**Verification:** reference_notes/papers/2022_hades_iot_extended/manifest_verified.json
+
+**Key transfer:** explicitly separate prior-conference contributions from journal extensions in the Introduction, make every extension earn its space through a corresponding section/evaluation/operational question, and use Discussion to stress-test deployment assumptions, attack coverage, and future-work boundaries.
 
 **Stop rule:** do not add more papers merely to enlarge the library. Add another exemplar only if a named communication gap remains after this set.
 
@@ -790,11 +801,11 @@ Presentation:
 
 **Current phase:** Phase 8 — strict one-paper-at-a-time journal exemplar ingestion.
 
-**Completed:** Exemplars 1–5.
+**Completed:** Exemplars 1–6. Priority three-view ingestion is complete.
 
-**Do next:** **Exemplar 6 ONLY — HADES-IoT: A Practical and Effective Host-Based Anomaly Detection System for IoT Devices (Extended Version).** Verify its exact uploaded PDF + Mathpix MD against `reference_notes/REMAINING_EXEMPLAR_SOURCE_MANIFEST.md`, complete the full page/semantic analysis, write its final exemplar card/manifest, then promote it before cross-paper synthesis.
+**Do next:** Phase 9 cross-paper individual-analysis completion check, then Phase 10 synthesis of `reference_notes/JOURNAL_COMPOSITION_HEURISTICS.md`.
 
-**After Exemplar 6:** complete the Phase-9 individual-analysis check, synthesize `reference_notes/JOURNAL_COMPOSITION_HEURISTICS.md`, then build the manuscript blueprint/page architecture.
+**After synthesis:** build the manuscript blueprint/page architecture, then begin manuscript construction. Do not add another exemplar unless the six-paper set leaves a named communication gap.
 
 **Do not do next:** batch-analyze multiple exemplars, broad manuscript drafting, new experiments, synthetic-surrogate generation, or presentation authoring.
 
