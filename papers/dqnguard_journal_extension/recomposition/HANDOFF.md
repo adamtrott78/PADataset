@@ -420,3 +420,40 @@ Do not pad the article merely to reach 12 pages.
 The scientific experiments remain frozen.
 
 Any branch commit after `58e3ae22...` that only updates this handoff does **not** change the validated manuscript bytes; use `58e3ae22...` as the exact source identity for the stable PDF above.
+
+
+---
+
+# 14. User visual review — 2026-12-03
+
+The user reviewed the first recomposed manuscript visually and approved the improved vocabulary/composition direction, especially the elimination of the previous whitespace problem.
+
+The current visual system is **not advisor-ready**.
+
+Detailed artifact critique is frozen in:
+`papers/dqnguard_journal_extension/recomposition/USER_VISUAL_REVIEW_2026-12-03.md`
+
+Version map:
+`papers/dqnguard_journal_extension/recomposition/VERSION_HISTORY.md`
+
+New working rule:
+**revise one major visual artifact at a time, review it at manuscript scale, then continue.**
+
+Order:
+1. hero figure;
+2. study-evolution table/concept;
+3. comparator heatmap colorbar;
+4. selector table;
+5. geometry-adaptive regime plot;
+6. residual-risk matrix;
+7. full render audit.
+
+Do not revert the improved manuscript terminology/composition while repairing visuals.
+Do not reopen experiments.
+
+The first full recomposed manuscript remains preserved at:
+- source `58e3ae229022a64773595983ecf4060c90bff50b`
+- PDF SHA-256 `16997e5754950f108a98dba8d733c0e753e1f3ac527e9e73611bdefec5eb846f`
+
+Immediate next action:
+**Hero v2 only.**
