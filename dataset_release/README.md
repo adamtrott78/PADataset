@@ -9,7 +9,7 @@ Two tiers are prepared separately:
 1. **raw/model-ready OTA I/Q banks** — the RF dataset representation, preserving 400,000-sample windows and sample provenance;
 2. **derived 16,384 feature caches** — the exact type of representation used by the frozen DQNGuard experiment lineage.
 
-See [PAYLOAD_STRATEGY.md](PAYLOAD_STRATEGY.md) and [SCHEMA.md](SCHEMA.md).
+See [PAYLOAD_STRATEGY.md](PAYLOAD_STRATEGY.md), [SCHEMA.md](SCHEMA.md), and [checksums/README.md](checksums/README.md).
 
 ## Build an exact file inventory
 
@@ -46,6 +46,10 @@ python dataset_release/kaggle/validate_metadata.py /path/to/dataset-metadata.jso
 ```
 
 No upload is performed by these tools.
+
+## Frozen feature-cache identity
+
+The complete 360-file 16,384 feature-cache file set has been enumerated and SHA-256 bound by protocol under [checksums/](checksums/). This resolves the derived paper-reproducibility payload identity without changing scientific values.
 
 ## Current gates
 
