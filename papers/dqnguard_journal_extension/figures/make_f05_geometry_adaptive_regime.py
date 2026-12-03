@@ -21,57 +21,68 @@ REP_NAME={
 FINAL_REFIT=39.37067277177854
 FOLD_THRESHOLDS=[43.11987258921783,39.37067277177854,39.37067277177854,39.37067277177854,37.09454743902094]
 
-ANNOTATE={("PA2","p0t1"),("PA4","p0t1"),("PA4","p1t0"),("PA1","p0t1")}
+ANNOTATIONS={
+    ("PA2","p0t1"):(18,12),
+    ("PA4","p0t1"):(18,12),
+    ("PA4","p1t0"):(42,-10),
+    ("PA1","p0t1"):(-100,-18),
+}
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True); DATA.mkdir(parents=True,exist_ok=True)
     df=pd.read_csv(SOURCE)
-    if len(df)!=30 or df.duplicated(["target","rep"]).any(): raise ValueError("Expected 30 unique selector cases")
+    if len(df)!=30 or df.duplicated(["target","rep"]).any():
+        raise ValueError("Expected 30 unique selector cases")
+
     export=df.copy()
     export["target_name"]=export.target.map(PA_NAME)
     export["replication"]=export.rep.map(REP_NAME)
     export.to_csv(DATA/"f05_geometry_adaptive_regime_map.csv",index=False)
 
-    fig,ax=plt.subplots(figsize=(6.5,3.45))
+    fig,ax=plt.subplots(figsize=(6.5,3.55))
     for target in PA_ORDER:
         sub=df[df.target.eq(target)]
-        ax.scatter(sub.b_margin,sub.delta_c_minus_b_uf1,s=29,label=PA_NAME[target])
+        ax.scatter(sub.b_margin,sub.delta_c_minus_b_uf1,s=29,label=PA_NAME[target],zorder=3)
 
     lo,hi=min(FOLD_THRESHOLDS),max(FOLD_THRESHOLDS)
-    ax.axvspan(lo,hi,alpha=0.08)
-    ax.axvline(FINAL_REFIT,linestyle="--",linewidth=1.0)
-    ax.axhline(0.0,linestyle=":",linewidth=0.9)
+    ax.axvspan(lo,hi,alpha=0.08,zorder=0)
+    ax.axvline(FINAL_REFIT,linestyle="--",linewidth=1.0,zorder=1)
+    ax.axhline(0.0,linestyle=":",linewidth=0.9,zorder=1)
 
     ax.set_xlabel("Confidence-geometry margin (top candidate − runner-up)",fontsize=8)
     ax.set_ylabel("Unknown F1 difference: feature − confidence",fontsize=8)
     ax.tick_params(labelsize=7.2)
 
-    ymin,ymax=ax.get_ylim()
-    ax.text(0.01,0.97,"Feature geometry performed better",transform=ax.transAxes,ha="left",va="top",fontsize=7)
-    ax.text(0.01,0.03,"Confidence geometry performed better",transform=ax.transAxes,ha="left",va="bottom",fontsize=7)
-    ax.text(0.015,0.52,"Adaptive choice:\nconfidence geometry",transform=ax.transAxes,ha="left",va="center",fontsize=7)
-    ax.text(0.985,0.52,"Adaptive choice:\nfeature geometry",transform=ax.transAxes,ha="right",va="center",fontsize=7)
-    ax.text(0.20,0.10,"correct switching",transform=ax.transAxes,ha="center",fontsize=6.8)
-    ax.text(0.80,0.88,"correct switching",transform=ax.transAxes,ha="center",fontsize=6.8)
+    # Quadrant semantics: threshold side says which geometry the adaptive policy uses;
+    # the y sign says which geometry retrospectively performed better.
+    bbox={"boxstyle":"round,pad=0.18","facecolor":"white","alpha":0.78,"edgecolor":"none"}
+    ax.text(0.015,0.94,"Feature better;\nadaptive chose confidence\n(error region)",
+            transform=ax.transAxes,ha="left",va="top",fontsize=6.6,bbox=bbox)
+    ax.text(0.985,0.94,"Feature better;\nadaptive chose feature\n(correct region)",
+            transform=ax.transAxes,ha="right",va="top",fontsize=6.6,bbox=bbox)
+    ax.text(0.015,0.06,"Confidence better;\nadaptive chose confidence\n(correct region)",
+            transform=ax.transAxes,ha="left",va="bottom",fontsize=6.6,bbox=bbox)
+    ax.text(0.985,0.06,"Confidence better;\nadaptive chose feature\n(error region)",
+            transform=ax.transAxes,ha="right",va="bottom",fontsize=6.6,bbox=bbox)
 
     for row in df.itertuples(index=False):
-        if (row.target,row.rep) not in ANNOTATE: continue
+        key=(row.target,row.rep)
+        if key not in ANNOTATIONS:
+            continue
         label=f"{PA_NAME[row.target]} — {REP_NAME[row.rep]}"
-        xytext={
-            ("PA2","p0t1"):(18,-8),
-            ("PA4","p0t1"):(18,10),
-            ("PA4","p1t0"):(16,13),
-            ("PA1","p0t1"):(-115,-18),
-        }[(row.target,row.rep)]
-        ax.annotate(label,(row.b_margin,row.delta_c_minus_b_uf1),xytext=xytext,
-                    textcoords="offset points",fontsize=6.7,
-                    arrowprops={"arrowstyle":"-","linewidth":0.55})
+        ax.annotate(label,(row.b_margin,row.delta_c_minus_b_uf1),
+                    xytext=ANNOTATIONS[key],textcoords="offset points",
+                    fontsize=6.5,ha="left",
+                    arrowprops={"arrowstyle":"-","linewidth":0.55},
+                    bbox={"boxstyle":"round,pad=0.12","facecolor":"white","alpha":0.82,"edgecolor":"none"})
 
-    ax.legend(fontsize=6.8,ncol=5,frameon=False,loc="upper center",bbox_to_anchor=(0.5,-0.16))
-    ax.text(FINAL_REFIT,1.01,"full-data refit",transform=ax.get_xaxis_transform(),ha="center",va="bottom",fontsize=6.8)
-    ax.text((lo+hi)/2,0.99,"outer-fold threshold range",transform=ax.get_xaxis_transform(),ha="center",va="top",fontsize=6.4)
+    ax.text(FINAL_REFIT,1.015,"full-data refit",transform=ax.get_xaxis_transform(),
+            ha="center",va="bottom",fontsize=6.6)
+    ax.text((lo+hi)/2,-0.07,"outer-fold threshold range",transform=ax.get_xaxis_transform(),
+            ha="center",va="top",fontsize=6.3)
 
-    fig.tight_layout(pad=0.45)
+    ax.legend(fontsize=6.8,ncol=5,frameon=False,loc="upper center",bbox_to_anchor=(0.5,-0.18))
+    fig.subplots_adjust(left=0.12,right=0.98,bottom=0.27,top=0.93)
     fig.savefig(OUT_PDF,bbox_inches="tight")
     fig.savefig(OUT_PNG,dpi=300,bbox_inches="tight")
     plt.close(fig)

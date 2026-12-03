@@ -26,8 +26,8 @@ t00=[
 ("Robustness sampling","Single realization per target","Single realization per direction","Five data partitions + one training-seed replication"),
 ("Role","Historical operating-point reference","Historical evidence that surrogate choice matters","Primary evidence for RQ1--RQ4"),
 ]
-lines=[r"\begin{tabular}{p{0.14\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.28\textwidth}}",r"\hline",
-       r" & \textbf{Original fixed-Scan evaluation} & \textbf{Original Target--Surrogate Matrix} & \textbf{Present robustness study} \\",r"\hline"]
+lines=[r"\begin{tabular}{p{0.13\textwidth}p{0.23\textwidth}p{0.25\textwidth}p{0.31\textwidth}}",r"\hline",
+       r" & \textbf{Original fixed-Scan evaluation} & \textbf{\shortstack{Original Target--Surrogate\\Matrix}} & \textbf{Present robustness study} \\",r"\hline"]
 for field,a,b,c in t00:
     lines.append(f"{field} & {a} & {b} & {c} \\\\")
     lines.append(r"\hline")
