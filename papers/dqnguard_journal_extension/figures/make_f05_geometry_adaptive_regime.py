@@ -22,10 +22,8 @@ FINAL_REFIT=39.37067277177854
 FOLD_THRESHOLDS=[43.11987258921783,39.37067277177854,39.37067277177854,39.37067277177854,37.09454743902094]
 
 ANNOTATIONS={
-    ("PA2","p0t1"):(18,12),
-    ("PA4","p0t1"):(18,12),
-    ("PA4","p1t0"):(42,-10),
-    ("PA1","p0t1"):(-100,-18),
+    ("PA4","p1t0"):(24,12),   # largest residual miss
+    ("PA1","p0t1"):(-100,-18), # representative correct feature-geometry switch
 }
 
 def main():
@@ -39,7 +37,7 @@ def main():
     export["replication"]=export.rep.map(REP_NAME)
     export.to_csv(DATA/"f05_geometry_adaptive_regime_map.csv",index=False)
 
-    fig,ax=plt.subplots(figsize=(6.5,3.55))
+    fig,ax=plt.subplots(figsize=(6.5,3.35))
     for target in PA_ORDER:
         sub=df[df.target.eq(target)]
         ax.scatter(sub.b_margin,sub.delta_c_minus_b_uf1,s=29,label=PA_NAME[target],zorder=3)
@@ -53,16 +51,14 @@ def main():
     ax.set_ylabel("Unknown F1 difference: feature − confidence",fontsize=8)
     ax.tick_params(labelsize=7.2)
 
-    # Quadrant semantics: threshold side says which geometry the adaptive policy uses;
-    # the y sign says which geometry retrospectively performed better.
-    bbox={"boxstyle":"round,pad=0.18","facecolor":"white","alpha":0.78,"edgecolor":"none"}
-    ax.text(0.015,0.94,"Feature better;\nadaptive chose confidence\n(error region)",
+    bbox={"boxstyle":"round,pad=0.16","facecolor":"white","alpha":0.78,"edgecolor":"none"}
+    ax.text(0.015,0.94,"Feature better;\nconfidence selected",
             transform=ax.transAxes,ha="left",va="top",fontsize=6.6,bbox=bbox)
-    ax.text(0.985,0.94,"Feature better;\nadaptive chose feature\n(correct region)",
+    ax.text(0.985,0.94,"Feature better;\nfeature selected",
             transform=ax.transAxes,ha="right",va="top",fontsize=6.6,bbox=bbox)
-    ax.text(0.015,0.06,"Confidence better;\nadaptive chose confidence\n(correct region)",
+    ax.text(0.015,0.06,"Confidence better;\nconfidence selected",
             transform=ax.transAxes,ha="left",va="bottom",fontsize=6.6,bbox=bbox)
-    ax.text(0.985,0.06,"Confidence better;\nadaptive chose feature\n(error region)",
+    ax.text(0.985,0.06,"Confidence better;\nfeature selected",
             transform=ax.transAxes,ha="right",va="bottom",fontsize=6.6,bbox=bbox)
 
     for row in df.itertuples(index=False):
@@ -72,7 +68,7 @@ def main():
         label=f"{PA_NAME[row.target]} — {REP_NAME[row.rep]}"
         ax.annotate(label,(row.b_margin,row.delta_c_minus_b_uf1),
                     xytext=ANNOTATIONS[key],textcoords="offset points",
-                    fontsize=6.5,ha="left",
+                    fontsize=6.5,
                     arrowprops={"arrowstyle":"-","linewidth":0.55},
                     bbox={"boxstyle":"round,pad=0.12","facecolor":"white","alpha":0.82,"edgecolor":"none"})
 

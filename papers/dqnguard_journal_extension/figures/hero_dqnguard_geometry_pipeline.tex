@@ -129,8 +129,8 @@
 \draw[featarr] (featgeom.south) -- ($(adaptive.north)+(9,0)$);
 
 % True-target quarantine
-\node[targetbox,minimum width=24mm,minimum height=7.6mm] (target) at (114.5,52.8)
-{\textbf{Held-out target unknown}\\[-1pt]\tiny unavailable during selection};
+\node[targetbox,minimum width=28mm,minimum height=8.2mm] (target) at (114.5,52.8)
+{\textbf{Held-out target unknown}\\[-1pt]\tiny unavailable during selection; evaluation only afterward};
 
 \draw[targetarr] (target.south) -- ++(0,-3.0);
 \node[font=\sffamily\tiny,text=targetstroke,fill=white,inner sep=0.7pt] at (114.5,47.3)
@@ -158,10 +158,6 @@
 \draw[arr] (threshold.south) -- ++(0,-2.6) -| (known.north);
 \draw[arr] (threshold.south) -- ++(0,-2.6) -| (unknown.north);
 
-% Target only enters after decision is fixed
-\draw[targetarr] (target.east) -- ++(60,0) |- ($(unknown.east)+(2.5,0)$);
-\node[font=\sffamily\tiny,text=targetstroke,fill=white,inner sep=0.7pt] at (154.0,52.8)
-{evaluation only after selection is fixed};
 
 \end{tikzpicture}
 \end{document}

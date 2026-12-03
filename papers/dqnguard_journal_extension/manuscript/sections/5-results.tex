@@ -88,15 +88,4 @@ Burst is routed through confidence geometry in all six replications. On the trai
 
 The largest remaining miss is Hop under Partition~1. The confidence margin remains below its held-out-target threshold, so the adaptive policy retains the confidence-geometry nomination even though feature geometry would improve U-F1 by 0.2947. This localized error is visible as the maximum-regret cell in Fig.~\ref{fig:f06_tail}. It localizes the remaining error to a specific target/replication regime while the other cases retain much lower regret.
 
-Fig.~\ref{fig:f07_regret} summarizes the distribution of selector error over all 30 cases. The geometry-adaptive selector chooses the retrospective best surrogate in 18/30 cases and a top-two surrogate in 24/30. Its mean U-F1 regret is 0.0314, its median regret is zero, and its worst regret is 0.2947.
-
-\begin{figure}[t]
-    \centering
-    \includegraphics[width=\columnwidth]{f07_selector_uf1_regret.pdf}
-    \caption{U-F1 regret relative to the retrospective best surrogate for the surrogate-recall baseline, confidence-geometry selector, feature-geometry selector, and geometry-adaptive selector. The adaptive selector has zero median regret while retaining a visible residual tail.}
-    \label{fig:f07_regret}
-\end{figure}
-
-The replicated cases therefore show both effects that matter for deployment: the adaptive rule removes the severe failure tail that motivated geometry switching, and the remaining errors can be localized to specific target/replication regimes. Section~\ref{sec:discussion} interprets why the two geometric views cover different failure modes and what the residual cases imply for broader open-world deployment.
-
-\FloatBarrier
+Table~\ref{tab:t02_selectors} summarizes the regret distribution over all 30 cases. The geometry-adaptive selector chooses the retrospective best surrogate in 18/30 cases and a top-two surrogate in 24/30. Its mean U-F1 regret is 0.0314, its median regret is zero, and its worst regret is 0.2947. Together with the case-level matrix in Fig.~\ref{fig:f06_tail}, these statistics show both effects that matter for deployment: the adaptive rule removes the severe failure tail that motivated geometry switching, and the remaining errors can be localized to specific target/replication regimes. Section~\ref{sec:discussion} interprets why the two geometric views cover different failure modes and what the residual cases imply for broader open-world deployment.

@@ -10,7 +10,6 @@ assets:
 	python3 ../figures/make_f02_comparator_directional_uf1.py
 	python3 ../figures/make_f05_geometry_adaptive_regime.py
 	python3 ../figures/make_f06_residual_risk_matrix.py
-	python3 ../figures/make_f07_selector_regret.py
 	python3 ../tables/make_core_tables.py
 	cd ../figures && pdflatex -interaction=nonstopmode -halt-on-error hero_dqnguard_geometry_pipeline.tex
 
