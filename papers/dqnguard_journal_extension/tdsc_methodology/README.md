@@ -66,3 +66,10 @@ Additional methodology files:
 
 The exemplar count is not capped at six; six is only the initial role-coverage target.
 
+
+
+## Reference corpus preservation
+
+See `06_REFERENCE_CORPUS_STORAGE_POLICY.md`.
+
+A complete exemplar requires PDF + Mathpix Markdown + one rendered PNG per page. Full source artifacts remain private/local unless redistribution is licensed; the public repo stores provenance, hashes, manifests, cards, and heuristics.
