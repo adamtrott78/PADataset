@@ -1,117 +1,102 @@
-The Results section follows the four research questions introduced in Section~\ref{sec:introduction}. The sequence moves from the robustness phenomenon, to method-level operating behavior, to target-blind selection, and finally to tail risk and residual failure.
+The results answer the four research questions in sequence. RQ1 characterizes target--surrogate variability, RQ2 compares decision heads under the same expanded robustness protocol, RQ3 evaluates target-blind surrogate selection, and RQ4 examines tail suppression and the remaining selector errors.
 
-\subsection{RQ1: Surrogate Identity Creates Large Transfer Variability}
+\subsection{RQ1: Surrogate Identity Produces Structured Transfer Variability}
 \label{subsec:rq1_results}
 
-Figure~\ref{fig:f01_ts} asks the first question: how strongly does DQNGuard depend on the surrogate-open PA? Rows are held-out target PAs, columns are surrogate candidates, and each cell is the mean U-F1 across six replications.
+Fig.~\ref{fig:f01_ts} directly measures DQNGuard's dependence on surrogate identity. Rows are target unknown behaviors, columns are candidate surrogate behaviors, and each off-diagonal cell is the mean Unknown F1 across the six robustness replications defined in Section~\ref{subsec:complete_ts_design}.
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=0.72\textwidth]{f01_dqnguard_allseed_ts_uf1.pdf}
-    \caption{DQNGuard target--surrogate robustness across the five PA identities. Each off-diagonal cell reports mean U-F1 over six replications for one ordered target--surrogate direction; the diagonal is invalid because the target cannot serve as its own surrogate.}
+    \includegraphics[width=0.64\textwidth]{f01_dqnguard_allseed_ts_uf1.pdf}
+    \caption{DQNGuard target--surrogate robustness. Each off-diagonal cell reports mean Unknown F1 across six robustness replications for one ordered target--surrogate direction. The diagonal is blank because a target behavior is not eligible to serve as its own surrogate. Bold values mark the best surrogate for each target.}
     \label{fig:f01_ts}
 \end{figure*}
 
-The matrix exposes a large structured surrogate effect. For Scan, Hop is the strongest surrogate (0.9019 mean U-F1), whereas Burst and Replay yield only 0.2191 and 0.2113. Burst is even more sensitive: Replay reaches 0.9847, while Hop collapses to 0.0920. Sustain is comparatively stable across its four surrogates (0.8873--0.9528), whereas Hop ranges from 0.2690 with Burst to 0.8666 with Scan. Replay is best paired with Burst at 0.9770.
+The matrix shows strong, structured surrogate dependence. With Scan as the target unknown, Hop is the strongest surrogate at 0.9019 mean U-F1, whereas Burst and Replay yield 0.2191 and 0.2113. Burst is even more sensitive: Replay reaches 0.9847 while Hop reaches 0.0920. Sustain is comparatively stable across its four candidates (0.8873--0.9528). Hop ranges from 0.2690 with Burst to 0.8666 with Scan, and Replay reaches its highest mean U-F1 with Burst at 0.9770.
 
-These differences are too large to treat surrogate identity as a benign calibration detail. The journal problem is therefore not only whether DQNGuard can reject an unknown PA, but whether a deployment can choose surrogate evidence without already knowing the target unknown.
+These ranges persist after averaging across five data partitions and the additional backbone-training-seed replication. Surrogate choice therefore changes more than a single favorable run; it changes the transfer behavior of DQNGuard for specific target representations.
 
-\subsection{RQ2: Method Robustness Must Be Interpreted With Known Rejection}
+The expanded protocol also clarifies how the present result relates to the original DQNGuard experiments. The original one-realization Target--Surrogate Matrix averaged 0.411 U-F1 across its 20 directions. Under the finalized training and target-quarantine protocol, the reference replication averages 0.666 and the complete six-replication study averages 0.698. For Scan as the surrogate, the present six-replication mean is 0.818 compared with 0.791 for the Scan column of the original Target--Surrogate Matrix. The frequently cited 0.865 DQNGuard result comes from the separate original fixed-Scan evaluation described in Table~\ref{tab:study_evolution}; it remains the historical fixed-surrogate operating-point reference.
+
+\subsection{RQ2: Method Robustness Requires Unknown Detection and Known Retention}
 \label{subsec:rq2_results}
 
-We next compare the complete directional behavior of DQNGuard, RF-adapted DQN-IDS-style, and VarMax. Figure~\ref{fig:f02_methods} preserves the same target/surrogate ordering and U-F1 scale for all three methods, while Fig.~\ref{fig:f03_methods} and Table~\ref{tab:t01_methods} summarize the 120-case operating tradeoff.
+The DQNGuard directional structure is already visible in Fig.~\ref{fig:f01_ts}. Fig.~\ref{fig:f02_methods} places the two comparison methods on the same target/surrogate ordering and the same $[0,1]$ Unknown-F1 scale. This avoids repeating the DQNGuard matrix while preserving a direct directional comparison.
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=0.32\textwidth]{f02_dqnguard_allseed_ts_uf1.pdf}\hfill
-    \includegraphics[width=0.32\textwidth]{f02_dqn_ids_style_allseed_ts_uf1.pdf}\hfill
-    \includegraphics[width=0.32\textwidth]{f02_varmax_allseed_ts_uf1.pdf}
-    \caption{Directional U-F1 for DQNGuard (left), RF-adapted DQN-IDS-style (center), and VarMax (right) over the same 20 target--surrogate cells, each averaged across six replications with a common [0,1] scale.}
+    \includegraphics[width=0.78\textwidth]{f02_comparator_directional_uf1.pdf}
+    \caption{Directional Unknown F1 for the RF-adapted DQN-IDS decision head (left) and VarMax (right). Each cell is averaged across the same six robustness replications used in Fig.~\ref{fig:f01_ts}; rows and columns retain the same target/surrogate ordering and color scale.}
     \label{fig:f02_methods}
-\end{figure*}
-
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=0.32\textwidth]{f03a_overall_120_uf1.pdf}\hfill
-    \includegraphics[width=0.32\textwidth]{f03b_overall_120_kr.pdf}\hfill
-    \includegraphics[width=0.32\textwidth]{f03c_overall_120_osr_macro_f1.pdf}
-    \caption{Overall method behavior across the 120 directional cases: U-F1 (left), known rejection rate (center; lower is better), and OSR macro-F1 (right). Error bars represent dispersion across the complete directional set.}
-    \label{fig:f03_methods}
 \end{figure*}
 
 \begin{table}[t]
     \centering
-    \caption{All-120 Direction Method Summary}
+    \caption{Method performance across all 120 target--surrogate--replication cases.}
     \label{tab:t01_methods}
     \small
     \resizebox{\columnwidth}{!}{\input{../tables/t01_all120_method_summary.tex}}
 \end{table}
 
-Across all 120 cases, DQNGuard obtains U-F1 $0.6975\pm0.3056$, KR $0.0557\pm0.0090$, and OSR macro-F1 $0.8037\pm0.1375$. VarMax has a slightly higher mean U-F1 of $0.7184\pm0.2099$, but its KR is substantially higher at $0.1459\pm0.0289$, and its OSR macro-F1 is lower at $0.7599\pm0.0867$. RF-adapted DQN-IDS-style is weaker on the expanded study, with U-F1 $0.3106\pm0.3477$, KR $0.1782\pm0.3042$, and OSR macro-F1 $0.5579\pm0.1449$.
+Table~\ref{tab:t01_methods} summarizes the operating point of each method. DQNGuard obtains U-F1 $0.6975\pm0.3056$, KR $0.0557\pm0.0090$, and OSR macro-F1 $0.8037\pm0.1375$. VarMax has a slightly higher mean U-F1 of $0.7184\pm0.2099$, together with KR $0.1459\pm0.0289$ and OSR macro-F1 $0.7599\pm0.0867$. The RF-adapted DQN-IDS decision head obtains U-F1 $0.3106\pm0.3477$, KR $0.1782\pm0.3042$, and OSR macro-F1 $0.5579\pm0.1449$.
 
-The operating-point distinction is important. A higher unknown score is not automatically preferable if it is obtained by rejecting much more known traffic. DQNGuard's all-direction mean is therefore best interpreted jointly with its low KR and higher OSR macro-F1, not as a single-metric ranking. These all-direction results also use a different evidence partition from the historical fixed-surrogate MILCOM comparison and are not presented as a direct repeat.
+Unknown F1 and known rejection describe competing parts of the open-set operating point. VarMax's small U-F1 advantage over unselected DQNGuard is accompanied by substantially more rejection of known PA samples, and its OSR macro-F1 is correspondingly lower. DQNGuard retains approximately the intended 5\% known-rejection operating point across the complete robustness study. The joint U-F1/KR/OSR result is therefore the relevant basis for comparing the three decision heads.
 
-\subsection{RQ3: Target-Blind Selection Recovers Much of the Surrogate Opportunity}
+\subsection{RQ3: Complementary Geometry Supports Target-Blind Surrogate Selection}
 \label{subsec:rq3_results}
 
-The previous results establish both a problem and an opportunity: the four candidate surrogates within one target$\times$rep group can differ substantially. Figure~\ref{fig:f04_selectors} and Table~\ref{tab:t02_selectors} compare target-blind selectors with random selection and two retrospective diagnostic oracles.
+Within each target behavior and robustness replication, the four candidate surrogates create substantial selection opportunity. Table~\ref{tab:t02_selectors} compares uniform random selection, three target-blind selector baselines, the geometry-adaptive selector, and two non-deployable retrospective upper bounds.
 
-\begin{figure}[t]
+\begin{table*}[t]
     \centering
-    \includegraphics[width=\columnwidth]{f04_selector_progression_uf1.pdf}
-    \caption{Selector progression from uniform random surrogate expectation through Rules A/B/C and the cross-fitted B/C gate. The B/C meta-oracle and full four-surrogate oracle are retrospective diagnostics, not deployable policies.}
-    \label{fig:f04_selectors}
-\end{figure}
-
-\begin{table}[t]
-    \centering
-    \caption{Target-Blind Selector and Diagnostic-Oracle Summary}
+    \caption{Target-blind surrogate-selection performance across 30 target--replication cases. Top-1/Top-2 count the selected surrogate's retrospective U-F1 rank among four candidates. Regret is U-F1 loss relative to the retrospective best surrogate.}
     \label{tab:t02_selectors}
-    \small
-    \input{../tables/t02_selector_summary.tex}
-\end{table}
+    \scriptsize
+    \resizebox{\textwidth}{!}{\input{../tables/t02_selector_summary.tex}}
+\end{table*}
 
-Uniform random surrogate selection yields U-F1 0.6975, KR 0.0557, and OSR macro-F1 0.8037. The three predefined selectors improve expected U-F1: Rule A reaches 0.8289, Rule B 0.8534, and Rule C 0.8285, while keeping KR near 0.055--0.058. No single rule is sufficient, however, because Rules B and C have complementary failure regimes.
+Uniform random surrogate selection yields U-F1 0.6975, KR 0.0557, and OSR macro-F1 0.8037. The surrogate-recall baseline raises U-F1 to 0.8289. The confidence-geometry selector reaches 0.8534, while the feature-geometry selector reaches 0.8285. Their KR remains tightly grouped between 0.0549 and 0.0580. The two geometric views therefore provide useful target-blind evidence without purchasing higher unknown detection through broad rejection of known samples.
 
-The cross-fitted B/C gate raises selected U-F1 to $0.9104\pm0.1093$ with 95\% CI $[0.8696,0.9512]$, while selected KR remains $0.0562\pm0.0060$ with 95\% CI $[0.0539,0.0584]$. OSR macro-F1 is $0.9039\pm0.0718$. Relative to the strongest single selector, Rule B, the paired U-F1 gain is 0.0570; relative to Rule C it is 0.0819; and relative to random surrogate expectation it is 0.2129.
+The geometry-adaptive selector combines those two views. Its selected U-F1 is $0.9104\pm0.1093$ with 95\% CI $[0.8696,0.9512]$. Known rejection is $0.0562\pm0.0060$ with 95\% CI $[0.0539,0.0584]$, and OSR macro-F1 is $0.9039\pm0.0718$ with 95\% CI $[0.8771,0.9307]$. The paired U-F1 improvement is 0.0570 over confidence geometry, 0.0819 over feature geometry, and 0.2129 over the random-surrogate expectation.
 
-Figure~\ref{fig:f05_gate} explains the gate rather than serving as its performance estimate. The horizontal axis is the Rule-B top1--top2 score margin, and the vertical axis is the realized held-out difference U-F1(C)$-$U-F1(B). The full-data refit threshold is shown only as a descriptive regime marker; the quantitative gate results above use outer leave-one-target-out thresholds.
+Fig.~\ref{fig:f05_gate} shows why the confidence margin is useful as a switching signal. The horizontal axis is the difference between the largest and second-largest confidence-geometry shift scores. Cases to the left of the fitted threshold use the confidence-geometry nomination; cases to the right use the feature-geometry nomination. The vertical axis is U-F1(feature)$-$U-F1(confidence), so positive values favor feature geometry and negative values favor confidence geometry. Correct switching therefore lies in the lower-left and upper-right regions.
 
-\begin{figure*}[!b]
+\begin{figure*}[t]
     \centering
-    \includegraphics[width=0.72\textwidth]{f05_bc_gate_margin_vs_delta_uf1.pdf}
-    \caption{Relationship between the Rule-B score margin and the held-out U-F1 difference between Rule C and Rule B. The vertical line is the full-data refit threshold used only to visualize the learned regime; performance claims use outer cross-fitted thresholds.}
+    \includegraphics[width=0.80\textwidth]{f05_geometry_adaptive_regime_map.pdf}
+    \caption{Geometry-adaptive surrogate-selection regime map over the 30 held-out target--replication cases. Positive vertical values indicate that the feature-geometry selector achieved higher held-out U-F1; negative values favor the confidence-geometry selector. The shaded vertical band spans the five outer-fold thresholds, and the dashed line shows the full-data refit used only as a descriptive deployment-form threshold after cross-fitted evaluation. Performance estimates use the outer-fold decisions.}
     \label{fig:f05_gate}
 \end{figure*}
 
-The gate chooses the better B/C expert in 24/30 groups (80.0\%) and in 22/28 groups (78.6\%) where B and C disagree. It closes 87.1\% of the U-F1 gap between random surrogate expectation and the retrospective best of all four surrogates, leaving only 0.0174 U-F1 to the retrospective B/C meta-oracle. The result shows that a single target-blind confidence-margin signal captures much of the useful expert-regime structure without consuming the held-out target's outcomes.
+The adaptive selector chooses the higher-U-F1 geometry view in 24/30 cases (80.0\%) and in 22/28 cases (78.6\%) where the two selectors nominate different surrogates. It closes 87.1\% of the U-F1 gap between random surrogate selection and the retrospective best surrogate among all four candidates. Its mean U-F1 remains only 0.0174 below the retrospective best of the two geometry selectors. These comparisons quantify how much of the available surrogate-selection opportunity is recovered without using samples or outcomes from the held-out target unknown.
 
-\subsection{RQ4: The Gate Suppresses Catastrophic Selector Failures but Does Not Eliminate Risk}
+\subsection{RQ4: Adaptive Selection Suppresses Severe Failures and Localizes Residual Risk}
 \label{subsec:rq4_results}
 
-Mean improvement alone would hide the main robustness benefit. Rule C loses to Rule B by at least 0.10 U-F1 in seven of the 30 decision groups. The cross-fitted gate demotes Rule C in all 7/7 of those cases.
+The mean gains in RQ3 hide an important robustness effect. In seven of the 30 cases, the feature-geometry selector loses at least 0.10 U-F1 relative to confidence geometry. The adaptive selector switches to confidence geometry in all seven.
 
-\begin{figure*}[!t]
+Fig.~\ref{fig:f06_tail} resolves the final selector case by case. Rows are target unknown behaviors; columns are the five partition realizations and the additional training-seed replication. Each cell reports the geometry view selected by the cross-fitted policy and its U-F1 regret relative to the retrospective best of all four candidate surrogates.
+
+\begin{figure*}[t]
     \centering
-    \includegraphics[width=0.78\textwidth]{f06_per_target_bc_gate_uf1.pdf}
-    \caption{Per-target U-F1 for Rule B, Rule C, and the cross-fitted B/C gate across six replications. The plot makes the Burst/PA2 Rule-C tail and the remaining Hop/PA4 weakness explicit.}
+    \includegraphics[width=0.86\textwidth]{f06_geometry_selector_residual_matrix.pdf}
+    \caption{Residual surrogate-selection risk for the geometry-adaptive selector. Each cell shows the selected geometry view (Conf. or Feat.) and U-F1 regret to the retrospective best surrogate for one target behavior and robustness replication. The outlined cell is the largest residual miss. Regret is nonnegative; zero indicates that the adaptive selector chose the retrospective best surrogate.}
     \label{fig:f06_tail}
 \end{figure*}
 
-Burst/PA2 is routed to Rule B in all 6/6 replications. This suppresses the entire Rule-C Burst tail, including p0t1, where Rule C is 0.6690 U-F1 worse than Rule B. Hop/PA4 p0t1, where Rule C is 0.5844 worse than Rule B, is also correctly demoted. These are not small mean effects; they are large target-specific failures that the gate prevents.
+Burst is routed through confidence geometry in all six replications. On the training-seed replication, feature geometry would lose 0.6690 U-F1 to the confidence-geometry nomination; the adaptive selector correctly retains confidence geometry. The Hop training-seed replication provides a second severe case: feature geometry loses 0.5844 U-F1, and the adaptive selector again chooses confidence geometry.
 
-The remaining selector error is summarized in Fig.~\ref{fig:f07_regret}. The gate selects the full-oracle top surrogate in 18/30 groups and a top-two surrogate in 24/30. Its mean U-F1 regret is 0.0314, the median regret is zero, and the worst regret is 0.2947. The residual worst case is Hop/PA4 p1t0, where the gate trusts Rule B although Rule C would have improved U-F1 by 0.2947.
+The largest remaining miss is Hop under Partition~1. The confidence margin remains below its held-out-target threshold, so the adaptive policy retains the confidence-geometry nomination even though feature geometry would improve U-F1 by 0.2947. This localized error is visible as the maximum-regret cell in Fig.~\ref{fig:f06_tail}. It identifies a specific remaining failure regime rather than a broad collapse of the selector.
 
-\begin{figure*}[!b]
+Fig.~\ref{fig:f07_regret} summarizes the distribution of selector error over all 30 cases. The geometry-adaptive selector chooses the retrospective best surrogate in 18/30 cases and a top-two surrogate in 24/30. Its mean U-F1 regret is 0.0314, its median regret is zero, and its worst regret is 0.2947.
+
+\begin{figure}[t]
     \centering
-    \includegraphics[width=0.48\textwidth]{f07a_selector_uf1_regret.pdf}\hfill
-    \includegraphics[width=0.48\textwidth]{f07b_selector_rank_distribution.pdf}
-    \caption{Selector error relative to the retrospective full four-surrogate oracle. Left: U-F1 regret distribution. Right: selected-surrogate rank distribution. The oracle is diagnostic and is used only to quantify remaining selection opportunity.}
+    \includegraphics[width=\columnwidth]{f07_selector_uf1_regret.pdf}
+    \caption{U-F1 regret relative to the retrospective best surrogate for the surrogate-recall baseline, confidence-geometry selector, feature-geometry selector, and geometry-adaptive selector. The adaptive selector has zero median regret while retaining a visible residual tail.}
     \label{fig:f07_regret}
-\end{figure*}
+\end{figure}
 
-The gate therefore reduces surrogate risk substantially without making surrogate dependence disappear. A replication-level choice diagnostic further shows that selector nominations are not globally fixed across replications: choices can change with the target$\times$rep evidence, and comparison with the retrospective oracle-best surrogate confirms that the selector can respond to replication-specific surrogate evidence rather than collapsing to one global surrogate choice.
-
-The residual Hop miss and the remaining gap to the full oracle motivate the scope and Future Work boundaries discussed next.
+The replicated cases therefore show both effects that matter for deployment: the adaptive rule removes the severe failure tail that motivated geometry switching, and the remaining errors can be localized to specific target/replication regimes. Section~\ref{sec:discussion} interprets why the two geometric views cover different failure modes and what the residual cases imply for broader open-world deployment.
 
 \FloatBarrier
