@@ -1,0 +1,15 @@
+{
+  "title": "PADataset: RF Preliminary-Action Dataset",
+  "id": "<kaggle-owner>/<dataset-slug>",
+  "licenses": [
+    {
+      "name": "<select-approved-license-before-publication>"
+    }
+  ],
+  "resources": [
+    {
+      "path": "<final-payload-or-manifest-path>",
+      "description": "Final release payload/manifest; replace only after validation."
+    }
+  ]
+}
