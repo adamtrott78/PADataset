@@ -21,11 +21,6 @@ REP_NAME={
 FINAL_REFIT=39.37067277177854
 FOLD_THRESHOLDS=[43.11987258921783,39.37067277177854,39.37067277177854,39.37067277177854,37.09454743902094]
 
-ANNOTATIONS={
-    ("PA4","p1t0"):(24,12),   # largest residual miss
-    ("PA1","p0t1"):(-100,-18), # representative correct feature-geometry switch
-}
-
 def main():
     OUT.mkdir(parents=True,exist_ok=True); DATA.mkdir(parents=True,exist_ok=True)
     df=pd.read_csv(SOURCE)
@@ -61,16 +56,6 @@ def main():
     ax.text(0.985,0.06,"Confidence better;\nfeature selected",
             transform=ax.transAxes,ha="right",va="bottom",fontsize=6.6,bbox=bbox)
 
-    for row in df.itertuples(index=False):
-        key=(row.target,row.rep)
-        if key not in ANNOTATIONS:
-            continue
-        label=f"{PA_NAME[row.target]} — {REP_NAME[row.rep]}"
-        ax.annotate(label,(row.b_margin,row.delta_c_minus_b_uf1),
-                    xytext=ANNOTATIONS[key],textcoords="offset points",
-                    fontsize=6.5,
-                    arrowprops={"arrowstyle":"-","linewidth":0.55},
-                    bbox={"boxstyle":"round,pad=0.12","facecolor":"white","alpha":0.82,"edgecolor":"none"})
 
     ax.text(FINAL_REFIT,1.015,"full-data refit",transform=ax.get_xaxis_transform(),
             ha="center",va="bottom",fontsize=6.6)
