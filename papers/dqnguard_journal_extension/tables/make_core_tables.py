@@ -17,40 +17,60 @@ gate_src=pd.read_csv(RESULTS/"surrogate_all_bc_gate_crossfit_v1.csv")
 def fmt_pm(mean,sd):
     return f"{mean:.3f} $\\pm$ {sd:.3f}"
 
-# T1
+# T00 — study evolution (reader-facing, fixed text)
+t00=[
+("Purpose","Establish fixed-surrogate feasibility","Expose target--surrogate sensitivity","Replicated robustness + target-blind surrogate selection"),
+("Surrogate scope","Scan fixed; four target unknowns","All 20 ordered directions","All 20 directions under six robustness replications"),
+("Backbone protocol","Original DQNGuard protocol","Preliminary pairwise leave-two-out protocol","Finalized HPO-selected recipe; known-validation checkpointing"),
+("Target isolation","Original evaluation protocol","Original pairwise transfer protocol","Target quarantined from training, checkpoint selection, and selector fitting"),
+("Robustness sampling","Single realization per target","Single realization per direction","Five data partitions + one training-seed replication"),
+("Role","Historical operating-point reference","Historical evidence that surrogate choice matters","Primary evidence for RQ1--RQ4"),
+]
+lines=[r"\begin{tabular}{p{0.14\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.28\textwidth}}",r"\hline",
+       r" & \textbf{Original fixed-Scan evaluation} & \textbf{Original Target--Surrogate Matrix} & \textbf{Present robustness study} \\",r"\hline"]
+for field,a,b,c in t00:
+    lines.append(f"{field} & {a} & {b} & {c} \\\\")
+    lines.append(r"\hline")
+lines += [r"\end{tabular}",""]
+(OUT/"t00_study_evolution.tex").write_text("\n".join(lines))
+
+# T01 — exact all-120 method summary
 t1=methods[methods.role.eq("method_baseline")].copy()
 t1["Method"]=t1.method.map({
     "DQNGuard_all_directions":"DQNGuard",
-    "DQN-IDS-style_all_directions":"DQN-IDS-style",
+    "DQN-IDS-style_all_directions":"RF-adapted DQN-IDS",
     "VarMax_all_directions":"VarMax",
 })
 t1=t1[["Method","uf1_mean","uf1_sd","kr_mean","kr_sd","osr_macro_f1_mean","osr_macro_f1_sd"]]
 t1.to_csv(OUT/"t01_all120_method_summary.csv",index=False)
-
 lines=[r"\begin{tabular}{lccc}",r"\hline",
-       r"Method & Unk. F1 $\uparrow$ & Known rej. $\downarrow$ & OSR F1 $\uparrow$ \\",
+       r"Method & Unknown F1 $\uparrow$ & Known rejection $\downarrow$ & OSR macro-F1 $\uparrow$ \\",
        r"\hline"]
 for r in t1.itertuples(index=False):
     lines.append(f"{r.Method} & {fmt_pm(r.uf1_mean,r.uf1_sd)} & {fmt_pm(r.kr_mean,r.kr_sd)} & {fmt_pm(r.osr_macro_f1_mean,r.osr_macro_f1_sd)} \\\\")
 lines += [r"\hline",r"\end{tabular}",""]
 (OUT/"t01_all120_method_summary.tex").write_text("\n".join(lines))
 
-# T2
+# T02 — target-blind selector performance and regret
 order=[
-    ("uniform_random_surrogate_expectation","Random"),
-    ("Rule_A","Rule A"),("Rule_B","Rule B"),("Rule_C","Rule C"),
-    ("Frozen_BC_margin_gate_v1","B/C gate"),
-    ("BC_retrospective_meta_oracle","B/C meta-oracle"),
-    ("Full_four_surrogate_oracle","Full oracle"),
+    ("uniform_random_surrogate_expectation","Random expectation",False),
+    ("Rule_A","Surrogate recall",False),
+    ("Rule_B","Confidence geometry",False),
+    ("Rule_C","Feature geometry",False),
+    ("Frozen_BC_margin_gate_v1","Geometry-adaptive",False),
+    ("BC_retrospective_meta_oracle","Retrospective best geometry$^{\\dagger}$",True),
+    ("Full_four_surrogate_oracle","Retrospective best surrogate$^{\\dagger}$",True),
 ]
+selector_keys=set(selector_src.selector)
 rows=[]
-for key,label in order:
+for key,label,diagnostic in order:
     m=methods[methods.method.eq(key)].iloc[0]
-    rec={"Selector":label,"Role":m.role,"U-F1 mean":m.uf1_mean,"U-F1 SD":m.uf1_sd,
-         "KR mean":m.kr_mean,"KR SD":m.kr_sd,"OSR macro-F1 mean":m.osr_macro_f1_mean,
-         "OSR macro-F1 SD":m.osr_macro_f1_sd,"Top-1":np.nan,"Top-2":np.nan,
-         "Mean regret":np.nan,"Median regret":np.nan,"Worst regret":np.nan}
-    if key in set(selector_src.selector):
+    rec={"Selector":label,"Role":m.role,"Diagnostic":diagnostic,
+         "U-F1 mean":m.uf1_mean,"U-F1 SD":m.uf1_sd,
+         "KR mean":m.kr_mean,"KR SD":m.kr_sd,
+         "OSR macro-F1 mean":m.osr_macro_f1_mean,"OSR macro-F1 SD":m.osr_macro_f1_sd,
+         "Top-1":np.nan,"Top-2":np.nan,"Mean regret":np.nan,"Median regret":np.nan,"Worst regret":np.nan}
+    if key in selector_keys:
         s=selector_src[selector_src.selector.eq(key)]
         rec.update({"Top-1":int((s.selected_uf1_rank==1).sum()),
                     "Top-2":int((s.selected_uf1_rank<=2).sum()),
@@ -60,15 +80,24 @@ for key,label in order:
     rows.append(rec)
 t2=pd.DataFrame(rows)
 t2.to_csv(OUT/"t02_selector_summary.csv",index=False)
-lines=[r"\begin{tabular}{lccc}",r"\hline",
-       r"Selector & Unk. F1 $\uparrow$ & Known rej. $\downarrow$ & OSR F1 $\uparrow$ \\",
+
+def count(v):
+    return "--" if pd.isna(v) else f"{int(v)}/30"
+def regret_triplet(r):
+    if pd.isna(r["Mean regret"]): return "--"
+    return f'{r["Mean regret"]:.3f}/{r["Median regret"]:.3f}/{r["Worst regret"]:.3f}'
+
+lines=[r"\begin{tabular}{lcccccc}",r"\hline",
+       r"Selector & U-F1 & KR & OSR macro-F1 & Top-1 & Top-2 & Regret mean/med./worst \\",
        r"\hline"]
-for r in t2.itertuples(index=False):
-    lines.append(f"{r.Selector} & {r._2:.3f} & {r._4:.3f} & {r._6:.3f} \\\\")
-lines += [r"\hline",r"\end{tabular}",""]
+for _,r in t2.iterrows():
+    lines.append(f'{r["Selector"]} & {r["U-F1 mean"]:.3f} & {r["KR mean"]:.3f} & {r["OSR macro-F1 mean"]:.3f} & {count(r["Top-1"])} & {count(r["Top-2"])} & {regret_triplet(r)} \\\\')
+lines += [r"\hline",
+          r"\multicolumn{7}{l}{\scriptsize $^{\dagger}$Non-deployable retrospective upper bound. Regret is U-F1 loss relative to the retrospective best surrogate.}\\",
+          r"\end{tabular}",""]
 (OUT/"t02_selector_summary.tex").write_text("\n".join(lines))
 
-# T3
+# T03 — supplementary per-target adaptive-selector summary
 t3=(gate_src.groupby("target",as_index=False)
     .agg(n=("selected_uf1","size"),uf1_mean=("selected_uf1","mean"),uf1_sd=("selected_uf1","std"),
          kr_mean=("selected_kr","mean"),kr_sd=("selected_kr","std"),
@@ -76,33 +105,16 @@ t3=(gate_src.groupby("target",as_index=False)
          mean_regret=("selected_regret","mean"),worst_regret=("selected_regret","max"),
          top1=("selected_uf1_rank",lambda s:int((s==1).sum())),
          top2=("selected_uf1_rank",lambda s:int((s<=2).sum())),
-         b_routes=("crossfit_expert",lambda s:int((s=="B").sum())),
-         c_routes=("crossfit_expert",lambda s:int((s=="C").sum()))))
+         confidence_routes=("crossfit_expert",lambda s:int((s=="B").sum())),
+         feature_routes=("crossfit_expert",lambda s:int((s=="C").sum()))))
 names={"PA1":"Scan","PA2":"Burst","PA3":"Sustain","PA4":"Hop","PA8":"Replay"}
 t3["Target"]=t3.target.map(names)
-t3=t3[["target","Target","n","uf1_mean","uf1_sd","kr_mean","kr_sd","osr_macro_f1_mean","osr_macro_f1_sd",
-       "mean_regret","worst_regret","top1","top2","b_routes","c_routes"]]
 t3.to_csv(OUT/"t03_gate_per_target.csv",index=False)
 lines=[r"\begin{tabular}{lcccc}",r"\hline",
-       r"Target & Unk. F1 & Known rej. & OSR F1 & B/C routes \\",r"\hline"]
+       r"Target & U-F1 & KR & OSR macro-F1 & Confidence/feature routes \\",r"\hline"]
 for r in t3.itertuples(index=False):
-    lines.append(f"{r.Target} & {r.uf1_mean:.3f} & {r.kr_mean:.3f} & {r.osr_macro_f1_mean:.3f} & {r.b_routes}/{r.c_routes} \\\\")
+    lines.append(f"{r.Target} & {r.uf1_mean:.3f} & {r.kr_mean:.3f} & {r.osr_macro_f1_mean:.3f} & {r.confidence_routes}/{r.feature_routes} \\\\")
 lines += [r"\hline",r"\end{tabular}",""]
 (OUT/"t03_gate_per_target.tex").write_text("\n".join(lines))
 
-# T4: evidence-partition comparison, not a naive head-to-head.
-t4=pd.DataFrame([
-("Evidence role","Historical fixed-surrogate baseline","Expanded robustness baseline","Deployable selector result"),
-("Surrogate condition","Fixed Scan surrogate","All 20 ordered target-surrogate directions","Target-blind B/C expert gate over four candidates"),
-("Replications","Historical MILCOM seed/configuration","6 per direction","6 per target; outer leave-one-target-out gate evaluation"),
-("Evaluation units","4 held-out target folds","120 directional cases","30 held-out target×rep decisions"),
-("Unknown F1","0.865","0.6975 ± 0.3056","0.9104 ± 0.1093"),
-("Known rejection","0.050","0.0557 ± 0.0090","0.0562 ± 0.0060"),
-("OSR macro-F1","0.881","0.8037 ± 0.1375","0.9039 ± 0.0718"),
-("Unknown AUROC","0.891","Not frozen in canonical 120-row table","Not a gate selection metric"),
-("Selection / calibration","Fixed surrogate; known-only 5% budget","No target-aware selector; evaluates transfer sensitivity","Rule-B margin gates Rule B vs Rule C; no held-out target outcomes at inference"),
-("Claim boundary","Establishes fixed-surrogate DQNGuard result","Measures surrogate/seed transfer risk","Measures leakage-safe recovery of surrogate-selection performance"),
-],columns=["Field","MILCOM fixed-Scan reference","Journal robustness study","Journal B/C gate"])
-t4.to_csv(OUT/"t04_milcom_vs_journal_evidence.csv",index=False)
-
-print("WROTE core tables to",OUT)
+print("WROTE recomposed core tables to",OUT)

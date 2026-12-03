@@ -3,13 +3,10 @@ OUT=build
 
 FIG_SCRIPTS= \
 	../figures/make_f01_dqnguard_allseed_ts_uf1.py \
-	../figures/make_f02_three_method_allseed_ts_uf1.py \
-	../figures/make_f03_overall_120_method_comparison.py \
-	../figures/make_f04_selector_progression.py \
-	../figures/make_f05_bc_gate_explanation.py \
-	../figures/make_f06_per_target_bc_gate.py \
-	../figures/make_f07_selector_regret_rank.py \
-	../figures/make_f08_seed_responsiveness_choice_grid.py
+	../figures/make_f02_comparator_directional_uf1.py \
+	../figures/make_f05_geometry_adaptive_regime.py \
+	../figures/make_f06_residual_risk_matrix.py \
+	../figures/make_f07_selector_regret.py
 
 .PHONY: all manuscript assets hero watch clean distclean
 
@@ -20,7 +17,7 @@ assets:
 	python3 ../tables/make_core_tables.py
 
 hero:
-	cd ../../milcom2026/figures/hero_figure && pdflatex -interaction=nonstopmode hero_dqnguard_pipeline_s22_tikz.tex
+	@echo "Archival hero renderer is specified in ../recomposition/HERO_FIGURE_SPEC.md and is not yet wired into the manuscript."
 
 manuscript:
 	mkdir -p $(OUT)
