@@ -1,0 +1,35 @@
+\begin{tabular}{p{0.14\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.28\textwidth}}
+\hline
+ & \textbf{Original fixed-Scan evaluation} & \textbf{Original Target--Surrogate Matrix} & \textbf{Present robustness study} \\
+\hline
+Purpose &
+Establish DQNGuard feasibility at a fixed surrogate operating point &
+Expose sensitivity to the target--surrogate pairing &
+Measure replicated transfer robustness and evaluate target-blind surrogate selection \\
+\hline
+Surrogate scope &
+Scan fixed; Burst, Sustain, Hop, and Replay evaluated as target unknowns &
+All 20 ordered target--surrogate directions &
+All 20 ordered directions, each under six robustness replications \\
+\hline
+Backbone protocol &
+Original DQNGuard training/selection protocol &
+Preliminary leave-two-out pairwise protocol &
+Finalized HPO-selected training recipe with known-validation checkpoint selection \\
+\hline
+Target isolation &
+Original DQNGuard evaluation protocol &
+Original pairwise transfer protocol &
+Target quarantined from training, checkpoint selection, surrogate scoring, and adaptive-selector fitting \\
+\hline
+Robustness sampling &
+Single experimental realization per target &
+Single experimental realization per ordered direction &
+Five data partitions plus one additional backbone-training-seed realization on the reference partition \\
+\hline
+Role in this article &
+Historical fixed-surrogate reference &
+Historical evidence that surrogate choice matters &
+Primary evidence for RQ1--RQ4 and all new performance claims \\
+\hline
+\end{tabular}
