@@ -1,0 +1,83 @@
+name: Public release package smoke
+
+on:
+  push:
+    branches:
+      - padataset-public-reproducibility-release-v1
+    paths:
+      - "README.md"
+      - "release/**"
+      - "reproducibility/**"
+      - "dataset_release/**"
+      - "dqn_osr.py"
+      - "discriminate.py"
+      - "prepData.py"
+      - "evaluate.py"
+      - "osr_core.py"
+      - "varmax_osr.py"
+      - "manifestBuild.py"
+      - "cacheBuild.py"
+      - "build_ota_bank.m"
+      - "core/pa_relabel_bank_labels_v01.m"
+      - "experiments/pa_eval_dqn_guard_surrogate_open.py"
+      - "experiments/pa_eval_osr_one.py"
+      - "experiments/pa_eval_shreyash_keras_dqn_guard.py"
+      - "experiments/train_shreyash_keras_pa_stream.py"
+      - "experiments/pa_train_one.py"
+      - "docs/experiments/multisurrogate_dqnguard/results/**"
+      - "papers/dqnguard_journal_extension/figures/*.py"
+      - "papers/dqnguard_journal_extension/tables/*.py"
+      - ".github/workflows/public-release-package.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build curated package
+        run: |
+          python release/build_public_package.py \
+            --outdir "$RUNNER_TEMP/public-package" \
+            --zip "$RUNNER_TEMP/padataset-dqnguard-public.zip"
+
+      - name: Validate curated package
+        run: |
+          python release/validate_public_package.py \
+            --package-root "$RUNNER_TEMP/public-package"
+
+      - name: Confirm publication metadata gate remains closed
+        run: |
+          if python release/validate_public_package.py \
+            --package-root "$RUNNER_TEMP/public-package" \
+            --require-publication-metadata; then
+            echo "Publication metadata unexpectedly passed."
+            exit 1
+          fi
+          echo "PUBLICATION_METADATA_GATE=CLOSED_AS_EXPECTED"
+
+      - name: Reproduce paper assets from source checkout
+        run: |
+          python -m pip install -r reproducibility/requirements-render.txt
+          python reproducibility/reproduce_paper_assets.py --outdir "$RUNNER_TEMP/repro"
+
+      - name: Upload staged public artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: padataset-public-release-staging
+          path: |
+            ${{ runner.temp }}/padataset-dqnguard-public.zip
+            ${{ runner.temp }}/public-package/PUBLIC_PACKAGE_MANIFEST.json
+            ${{ runner.temp }}/repro/REPRODUCTION_MANIFEST.json
+          if-no-files-found: error

@@ -11,7 +11,7 @@ The repository covers RF preliminary-action generation, over-the-air acquisition
 - **PA names and public terminology:** [reproducibility/TERMINOLOGY.md](reproducibility/TERMINOLOGY.md)
 - **Dataset release status and schema:** [dataset_release/README.md](dataset_release/README.md)
 - **Data card:** [dataset_release/DATA_CARD.md](dataset_release/DATA_CARD.md)
-- **Release-design/audit record:** [docs/public_release/](docs/public_release/)
+- **Curated source/reproducibility package:** [release/README.md](release/README.md)
 
 ## Scientific scope
 
@@ -65,7 +65,7 @@ The complete RF dataset payload, feature caches, model checkpoints, and large ge
 
 PADataset has a long research history. Older notebooks, smoke runs, incident reports, local-machine manifests, manuscript-production notes, and internal CI/operator artifacts are preserved for provenance but are not part of the intended reader-facing release package.
 
-The pre-public-release operations README is preserved at [docs/archive/ROOT_README_PRE_PUBLIC_RELEASE.md](docs/archive/ROOT_README_PRE_PUBLIC_RELEASE.md).
+Historical operational material remains preserved in repository history but is intentionally outside the curated reader-facing package.
 
 ## Citation
 

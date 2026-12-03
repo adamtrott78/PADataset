@@ -161,3 +161,6 @@ papers/milcom2026/composition/.cache/
 
 # Dataset-release generated staging output
 /dataset_release/out/
+
+# Curated public package build output
+/release/out/
