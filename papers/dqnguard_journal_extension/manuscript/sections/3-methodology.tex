@@ -1,108 +1,116 @@
-This section first summarizes the inherited DQNGuard evidence flow and then defines the journal-specific target-blind surrogate-selection layer. The journal novelty is not a new RF backbone. It is a robustness and selection mechanism that operates over candidate surrogate-open calibrations while preserving the original known-rejection constraint.
+This section summarizes the RF evidence path required to understand DQNGuard and then develops the target-blind surrogate-selection mechanism used in the present study. The central information constraint is simple: the behavior treated as the true unknown is unavailable while a surrogate is chosen. Surrogate selection must therefore rely on evidence from the known classes and candidate surrogate behaviors alone.
 
-\subsection{Inherited DQNGuard Evidence Flow}
+\subsection{DQNGuard RF Evidence Flow}
 \label{subsec:inherited_dqnguard}
 
-We retain the RF preliminary-action (PA) formulation and the multi-domain DQNGuard decision layer from the prior conference study~\cite{trott2026dqnguardjournalprior}. The evaluated PA taxonomy contains Scan, Burst, Sustain, Hop, and Replay. For an OTA RF window $x$, the inherited backbone fuses IQ, FFT, DCT, and polar representations and produces a closed-set PA prediction together with confidence, logit, and intermediate-feature evidence. DQNGuard then decides whether the closed-set prediction should be retained as known PA evidence or routed as an unknown behavior for downstream analysis.
+We consider five RF preliminary-action (PA) behaviors: Scan, Burst, Sustain, Hop, and Replay. An over-the-air RF window is first represented through four complementary signal domains: raw in-phase and quadrature (IQ) samples, the real and imaginary components of the fast Fourier transform (FFT), discrete cosine transform (DCT) coefficients of the I and Q sequences, and polar magnitude and phase. These representations form eight input channels. Adaptive average pooling reduces each channel to a sequence length of 16,384 before classification.
 
-The final open-set operating threshold remains known-budgeted. Let $r(x)$ denote the DQNGuard nonconformity score for a known calibration sample and let $\beta$ be the allowed known-rejection budget. The threshold is
+The closed-set PA backbone uses eight independent convolutional branches, one per input channel. Each branch applies three one-dimensional convolutional stages with output widths 32, 64, and 128, followed by adaptive average pooling to a 128-value branch representation. Concatenating the eight branches produces a 1,024-value vector, which is passed through a multilayer perceptron with widths 1,024, 512, and 256 before the final known-class classifier. For a window $x$, the backbone produces logits
+\begin{equation}
+    z=f_{\theta}(x)\in\mathbb{R}^{K},
+\end{equation}
+softmax probabilities $p=\mathrm{softmax}(z)$, a closed-set prediction $\hat{y}=\arg\max_k p_k$, and a 256-dimensional learned embedding $h(x)$.
+
+DQNGuard~\cite{trott2026dqnguardjournalprior} operates on this evidence to determine whether the closed-set prediction should be retained as known PA evidence or rejected as an unknown RF behavior. Its calibration is conditioned on the predicted class and combines confidence-, variance-, and energy-derived evidence into a nonconformity score $r(x)$. The final rejection threshold is calibrated from known samples. For known-rejection budget $\beta$,
 \begin{equation}
     \tau_{\beta}
     =
     Q_{1-\beta}
     \left(
         r(x)\mid x\in\mathcal{D}_{\mathrm{cal}}^{\mathrm{known}}
-    \right),
+    \right).
+    \label{eq:known_budget_threshold}
 \end{equation}
-with $\beta=0.05$ in the present study. A test window is rejected as unknown when $r(x)\geq\tau_\beta$. This constraint is central to the journal analysis: improved unknown detection is not useful if it is obtained by indiscriminately discarding known PA evidence.
+The experiments use $\beta=0.05$. A window is routed to the unknown class when $r(x)\geq\tau_{\beta}$; otherwise the backbone prediction is retained. The 5\% budget is a calibration target, while the realized rejection rate on held-out known samples is reported separately as known rejection.
 
-\subsection{Target--Surrogate Robustness Problem}
+\subsection{Surrogate-Open Calibration and Target Quarantine}
 \label{subsec:target_surrogate_problem}
 
-Surrogate-open calibration withholds one non-target PA as open evidence while a different PA is held out as the target unknown. For target $t$, let
+DQNGuard requires proxy open-set evidence during calibration even though the behavior that will later appear as the true unknown is unavailable. We call this proxy a \emph{surrogate behavior}. For a target unknown $t$, let
 \begin{equation}
-    \mathcal{S}_t
-    =
-    \{s:\;s\neq t\}
+    \mathcal{S}_{t}=\{s:\;s\neq t\}
+    \label{eq:surrogate_set}
 \end{equation}
-denote the four eligible surrogate candidates. The remaining three PAs form the known set. Each candidate $s\in\mathcal{S}_t$ therefore induces a valid DQNGuard calibration/evaluation configuration without exposing target-open examples to the selector.
+denote the four candidate surrogates. Choosing candidate $s\in\mathcal{S}_{t}$ leaves the other three PA behaviors as the known classification set. The surrogate supplies proxy open evidence for the corresponding DQNGuard configuration; the known calibration samples still determine the final threshold in (\ref{eq:known_budget_threshold}).
 
-The conference study showed that surrogate-open calibration can work well, but the complete Target--Surrogate matrix also showed that surrogate candidates are not interchangeable. The journal problem is therefore a selection problem: choose a useful surrogate from $\mathcal{S}_t$ using only evidence available without the held-out target's open-set outcomes.
+The target unknown is quarantined throughout surrogate selection. Its samples are excluded from backbone training, surrogate scoring, surrogate choice, and rejection-threshold fitting. Target labels and target outcomes become available only after a surrogate decision has been fixed, when the held-out target is used to measure open-set performance. Thus, every deployable surrogate-selection quantity defined below is computed from known and surrogate-side evidence.
 
-\subsection{Target-Blind Surrogate Selectors}
+The original DQNGuard study showed that a fixed surrogate can produce a strong open-set operating point, while its Target--Surrogate Matrix revealed substantial variation across surrogate choices~\cite{trott2026dqnguardjournalprior}. The present method addresses that dependence by choosing among the four candidate surrogate configurations without observing the target unknown.
+
+\subsection{Complementary Geometric Evidence for Surrogate Selection}
 \label{subsec:selectors}
 
-For every target and replication, each of the four eligible surrogate candidates is assigned target-blind diagnostic scores. We evaluate three predefined selector rules, denoted A, B, and C. Each selector ranks the four candidates independently and nominates one surrogate.
+Two target-blind views of the candidate surrogate configurations are used. The first measures how strongly surrogate samples perturb the classifier's confidence structure. The second measures separation in the learned feature representation. These views are complementary because a useful surrogate need not be characterized by a clean centroid separation in feature space, while confidence-space evidence can itself become unreliable for particular target--surrogate representations.
 
-\paragraph{Rule A}
-Rule A scores each candidate by its surrogate calibration-open recall at the known-only rejection threshold; higher is better. Let $a(s)$ denote this calibration-open recall for candidate surrogate $s$. Rule A selects
-\begin{equation}
-    s_A
-    =
-    \arg\max_{s\in\mathcal{S}_t} a(s).
-\end{equation}
-This definition is fixed before target-open evaluation and does not consume target-open performance.
+\subsubsection{Confidence-space geometry}
 
-\paragraph{Rule B}
-Rule B measures how strongly a candidate surrogate perturbs the known-class confidence geometry. For each candidate, it combines three surrogate-open calibration changes: the drop in top-1 class probability, the drop in the top-two probability gap, and the rise in predictive entropy. Each component is standardized across the four eligible surrogate candidates within the same target$\times$rep group and summed:
+For candidate surrogate $s$, let $\Delta P_1(s)$ denote the decrease in top-1 softmax confidence relative to known calibration samples, $\Delta G_{12}(s)$ the decrease in the top-two probability gap, and $\Delta H(s)$ the increase in predictive entropy. Each quantity is standardized across the four candidate surrogates for the same target and robustness replication. The \emph{confidence-geometry shift score} is
 \begin{equation}
-    b(s)
+    g_{\mathrm{conf}}(s)
     =
-    z\!\left(\Delta p_1(s)\right)
+    z\!\left(\Delta P_1(s)\right)
     +
-    z\!\left(\Delta g_{12}(s)\right)
+    z\!\left(\Delta G_{12}(s)\right)
     +
     z\!\left(\Delta H(s)\right).
+    \label{eq:confidence_geometry_score}
 \end{equation}
-The implemented Rule-B score is \texttt{confidence\_geometry\_score}; higher values indicate a stronger open-like confidence shift. Rule B selects
+Larger values indicate a stronger open-like change in classifier confidence geometry. The confidence-geometry selector nominates
 \begin{equation}
-    s_B
+    s_{\mathrm{conf}}
     =
-    \arg\max_{s\in\mathcal{S}_t} b(s).
+    \arg\max_{s\in\mathcal{S}_{t}} g_{\mathrm{conf}}(s).
+    \label{eq:confidence_selector}
 \end{equation}
 
-\paragraph{Rule C}
-Rule C uses a feature-geometry diagnostic rather than output-confidence geometry. The implemented Rule-C score \texttt{sur\_centroid\_margin\_median} summarizes the median centroid-margin of the surrogate calibration-open samples relative to the known-class feature geometry; larger values indicate a surrogate that is more separated from the known manifold. Let $c(s)$ denote this score. Rule C selects
+\subsubsection{Feature-space geometry}
+
+The second view uses the 256-dimensional backbone embedding. Known calibration samples define the known-class centroid geometry for each candidate configuration. Surrogate samples are then evaluated by their centroid margin relative to that known geometry. Let $g_{\mathrm{feat}}(s)$ denote the median centroid margin of candidate surrogate $s$; larger values indicate stronger separation from the known feature manifold. The feature-geometry selector nominates
 \begin{equation}
-    s_C
+    s_{\mathrm{feat}}
     =
-    \arg\max_{s\in\mathcal{S}_t} c(s).
+    \arg\max_{s\in\mathcal{S}_{t}} g_{\mathrm{feat}}(s).
+    \label{eq:feature_selector}
 \end{equation}
 
-Rules B and C are treated as complementary experts rather than globally ordered selectors. Across the evaluated selector outcomes, each rule succeeds in regimes where the other can fail badly. The journal method therefore does not attempt to average their raw scores, because the scores have different semantics. Instead, it learns when to trust one expert over the other.
+Confidence-space and feature-space geometry provide different evidence about whether a candidate surrogate is informative. Confidence geometry can expose open-like behavior even when the learned embedding does not separate into simple, clean centroids. Feature geometry provides an independent separation signal when the confidence response enters a regime in which its strongest candidate is not the better surrogate. The adaptive selector below uses a confidence-space regime indicator to decide which nomination to trust.
 
-\subsection{B/C Confidence-Margin Gate}
+\subsection{Geometry-Adaptive Surrogate Selection}
 \label{subsec:bc_gate}
 
-Let $b_{(1)}$ and $b_{(2)}$ be the largest and second-largest Rule-B scores among the four surrogate candidates. We define the Rule-B margin
+Let $g_{\mathrm{conf},(1)}$ and $g_{\mathrm{conf},(2)}$ be the largest and second-largest confidence-geometry shift scores among the four candidates. Their difference,
 \begin{equation}
-    m_B = b_{(1)} - b_{(2)}.
-    \label{eq:b_margin}
+    m_{\mathrm{conf}}
+    =
+    g_{\mathrm{conf},(1)}
+    -
+    g_{\mathrm{conf},(2)},
+    \label{eq:confidence_margin}
 \end{equation}
-The margin is a regime indicator; it is not itself a claim that Rule B should be trusted when its margin is large. Empirically, the training-target groups show that sufficiently large Rule-B separation identifies regimes in which Rule C is more often the better expert.
+measures how strongly the leading confidence-geometry candidate separates from its runner-up. The margin serves as a regime indicator, not as a direct measure of target performance.
 
-For scalar threshold $\theta$, the gate selects
+The \emph{geometry-adaptive surrogate selector} uses threshold $\theta$ to choose between the two target-blind nominations:
 \begin{equation}
-s_{\mathrm{gate}}
+s_{\mathrm{adapt}}
 =
 \begin{cases}
-s_C, & m_B \geq \theta,\\
-s_B, & m_B < \theta.
+s_{\mathrm{feat}}, & m_{\mathrm{conf}}\geq\theta,\\
+s_{\mathrm{conf}}, & m_{\mathrm{conf}}<\theta.
 \end{cases}
-\label{eq:bc_gate}
+\label{eq:geometry_adaptive_selector}
 \end{equation}
-Thus, the gate never directly ranks all four surrogates using target performance. It only chooses between two target-blind expert nominations.
+A lower confidence-geometry margin therefore retains the confidence-space nomination. Once the margin reaches the fitted threshold, the selector switches to the feature-space nomination. Neither nomination nor the switching variable uses samples, labels, or outcomes from the held-out target unknown.
 
-\subsection{Leakage-Safe Threshold Fitting}
+\subsection{Cross-Target Threshold Fitting}
 \label{subsec:crossfit}
 
-The gate threshold is evaluated with outer leave-one-target-out cross-fitting. There are five target identities and six replication groups per target. For one held-out target, all six groups belonging to that target are removed. The scalar threshold $\theta$ is fit using only the remaining four targets (24 groups), where target outcomes are permitted only as training labels indicating which expert, B or C, was better. The fitted threshold is then applied unchanged to the six groups of the held-out target.
+The switching threshold is evaluated with outer leave-one-target-out cross-validation. Each of the five target behaviors contributes six robustness replications. To evaluate one held-out target, all six of its surrogate-selection cases are removed. The threshold is fit on the remaining 24 cases from the other four target behaviors, where the observed outcomes identify which geometric selector produced the higher held-out Unknown F1. That fitted threshold is then applied unchanged to the six cases of the held-out target.
 
-At gate inference for the held-out target, the available information is limited to surrogate-side quantities: Rule-B candidate scores and ranks, the margin $m_B$, Rule-C candidate scores, and the two expert nominations. The gate does not consume the held-out target's samples, labels, U-F1, KR, OSR macro-F1, or target-aware test diagnostics. Target outcomes are revealed only after the gate decision is fixed for evaluation.
+This procedure yields a threshold decision for every target without using that target's outcomes to tune its selector. At inference for the held-out target, the selector receives only the four confidence-geometry scores, four feature-geometry scores, their two surrogate nominations, and the confidence-geometry margin. Target samples, target labels, Unknown F1, known rejection, and OSR macro-F1 are unavailable until after the surrogate choice is fixed.
 
-The five held-out-target thresholds are 43.119873 for Scan, 39.370673 for Burst, 39.370673 for Sustain, 39.370673 for Hop, and 37.094547 for Replay. A final historical refit on all 30 groups gives $\theta=39.370673$ and reproduces the same 30 decisions. Journal performance claims nevertheless use the cross-fitted decisions; the full-data refit is a deployment-form rule fit after evaluation rather than an independent test result.
+The five outer-fold thresholds vary modestly across the held-out targets. After cross-fitted evaluation is complete, refitting the scalar threshold on all 30 historical cases gives $\theta=39.370673$ and happens to reproduce the same 30 surrogate decisions. All performance estimates in this study use the outer-cross-validated decisions; the full-data refit is retained only as the deployment-form rule after evaluation.
 
-\subsection{Diagnostic Oracles}
+\subsection{Retrospective Selection Bounds}
 \label{subsec:oracles}
 
-Two retrospective quantities bound the remaining selection gap. The B/C meta-oracle chooses whichever of Rules B and C achieved higher held-out U-F1 after observing the outcomes. The full four-surrogate oracle retrospectively chooses the best of all four candidate surrogates. Neither oracle is deployable; both are used only to measure how much selection opportunity remains after the target-blind gate.
+Two non-deployable retrospective quantities measure the remaining room for surrogate selection. The \emph{retrospective best geometry selector} chooses, after outcomes are observed, whichever of the confidence-geometry and feature-geometry nominations achieved the higher Unknown F1. The \emph{retrospective best surrogate} chooses the highest-Unknown-F1 candidate among all four surrogate configurations. These quantities are upper-bound diagnostics only; neither observes information available to the deployable geometry-adaptive selector.
