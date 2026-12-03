@@ -16,4 +16,4 @@
 | DQN-IDS-style | RF-adapted comparator based on the DQN-IDS line of work; not the same PyTorch backbone as DQNGuard |
 | B/C gate | frozen selector that routes between Rule B and Rule C using Rule-B top-1 vs top-2 margin |
 
-Internal task-control terms, runner names, Workspace Control state, and operator authority concepts are not part of the scientific public interface.
+Repository-management and runner terminology is not part of the scientific public interface.

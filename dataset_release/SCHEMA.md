@@ -72,7 +72,7 @@ The final higher-level manifest must be derived from actual files and metadata, 
 - no `/home/<user>/...`, drive-letter, or machine-specific paths;
 - public names accompany internal PA IDs;
 - checksums bind manifest rows to exact payload bytes;
-- published samples can be interpreted without Workspace Control/Workspace Shell;
+- published samples can be interpreted without private operational infrastructure;
 - scientific Git SHAs may be referenced as provenance.
 
 ## Finalization

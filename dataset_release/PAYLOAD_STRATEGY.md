@@ -56,7 +56,7 @@ The public GitHub repository should index every published data unit and state wh
 
 ## What not to publish as the primary dataset
 
-Do not use TX tapes, local caches with absolute-path-only provenance, Workspace/operator files, or raw internal runtime artifacts as the reader-facing dataset package.
+Do not use TX tapes, local caches with absolute-path-only provenance, non-scientific operational files, or raw runtime artifacts as the reader-facing dataset package.
 
 TX/RX tapes and resplice intermediates may remain archival provenance, but they are not required for the primary public dataset if the released I/Q bank files retain window/shard/source identities.
 

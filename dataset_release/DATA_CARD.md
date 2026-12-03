@@ -50,7 +50,7 @@ The final published package must state which records belong to training/calibrat
 
 ## Privacy and security
 
-The intended RF dataset package should not contain credentials, private endpoints, operator authority records, home-directory paths, or unrelated internal infrastructure data. Final publication requires an exact-package secret/path scan.
+The intended RF dataset package should not contain credentials, private endpoints, home-directory paths, or unrelated operational infrastructure metadata. Final publication requires an exact-package secret/path scan.
 
 ## License
 

@@ -11,7 +11,7 @@ The archive is intentionally smaller than the full research repository. It conta
 - dataset-release/data-card/schema/Kaggle staging documentation and public validation tools;
 - scientific environment boundaries and licensing status.
 
-It intentionally excludes internal CI/operator machinery, task-control state, historical scratch work, third-party reference PDFs/OCR derivatives, model checkpoints, and large RF payloads.
+It intentionally excludes non-scientific CI/operations material, historical scratch work, third-party reference PDFs/OCR derivatives, model checkpoints, and large RF payloads.
 
 See:
 
