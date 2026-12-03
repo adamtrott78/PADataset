@@ -35,9 +35,9 @@
                 align=center,inner sep=0.9mm,font=\sffamily\fontsize{5.6}{6.2}\selectfont},
   guardblock/.style={draw=bluestroke,fill=bluefill,rounded corners=0.9mm,line width=0.52pt,
                 align=center,inner sep=0.9mm,font=\sffamily\fontsize{5.6}{6.2}\selectfont},
-  arr/.style={-{Stealth[length=1.2mm,width=0.9mm]},draw=ink,line width=0.42pt},
-  confarr/.style={-{Stealth[length=1.2mm,width=0.9mm]},draw=bluestroke,line width=0.44pt},
-  featarr/.style={-{Stealth[length=1.2mm,width=0.9mm]},draw=greenstroke,line width=0.44pt}
+  arr/.style={-{Stealth[length=1.25mm,width=0.95mm]},draw=ink,line width=0.44pt},
+  confarr/.style={-{Stealth[length=1.25mm,width=0.95mm]},draw=bluestroke,line width=0.46pt},
+  featarr/.style={-{Stealth[length=1.25mm,width=0.95mm]},draw=greenstroke,line width=0.46pt}
 ]
 
 % One enclosing frame with four aligned sections.
@@ -57,88 +57,94 @@
 \node[font=\sffamily\bfseries\fontsize{8}{9}\selectfont] at (114.5,56.3) {Target-Blind Surrogate Selection};
 \node[font=\sffamily\bfseries\fontsize{8}{9}\selectfont] at (163.5,56.3) {DQNGuard Decision};
 
-% Quarantine is represented as a boundary condition, not as a routed arrow.
+% Quarantine is a boundary condition, not a routed signal.
 \fill[redfill] (85.0,46.2) rectangle (180.7,50.8);
 \draw[redstroke,line width=0.45pt,rounded corners=0.5mm] (85.0,46.2) rectangle (180.7,50.8);
 \node[text width=91mm,align=center,font=\sffamily\fontsize{5.6}{6.2}\selectfont,text=redstroke]
 at (132.85,48.5)
 {\textbf{Held-out target unknown:} excluded from training, surrogate selection, and threshold fitting; used only for final evaluation};
 
-% RF observation: one straight evidence path.
-\node[block,text width=9.5mm] (window) at (6.7,30.0)
+% -------------------------------------------------------------------------
+% RF observation: deliberately staggered downward to create real arrow runs.
+% -------------------------------------------------------------------------
+\node[block,text width=9.5mm] (window) at (6.5,40.0)
 {\textbf{OTA RF window}\\complex I/Q};
 
-\node[block,text width=12.0mm] (domains) at (20.5,30.0)
+\node[block,text width=12.0mm] (domains) at (20.3,30.0)
 {\textbf{Multi-domain transform}\\IQ / FFT / DCT / polar};
 
-\node[block,text width=10.0mm] (pooled) at (34.5,30.0)
+\node[block,text width=10.0mm] (pooled) at (34.5,20.0)
 {\textbf{8-channel input}\\adaptive avg. pool\\$16{,}384$};
 
 \draw[arr] (window.east) -- (domains.west);
 \draw[arr] (domains.east) -- (pooled.west);
 
-% PA backbone: one straight evidence path.
-\node[block,text width=10.5mm] (branches) at (47.5,30.0)
+% -------------------------------------------------------------------------
+% PA backbone: rises back upward, making the evidence path a clean zigzag.
+% -------------------------------------------------------------------------
+\node[block,text width=10.5mm] (branches) at (47.5,20.0)
 {\textbf{8 parallel Conv1D branches}};
 
 \node[block,text width=10.5mm] (fusion) at (61.5,30.0)
 {\textbf{Feature fusion}\\1024 $\rightarrow$ 512 $\rightarrow$ 256};
 
-\node[block,text width=11.0mm] (evidence) at (77.0,30.0)
-{\textbf{Backbone evidence}\\confidence/logits\\256-D embedding};
+\node[block,text width=11.5mm] (evidence) at (77.0,40.0)
+{\textbf{Backbone evidence}\\confidence\\logits\\256-D embedding};
 
 \draw[arr] (pooled.east) -- (branches.west);
 \draw[arr] (branches.east) -- (fusion.west);
 \draw[arr] (fusion.east) -- (evidence.west);
 
-% Surrogate selection: one fork, two geometry lanes, one merge.
-\node[block,text width=11.0mm] (candidates) at (91.5,30.0)
+% -------------------------------------------------------------------------
+% Surrogate selection: wide vertical fan-out and fan-in with straight arrows.
+% -------------------------------------------------------------------------
+\node[block,text width=11.0mm] (candidates) at (91.5,34.0)
 {\textbf{4 candidate surrogates}\\proxy-open evidence};
 
-\node[confblock,text width=18.0mm] (confgeom) at (110.5,38.0)
+\node[confblock,text width=18.0mm] (confgeom) at (111.0,41.0)
 {\textbf{Confidence geometry}\\top-1 drop; gap drop; entropy rise};
 
-\node[featblock,text width=18.0mm] (featgeom) at (110.5,22.0)
+\node[featblock,text width=18.0mm] (featgeom) at (111.0,17.0)
 {\textbf{Feature geometry}\\surrogate separation from known centroids};
 
-\node[adaptblock,text width=15.0mm] (adaptive) at (134.0,30.0)
+\node[adaptblock,text width=15.5mm] (adaptive) at (134.0,27.0)
 {\textbf{Geometry-adaptive selector}\\low margin $\rightarrow$ confidence\\high margin $\rightarrow$ feature};
 
 \draw[arr] (evidence.east) -- (candidates.west);
+\draw[arr] (candidates.east) -- (confgeom.west);
+\draw[arr] (candidates.east) -- (featgeom.west);
 
-% Orthogonal fork through empty whitespace.
-\draw[arr] (candidates.east) -- ++(1.8,0) |- (confgeom.west);
-\draw[arr] (candidates.east) -- ++(1.8,0) |- (featgeom.west);
+% Separate attachment points keep the two incoming routes visually distinct.
+\draw[confarr] (confgeom.east) -- ($(adaptive.west)+(0,3.0)$);
+\draw[featarr] (featgeom.east) -- ($(adaptive.west)+(0,-3.0)$);
 
-% Orthogonal merge; the two routes remain separated.
-\draw[confarr] (confgeom.east) -- ++(1.6,0) |- ($(adaptive.west)+(0,3.0)$);
-\draw[featarr] (featgeom.east) -- ++(1.6,0) |- ($(adaptive.west)+(0,-3.0)$);
-
-% DQNGuard decision: compact vertical flow.
+% -------------------------------------------------------------------------
+% DQNGuard decision: vertically spaced pipeline using the full panel height.
+% -------------------------------------------------------------------------
 \node[guardblock,text width=25.0mm] (selected) at (163.5,39.0)
 {\textbf{Selected surrogate}\\supplies proxy-open evidence};
 
-\node[guardblock,text width=25.0mm] (guard) at (163.5,27.0)
+\node[guardblock,text width=25.0mm] (guard) at (163.5,25.5)
 {\textbf{DQNGuard}\\predicted-class calibration\\confidence / variance / energy};
 
-\node[guardblock,text width=25.0mm] (threshold) at (163.5,15.0)
+\node[guardblock,text width=25.0mm] (threshold) at (163.5,12.5)
 {\textbf{Known-rejection threshold}\\5\% calibration budget};
 
 \node[draw=greenstroke,fill=knownfill,rounded corners=0.8mm,line width=0.45pt,
       text width=10.5mm,align=center,inner sep=0.8mm,
-      font=\sffamily\fontsize{5.6}{6.2}\selectfont] (known) at (156.0,5.0)
+      font=\sffamily\fontsize{5.6}{6.2}\selectfont] (known) at (156.0,4.0)
 {\textbf{Known PA}};
 
 \node[draw=redstroke,fill=unknownfill,rounded corners=0.8mm,line width=0.45pt,
       text width=10.5mm,align=center,inner sep=0.8mm,
-      font=\sffamily\fontsize{5.6}{6.2}\selectfont] (unknown) at (171.0,5.0)
+      font=\sffamily\fontsize{5.6}{6.2}\selectfont] (unknown) at (171.0,4.0)
 {\textbf{Unknown}};
 
-\draw[arr] (adaptive.east) -- ++(2.0,0) |- (selected.west);
+\draw[arr] (adaptive.east) -- (selected.west);
 \draw[arr] (selected.south) -- (guard.north);
 \draw[arr] (guard.south) -- (threshold.north);
-\draw[arr] (threshold.south) -- ++(0,-2.0) -| (known.north);
-\draw[arr] (threshold.south) -- ++(0,-2.0) -| (unknown.north);
+\draw[arr] (threshold.south) -- (known.north);
+\draw[arr] (threshold.south) -- (unknown.north);
 
 \end{tikzpicture}
 \end{document}
