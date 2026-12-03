@@ -1,0 +1,61 @@
+# DQNGuard TDSC-First Manuscript Methodology
+
+## Status
+
+This directory begins a fresh, **TDSC-first** paper-construction methodology.
+
+The current DQNGuard archival manuscript is preserved and remains valuable work product. It is **not** the authority for future composition decisions. Future section, figure, and table decisions will be derived from:
+
+1. TDSC-specific venue heuristics;
+2. a new set of TDSC exemplars;
+3. reusable journal-extension, writing, labeling, and evidence heuristics from the prior methodology;
+4. an explicit synthesis step resolving conflicts between the two systems.
+
+No scientific experiments are reopened by this methodology reset.
+
+---
+
+# Working principle
+
+We are not converting an IoT-J paper into TDSC by changing the title, page count, or Related Work.
+
+We are rebuilding the **composition policy** for the article while preserving useful prose, evidence, terminology repairs, and figures only when the new policy supports them.
+
+The workflow is intentionally sequential:
+
+1. **Target profile**
+2. **Exemplar selection protocol**
+3. **Exemplar acquisition and verification**
+4. **One exemplar card at a time**
+5. **Cross-exemplar TDSC heuristic synthesis**
+6. **Inventory reusable prior heuristics**
+7. **TDSC + prior-heuristic synthesis**
+8. **Freeze article architecture**
+9. **Freeze section-level heuristics**
+10. **Freeze figure/table heuristics**
+11. **Generate/revise one paper component at a time**
+12. **Full manuscript integration and review**
+
+The user reviews major composition choices and each major figure/table revision.
+
+---
+
+# Existing manuscript checkpoints remain preserved
+
+See:
+`../recomposition/VERSION_HISTORY.md`
+
+Do not overwrite or rewrite those checkpoints.
+
+Current preserved recomposed manuscript remains a comparison baseline, not a disposable draft.
+
+---
+
+# Current files
+
+- `00_TDSC_TARGET_PROFILE.md`
+- `01_EXEMPLAR_SELECTION_PROTOCOL.md`
+- `02_EXEMPLAR_CANDIDATES.md`
+- `03_PRIOR_HEURISTICS_REUSE_MAP.md`
+
+These are methodology inputs only. They do not authorize manuscript rewriting yet.
