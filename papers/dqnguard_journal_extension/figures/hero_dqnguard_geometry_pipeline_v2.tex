@@ -73,7 +73,7 @@ at (132.85,48.5)
 \node[block,text width=12.0mm] (domains) at (20.3,30.0)
 {\textbf{Multi-domain transform}\\IQ / FFT / DCT / polar};
 
-\node[block,text width=10.0mm] (pooled) at (34.5,20.0)
+\node[block,text width=10.0mm] (pooled) at (33.0,18.0)
 {\textbf{8-channel input}\\adaptive avg. pool\\$16{,}384$};
 
 \draw[arr] (window.east) -- (domains.west);
@@ -82,7 +82,7 @@ at (132.85,48.5)
 % -------------------------------------------------------------------------
 % PA backbone: rises back upward, making the evidence path a clean zigzag.
 % -------------------------------------------------------------------------
-\node[block,text width=10.5mm] (branches) at (47.5,20.0)
+\node[block,text width=10.5mm] (branches) at (50.5,24.5)
 {\textbf{8 parallel Conv1D branches}};
 
 \node[block,text width=10.5mm] (fusion) at (61.5,30.0)
