@@ -1,0 +1,60 @@
+name: Public DQNGuard reproducibility smoke
+
+on:
+  push:
+    branches:
+      - padataset-public-reproducibility-release-v1
+    paths:
+      - "reproducibility/**"
+      - "docs/experiments/multisurrogate_dqnguard/results/**"
+      - "papers/dqnguard_journal_extension/figures/*.py"
+      - "papers/dqnguard_journal_extension/tables/*.py"
+      - ".github/workflows/public-reproducibility.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install render dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r reproducibility/requirements-render.txt
+
+      - name: Verify frozen bindings
+        run: python reproducibility/reproduce_paper_assets.py --verify-only
+
+      - name: Reproduce frozen paper assets in isolation
+        run: python reproducibility/reproduce_paper_assets.py --outdir "$RUNNER_TEMP/dqnguard-repro"
+
+      - name: Verify reproduction manifest
+        run: |
+          test -s "$RUNNER_TEMP/dqnguard-repro/REPRODUCTION_MANIFEST.json"
+          python - "$RUNNER_TEMP/dqnguard-repro/REPRODUCTION_MANIFEST.json" <<'PY'
+          import json, sys
+          p=sys.argv[1]
+          d=json.load(open(p, encoding="utf-8"))
+          assert d["generated"], "no generated outputs"
+          assert all(x["sha256"] for x in d["generated"])
+          assert all(x["sha256"] for x in d["verified_inputs_and_generators"])
+          print("PUBLIC_REPRO_MANIFEST=PASS", len(d["generated"]))
+          PY
+
+      - name: Upload smoke artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dqnguard-public-repro-smoke
+          path: ${{ runner.temp }}/dqnguard-repro
+          if-no-files-found: error

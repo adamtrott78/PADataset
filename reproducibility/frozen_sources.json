@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "padataset-public-reproducibility-release-v1",
+  "frozen_scientific_baseline": "ff8446b43bfa8a550845a9e3be24f9d2287a1a82",
+  "source_binding_commit": "cbe1b3d0475e594486efe63b28499d01243c3633",
+  "sources": [
+    {
+      "path": "docs/experiments/multisurrogate_dqnguard/results/canonical_final_osr_120_v1.csv",
+      "git_blob_sha": "ed26973108f558ad9d222468264e2fbae3cfd5f0"
+    },
+    {
+      "path": "docs/experiments/multisurrogate_dqnguard/results/all_seed_l2o_cell_summary_v1.csv",
+      "git_blob_sha": "e3cbda52a7486552b4480fc9af3dd6b3d7810de0"
+    },
+    {
+      "path": "docs/experiments/multisurrogate_dqnguard/results/final_method_comparison_v1.csv",
+      "git_blob_sha": "fd6ab099211bdc6ef6bfdf86d1aca74d4ae41eb8"
+    },
+    {
+      "path": "docs/experiments/multisurrogate_dqnguard/results/surrogate_all_bc_gate_crossfit_v1.csv",
+      "git_blob_sha": "239abf2935fb1c0776aece970e6bbc7ca814a973"
+    },
+    {
+      "path": "docs/experiments/multisurrogate_dqnguard/results/surrogate_all_bc_gate_summary_v1.json",
+      "git_blob_sha": "848dcef37b80fcfd9493cb617033dceb22b53880"
+    },
+    {
+      "path": "docs/experiments/multisurrogate_dqnguard/results/bc_gate_explanation_v1.csv",
+      "git_blob_sha": "1e010131d0c9140279f258d01275c1e5e4bf6e9a"
+    },
+    {
+      "path": "docs/experiments/multisurrogate_dqnguard/results/selector_group_outcomes_v1.csv",
+      "git_blob_sha": "5490950eca64f05659458575ee7ab9a4af36b298"
+    }
+  ],
+  "generators": [
+    {
+      "path": "papers/dqnguard_journal_extension/figures/make_f01_dqnguard_allseed_ts_uf1.py",
+      "git_blob_sha": "dd569d2861f0f71e69668f92383dba2168d3bc16"
+    },
+    {
+      "path": "papers/dqnguard_journal_extension/figures/make_f02_three_method_allseed_ts_uf1.py",
+      "git_blob_sha": "e3c0732ee0e49bdd8a8c2576ab6b34604af9211d"
+    },
+    {
+      "path": "papers/dqnguard_journal_extension/figures/make_f03_overall_120_method_comparison.py",
+      "git_blob_sha": "f20e2682efdfe14ebce147d0aacb590ccd2126cf"
+    },
+    {
+      "path": "papers/dqnguard_journal_extension/figures/make_f04_selector_progression.py",
+      "git_blob_sha": "01c061c56e921d2d4bc075c2092d284f9ec5c1e5"
+    },
+    {
+      "path": "papers/dqnguard_journal_extension/figures/make_f05_bc_gate_explanation.py",
+      "git_blob_sha": "70a2c841985e35bff94ce56d221308c5e4ef6f75"
+    },
+    {
+      "path": "papers/dqnguard_journal_extension/figures/make_f06_per_target_bc_gate.py",
+      "git_blob_sha": "810ab646ec4158f51ac3f1d63d344f5790e2c207"
+    },
+    {
+      "path": "papers/dqnguard_journal_extension/figures/make_f07_selector_regret_rank.py",
+      "git_blob_sha": "b0c1416cdd8919aa7de8414b2743e8a946851aa0"
+    },
+    {
+      "path": "papers/dqnguard_journal_extension/figures/make_f08_seed_responsiveness_choice_grid.py",
+      "git_blob_sha": "daebca3a0d0f5f5e5d114a6be27ddd3cce90e21b"
+    },
+    {
+      "path": "papers/dqnguard_journal_extension/tables/make_core_tables.py",
+      "git_blob_sha": "38daa39b2d5082f3c4c7f01ca143e2e6584d761a"
+    }
+  ]
+}
