@@ -1,28 +1,57 @@
 # PADataset dataset-release surface
 
-This directory stages the **public dataset package contract**. The complete RF payload is not tracked in Git, so GitHub and the large-data host have different responsibilities.
+This directory stages the public dataset package contract. The complete RF payload is not tracked in Git; final file identities and checksums therefore come only from the actual selected payload bytes.
 
-## GitHub will provide
+## Representations
 
-- dataset purpose and scope;
-- schema and field definitions;
-- public PA terminology;
-- acquisition/preprocessing documentation;
-- immutable manifest/checksum metadata;
-- loader/interpretation code needed by researchers;
-- version/release identity;
-- citation and license information once finalized.
+Two tiers are prepared separately:
 
-## External dataset host will provide
+1. **raw/model-ready OTA I/Q banks** — the RF dataset representation, preserving 400,000-sample windows and sample provenance;
+2. **derived 16,384 feature caches** — the exact type of representation used by the frozen DQNGuard experiment lineage.
 
-The large RF payload intended for public download. Kaggle is the current planned publication surface, but no upload or external publication has been authorized yet.
+See [PAYLOAD_STRATEGY.md](PAYLOAD_STRATEGY.md) and [SCHEMA.md](SCHEMA.md).
 
-## Current status
+## Build an exact file inventory
 
-The release task is preparing the package and metadata only. Final payload selection, checksums, license, Kaggle slug/URL, and immutable release identifier must be validated before publication.
+From any staged publication-unit directory:
 
-See:
+```bash
+python dataset_release/build_file_inventory.py \
+  --payload-root /path/to/staged/payload \
+  --out /path/to/FILES.csv \
+  --summary /path/to/FILES.summary.json
+```
 
-- [DATA_CARD.md](DATA_CARD.md)
-- [SCHEMA.md](SCHEMA.md)
-- [kaggle/README.md](kaggle/README.md)
+The output is deterministic and contains only relative paths, byte sizes, and SHA-256 digests. The output files must be outside the payload root so they cannot inventory themselves.
+
+## Validate an inventory
+
+```bash
+python dataset_release/validate_file_inventory.py \
+  --payload-root /path/to/staged/payload \
+  --inventory /path/to/FILES.csv
+```
+
+Final validation re-hashes every payload file and fails on missing/extra files, unsafe paths, size/hash mismatches, symlinks, duplicate paths, or a publication unit above the configured Kaggle size ceiling.
+
+Use `--skip-hash` only for a fast structural preflight; it is not release evidence.
+
+## Kaggle staging
+
+The Kaggle metadata template remains intentionally non-publishable until the owner/slug and approved license are supplied. Validate resolved metadata with:
+
+```bash
+python dataset_release/kaggle/validate_metadata.py /path/to/dataset-metadata.json \
+  --staging-root /path/to/kaggle/staging
+```
+
+No upload is performed by these tools.
+
+## Current gates
+
+- final raw/cache payload inventory is unavailable in Git;
+- final code/data license is unresolved;
+- final Kaggle owner/slug is unresolved;
+- actual publication requires explicit user authorization.
+
+See [DATA_CARD.md](DATA_CARD.md) for scope and limitations.

@@ -158,3 +158,6 @@ papers/milcom2026/composition/.cache/
 
 # Public reproducibility generated outputs
 /reproducibility/out/
+
+# Dataset-release generated staging output
+/dataset_release/out/

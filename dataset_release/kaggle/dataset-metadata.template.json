@@ -1,15 +1,17 @@
 {
-  "title": "PADataset: RF Preliminary-Action Dataset",
+  "title": "PADataset RF Preliminary Actions",
+  "subtitle": "RF preliminary-action data for DQNGuard open-world reproducibility",
+  "description": "Staging template only. Replace this description with the final representation-specific data card and release notes before publication.",
   "id": "<kaggle-owner>/<dataset-slug>",
   "licenses": [
     {
-      "name": "<select-approved-license-before-publication>"
+      "name": "<approved-dataset-license>"
     }
   ],
-  "resources": [
-    {
-      "path": "<final-payload-or-manifest-path>",
-      "description": "Final release payload/manifest; replace only after validation."
-    }
-  ]
+  "keywords": [
+    "wireless",
+    "cybersecurity",
+    "radio"
+  ],
+  "expectedUpdateFrequency": "never"
 }

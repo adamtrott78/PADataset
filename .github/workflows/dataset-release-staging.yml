@@ -1,0 +1,70 @@
+name: Dataset release staging smoke
+
+on:
+  push:
+    branches:
+      - padataset-public-reproducibility-release-v1
+    paths:
+      - "dataset_release/**"
+      - ".github/workflows/dataset-release-staging.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  staging-tools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build synthetic payload fixture
+        run: |
+          set -euo pipefail
+          ROOT="$RUNNER_TEMP/payload"
+          mkdir -p "$ROOT/wifi" "$ROOT/bluetooth/subdir"
+          printf 'alpha\n' > "$ROOT/wifi/a.bin"
+          printf 'beta\n' > "$ROOT/bluetooth/subdir/b.bin"
+          python dataset_release/build_file_inventory.py \
+            --payload-root "$ROOT" \
+            --out "$RUNNER_TEMP/FILES.csv" \
+            --summary "$RUNNER_TEMP/FILES.summary.json"
+
+      - name: Validate synthetic inventory
+        run: |
+          python dataset_release/validate_file_inventory.py \
+            --payload-root "$RUNNER_TEMP/payload" \
+            --inventory "$RUNNER_TEMP/FILES.csv"
+
+      - name: Confirm unresolved template is not publishable
+        run: |
+          if python dataset_release/kaggle/validate_metadata.py dataset_release/kaggle/dataset-metadata.template.json; then
+            echo "Template unexpectedly passed publication validation."
+            exit 1
+          fi
+          echo "KAGGLE_TEMPLATE_GUARD=PASS"
+
+      - name: Validate resolved synthetic Kaggle metadata
+        run: |
+          cat > "$RUNNER_TEMP/dataset-metadata.json" <<'JSON'
+          {
+            "title": "Synthetic PADataset Fixture",
+            "subtitle": "Synthetic metadata used only for staging-tool CI validation",
+            "description": "CI fixture; not project publication metadata.",
+            "id": "example-owner/padataset-ci-fixture",
+            "licenses": [{"name": "CC0-1.0"}],
+            "resources": [
+              {"path": "wifi/a.bin", "description": "Synthetic fixture"}
+            ]
+          }
+          JSON
+          python dataset_release/kaggle/validate_metadata.py \
+            "$RUNNER_TEMP/dataset-metadata.json" \
+            --staging-root "$RUNNER_TEMP/payload"
