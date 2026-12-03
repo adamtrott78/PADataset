@@ -363,3 +363,60 @@ Use:
 `@GitHub https://github.com/adamtrott78/workspace-control Continue durable task tasks/active/dqnguard-archival-recomposition-v1.json. Then read papers/dqnguard_journal_extension/recomposition/HANDOFF.md and every referenced recomposition artifact before making structural decisions. Query the current PADataset paper branch head. Do not reopen experiments. Continue from the current exact-head manuscript build/layout audit.`
 
 The user may be mostly offline. Continue objectively verifiable work without asking low-value questions.
+
+
+---
+
+# 13. Stable recomposed manuscript checkpoint — 2026-12-02
+
+The first full heuristics-driven recomposition is now **STABLE FOR THE NEXT PHASE**.
+
+Exact manuscript source commit:
+`58e3ae229022a64773595983ecf4060c90bff50b`
+
+Exact validation:
+- GitHub Actions run: `47006628252`
+- DQNGuard Journal Manuscript Build: **SUCCESS**
+- asset regeneration: PASS
+- archival hero TikZ compilation: PASS
+- LaTeX build: PASS
+- unresolved TODO check: PASS
+- reference verification: PASS
+- artifact upload: PASS
+
+Exact PDF:
+- pages: **11**
+- SHA-256: `16997e5754950f108a98dba8d733c0e753e1f3ac527e9e73611bdefec5eb846f`
+
+Final 200-DPI page audit:
+- all 11 pages rendered and inspected;
+- hero center heading no longer collides with the held-out-target callout;
+- geometry regime map no longer has case-label collisions;
+- target--surrogate heatmaps remain readable at page scale;
+- residual-risk matrix is readable and exposes the Hop / Partition 1 miss;
+- previous page-7 right-column whitespace defect is gone;
+- redundant regret boxplot was removed after it created an almost-empty standalone page;
+- Results now flows directly into Discussion on page 9;
+- Discussion/Limitations and Conclusion/References fit cleanly on pages 10--11;
+- no clipped text, broken glyphs, unresolved references, or figure overlap observed.
+
+The current 11-page length is intentional. It leaves natural space for:
+- a concise Data and Code Availability subsection once the public-release task returns final GitHub/Kaggle URLs;
+- any advisor-directed clarification;
+- venue-specific front/back-matter requirements.
+
+Do not pad the article merely to reach 12 pages.
+
+## Next composition work
+
+1. Wait for the parallel public-release task to return final public repository/data URLs.
+2. Insert a short Data and Code Availability subsection using those URLs.
+3. Re-check current official TSP/TDSC venue requirements and choose venue based on the stable technical framing.
+4. Apply only venue-required compression or formatting.
+5. Build the self-contained advisor/Overleaf ZIP.
+6. Obtain Gokhan's feedback.
+7. Presentation follows the advisor-stable manuscript.
+
+The scientific experiments remain frozen.
+
+Any branch commit after `58e3ae22...` that only updates this handoff does **not** change the validated manuscript bytes; use `58e3ae22...` as the exact source identity for the stable PDF above.
