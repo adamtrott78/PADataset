@@ -2,7 +2,7 @@
 
 ## Status
 
-**COMPLETE EXEMPLAR CARD**
+**COMPLETE — TECHNICAL, WRITING, AND PAGE-BY-PAGE VISUAL AUDIT COMPLETE**
 
 Primary role:
 **B — robustness / transfer / distribution shift**
@@ -41,10 +41,10 @@ Code:
 https://github.com/RobTransfer/CARD
 
 Visual inspection:
-- the complete 18-page PDF was opened through the web PDF surface;
-- screenshot requests were issued for all 18 pages as required;
-- the host renderer succeeded for pages 1, 5–7, 9–13, and 17 and intermittently failed for several others;
-- the complete extracted text, page labels, figure/table captions, and successful screenshots provide full structural/semantic coverage.
+- exact 18-page published PDF inspected page-by-page;
+- exact Mathpix Markdown cross-checked against the published layout;
+- persistent 200-DPI per-page PNG render set available on the Lambda corpus;
+- all 17 figures, all 4 tables, section boundaries, whitespace, repeated visual grammar, and result-page density verified from the rendered pages.
 
 ---
 
@@ -842,3 +842,95 @@ Without changing the manuscript yet, CARD raises these questions:
 - Which current figures answer unique reviewer questions, and which merely repeat the same result across different visual forms?
 
 These are questions, not decisions.
+
+---
+
+# Completed page-by-page visual audit — 2026-12-03
+
+## Exact source identity
+
+PDF SHA-256:
+`280dcc63e9607fd38a2a8f570f50e78e06354ac1974095b81e6934633fa92d47`
+
+Mathpix Markdown SHA-256:
+`f5d360a8ccd67eec50d89f2f3700c0380a866b84debc2463fb191837b7f4a21a`
+
+Verified published page count:
+**18 pages**.
+
+## Page-level visual pacing
+
+- **p. 1:** title, abstract, and Introduction only. No hero figure.
+- **p. 2:** Fig. 1 provides the first visual orientation to the transfer-learning problem space while the Introduction closes and Related Work begins.
+- **pp. 3–5:** Related Work, empirical robustness-motivation evidence, preliminaries, and Problem Statement; visuals are subordinate to conceptual setup.
+- **p. 6:** Solution Directions and Challenges lead directly into Design of CARD.
+- **p. 7:** Fig. 3, the large CARD architecture diagram, spans most of the page width at the start of detailed method exposition. This is the article's true architecture anchor, deliberately placed in Method rather than on page 1.
+- **pp. 8–9:** dense method equations and Algorithm 1.
+- **p. 10:** Tables I–IV occupy most of the upper half of the page, creating a compact audit surface for baselines, datasets, model capacity, and source/target task structure before the main results.
+- **pp. 11–13:** primary data-scarce results use repeated small-multiple bar-chart families with the same visual grammar across transfer scenarios.
+- **p. 14:** an extremely dense comparative page: Fig. 9 on the left and Figs. 10–11 on the right carry cross-domain/model robustness plus data-expansion behavior.
+- **p. 15:** Fig. 12 continues data-expansion stress testing and Fig. 13 performs loss-component ablation.
+- **p. 16:** Fig. 14 defines adaptive attack strategies; Figs. 15–17 then apply the same comparison grammar to adaptive-attack robustness.
+- **p. 17:** computation-cost results transition into Discussion of Practical Deployment and a short Conclusion; the visual density drops sharply so the paper can interpret rather than continue plotting.
+- **p. 18:** references and author biographies.
+
+## Visual grammar
+
+CARD uses a deliberately repetitive visual language:
+
+**problem taxonomy → architecture → scenario-indexed primary results → data-expansion stress test → ablation → stronger-threat diagram → adaptive-threat results → deployment interpretation**
+
+The repeated chart grammar is a feature, not a defect:
+- the reader learns the encoding once;
+- the transfer scenario changes while the visual language remains stable;
+- cross-scenario comparisons are therefore easier to audit.
+
+This is almost the opposite of IS-WARS, where different causal questions require different visualization types.
+
+## Figure / table placement
+
+Two placements are especially instructive:
+
+1. **Fig. 3 on p. 7** — the largest architecture diagram appears only when the reader has already absorbed the problem statement and challenges.
+2. **Tables I–IV on p. 10** — the evaluation contract is compressed into a dense audit page immediately before the result sequence.
+
+This supports a useful composition principle:
+**large technical objects should appear at the point of maximum explanatory leverage, not automatically on page 1.**
+
+## Result-page density
+
+CARD is materially denser than IS-WARS.
+
+Pages 11–16 devote large fractions of page area to result graphics. TDSC clearly tolerates this density because:
+- the plots are systematic;
+- each page advances a defined robustness axis;
+- captions and prose remain legible;
+- the visual grammar is reused rather than reinvented.
+
+The lesson is not “use many plots.”
+The lesson is:
+**high visual density is acceptable when every panel belongs to a coherent evidence matrix.**
+
+## Page-one lesson
+
+CARD is a second exemplar with **no page-one hero figure**.
+
+The first major overview figure appears on p. 2; the full method architecture waits until p. 7.
+
+Together with IS-WARS and SMILE, this weakens any assumption that TDSC expects a graphical hero on the opening page.
+
+## Cross-exemplar visual observation after IS-WARS + CARD + SMILE
+
+The three completed visual audits show three legitimate TDSC visual strategies:
+
+- **IS-WARS:** heterogeneous visuals following a physical causal chain.
+- **CARD:** repeated small-multiple grammar following robustness/deployment axes.
+- **SMILE:** mechanism diagrams followed by a distinct archival-extension block of implementation, timing, scaling, and application evidence.
+
+What appears stable is not a particular figure style.
+
+What appears stable is:
+**every important visual has a specific argumentative job and is placed where that job becomes necessary.**
+
+For DQNGuard, the final visual system should therefore be selected from the structure of its argument rather than copied from one exemplar.
+

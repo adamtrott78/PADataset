@@ -2,7 +2,7 @@
 
 ## Status
 
-**COMPLETE EXEMPLAR CARD**
+**COMPLETE — TECHNICAL, WRITING, AND PAGE-BY-PAGE VISUAL AUDIT COMPLETE**
 
 Primary role: **C — RF / wireless / physical-signal security**
 
@@ -35,9 +35,10 @@ Published-PDF sources:
 - https://cecas.clemson.edu/~linkeg/Publication/TDSC22-Huang.pdf
 
 Visual inspection:
-- complete published PDF text and section hierarchy were available;
-- the web PDF renderer was intermittent, so visual inspection combined successful page screenshots with page-indexed published-PDF extraction;
-- the major figures/tables and their locations were all inspected.
+- exact 14-page published PDF inspected page-by-page;
+- exact Mathpix Markdown cross-checked against the published layout;
+- persistent 200-DPI per-page PNG render set available on the Lambda corpus;
+- figure/table placement, whitespace, section boundaries, and page-level pacing verified from the rendered pages.
 
 ---
 
@@ -660,3 +661,78 @@ Without changing the manuscript yet, this exemplar raises these questions for la
 - What is the DQNGuard analogue of IS-WARS's benign-interference control: which comparison rules out the simplest alternative explanation for geometry-adaptive gains?
 
 These are questions, not decisions.
+
+---
+
+# Completed page-by-page visual audit — 2026-12-03
+
+## Exact source identity
+
+PDF SHA-256:
+`7d8d0fd9b326cf3d13581ffa89525ca70df154e4cb5e785b632429fb2546f34f`
+
+Mathpix Markdown SHA-256:
+`6fa122c32758f2c2c04305a6b679d29e4da2a17d61e38015bc2ee04e386b0e81`
+
+Verified published page count:
+**14 pages**.
+
+## Page-level visual pacing
+
+- **p. 1:** title, abstract, and Introduction only. No hero figure or graphical abstract. The paper lets the security problem carry page-one framing.
+- **p. 2:** Introduction closes and Preliminaries dominate; almost entirely prose.
+- **p. 3:** Fig. 1 appears at the top-left as a compact attack overview while the System Overview / attacker objectives occupy the rest of the page; Feasibility Study begins on the same page.
+- **pp. 4–5:** equation- and analysis-heavy feasibility pages. Table 1 enters only after the vulnerability argument has been developed.
+- **pp. 6–7:** attack-design mathematics and Algorithm 1. Formal objects dominate; no decorative visualization.
+- **p. 8:** Fig. 3 combines floorplan and real testbed photograph at the exact transition into Performance Evaluation; the figure authenticates the physical deployment before results.
+- **p. 9:** Table 2 plus Figs. 4–5 create the first strongly evidence-dense page, combining operational stealth with feature/profile corruption.
+- **p. 10:** Figs. 6–8 occupy substantial area and carry the argument from stronger attack conditions to learned-system accuracy and class-specific confusion.
+- **p. 11:** Table 3 closes the main evaluation with the benign-interference control; Potential Defenses and Related Work begin immediately afterward.
+- **p. 12:** Related Work dominates; Conclusion begins in the lower-right column.
+- **p. 13:** references.
+- **p. 14:** references and author biographies.
+
+## Visual grammar
+
+The article uses a sparse causal visual sequence:
+
+**attack concept → physical feasibility → experimental credibility → internal representation corruption → stronger attack → end-system failure → class-specific failure → alternative-explanation control**
+
+The figures are heterogeneous because the evidentiary jobs are heterogeneous:
+- schematic;
+- boxplots;
+- floorplan/photo;
+- feature-distance bars;
+- Doppler surfaces;
+- learned-system accuracy;
+- confusion matrices.
+
+The paper does **not** impose one chart type across every result.
+
+## Float placement and density
+
+The layout is conservative:
+- figures are usually compact and embedded near the first paragraph that needs them;
+- result pages become dense only after the mechanism and evaluation setup have been established;
+- Table 2 is given a full-width top placement because exact network-performance values directly support stealth;
+- the paper does not reserve large empty visual blocks or force one major float per page.
+
+## Page-one lesson
+
+IS-WARS provides another clear TDSC example with **no page-one hero figure**.
+
+The first figure is delayed until p. 3, where a compact system/attack diagram becomes useful to the threat-model exposition.
+
+Candidate transfer:
+**use a hero or overview figure when it materially clarifies the technical object, not as a venue-format obligation.**
+
+## DQNGuard visual-transfer candidate
+
+For a signal/security article, the visual system should follow the causal security argument rather than merely enumerate metrics.
+
+A DQNGuard analogue could be:
+
+**open-world setting / information boundary → surrogate-dependence failure → selector mechanism → evaluation design → robustness improvement → residual failure / operating cost**
+
+This remains provisional until exemplar synthesis.
+
