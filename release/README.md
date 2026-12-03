@@ -1,61 +1,25 @@
-# Curated public source/reproducibility package
+# About this curated package
 
-The repository retains scientific history, but the archival-paper release package is built from an explicit allowlist so external researchers do not need internal CI, operator records, scratch experiments, manuscript-production history, or machine-specific infrastructure.
+This directory describes the reader-facing PADataset/DQNGuard source and reproducibility archive.
 
-## Build
-
-From a clean checkout:
-
-```bash
-python release/build_public_package.py --outdir release/out/public
-```
-
-Optional ZIP:
-
-```bash
-python release/build_public_package.py \
-  --outdir release/out/public \
-  --zip release/out/padataset-dqnguard-public.zip
-```
-
-The builder copies only paths listed in [public_package_files.json](public_package_files.json) and writes `PUBLIC_PACKAGE_MANIFEST.json` containing SHA-256 and byte size for every packaged source file.
-
-## Validate
-
-```bash
-python release/validate_public_package.py --package-root release/out/public
-```
-
-Validation checks:
-
-- exact allowlisted file set;
-- package-manifest SHA-256 and byte sizes;
-- user-specific/internal-control strings and common secret prefixes;
-- repository-relative Markdown links;
-- no symlinks.
-
-## Publication gate
-
-The staging package is **not yet a final public release**. Final validation additionally requires approved license and citation files:
-
-```bash
-python release/validate_public_package.py \
-  --package-root release/out/public \
-  --require-publication-metadata
-```
-
-That command must fail until real `LICENSE` and `CITATION.cff` files are approved and included. The CI workflow explicitly verifies that this gate remains closed rather than inventing metadata.
-
-## Scientific scope
-
-The package includes:
+The archive is intentionally smaller than the full research repository. It contains:
 
 - DQNGuard, VarMax, RF backbone/data-loader, and RF-adapted comparator source;
 - frozen manuscript result CSV/JSON evidence;
-- deterministic figure/table generators;
-- public reproduction wrapper;
-- public dataset/Kaggle staging tools and documentation.
+- deterministic paper figure/table generators;
+- the clean paper-reproduction entrypoint;
+- dataset-release/data-card/schema/Kaggle staging documentation and public validation tools;
+- scientific environment boundaries and licensing status.
 
-It does not include model checkpoints, large RF payloads, internal Lambda/Workspace workflows, task state, third-party reference PDFs/OCR derivatives, or historical scratch assets.
+It intentionally excludes internal CI/operator machinery, task-control state, historical scratch work, third-party reference PDFs/OCR derivatives, model checkpoints, and large RF payloads.
 
-The complete repository remains the provenance history; the curated package is the reader-facing release artifact.
+See:
+
+- [../reproducibility/README.md](../reproducibility/README.md) for paper-asset reproduction;
+- [../dataset_release/README.md](../dataset_release/README.md) for data-release staging;
+- [SCIENTIFIC_ENVIRONMENT.md](SCIENTIFIC_ENVIRONMENT.md) for runtime boundaries;
+- [../docs/public_release/LICENSING.md](../docs/public_release/LICENSING.md) for the unresolved publication license gate.
+
+The archive is generated and validated from an explicit allowlist in the source repository. Its `PUBLIC_PACKAGE_MANIFEST.json` binds every packaged file by SHA-256 and byte size.
+
+A final archival release must not be published until approved `LICENSE` and `CITATION.cff` files exist and the dataset publication gates are resolved.
