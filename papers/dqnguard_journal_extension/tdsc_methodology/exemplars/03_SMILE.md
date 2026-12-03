@@ -1,8 +1,8 @@
 # Exemplar 3 — Toward Secure Live Enclave Introspection (Smile)
 
-Status: **TECHNICAL / EXTENSION ANALYSIS COMPLETE; JOURNAL PDF VISUAL AUDIT PENDING**
+Status: **COMPLETE — TECHNICAL, EXTENSION, WRITING, AND PAGE-BY-PAGE VISUAL AUDIT COMPLETE**
 
-Do not promote this exemplar to COMPLETE until the exact TDSC PDF has been inspected page-by-page.
+Exact conference and journal PDFs, Mathpix Markdown sources, and persistent per-page PNG render sets were available and inspected.
 
 ---
 
@@ -49,6 +49,10 @@ DOI:
 (IEEE PDF also displays `10.1109/SP46214.2022.00107` in the proceedings footer.)
 
 The conference PDF is fully accessible through IEEE Xplore.
+
+## Source verification
+
+Exact PDF and Mathpix source identities are frozen in Section 27, together with page counts and visual-audit results.
 
 ---
 
@@ -128,8 +132,9 @@ V. Security Evaluation
 VI. Prototype Implementation  
 VII. Evaluation  
 VIII. Related Work  
-IX. Limitations  
-X. Conclusion
+IX. Discussion  
+X. Conclusion  
+Appendix A. Enclave Location Verification
 
 ## TDSC article
 
@@ -144,8 +149,10 @@ VI. Prototype Implementation
 VII. Evaluation  
 VIII. Application of Smile  
 IX. Related Work  
-X. Limitations and Future Work  
+X. Discussion  
 XI. Conclusion
+
+The TDSC Discussion section contains explicit usability/deployment, portability, and limitations/future-work treatment.
 
 The archival article preserves the recognizable backbone of the conference paper while expanding the implementation/evaluation/application portions around the new Hyper-Smile system.
 
@@ -371,51 +378,57 @@ The main comparison is multi-objective:
 
 # 14. Figure inventory and rhetorical jobs
 
-**Full page-by-page visual inventory pending exact TDSC PDF upload.**
+The TDSC article contains a visually coherent progression across the full 18-page published layout.
 
-Verified from accessible article text:
+Verified page-level sequence:
 
-- Fig. 2 — enclave/application memory layout;
-- Fig. 3 — confined-interrogation memory layout;
-- figure(s) illustrating anchor/worker attacks and integrity checking;
-- Fig. 7 — Hyper-Smile implementation components/control flow;
-- Fig. 8 — timing/execution overlap for a Smile session;
-- Fig. 9 — long-lived SGX SQLite workload benchmark;
-- Fig. 10 — large-scale Hyper-Smile application benchmark;
-- Fig. 11 — multi-enclave introspection benchmark;
-- Fig. 12 — code-integrity case study;
-- Fig. 13 — SSA introspection;
-- Fig. 14 — stack/ROP analysis.
+- p. 4 — Fig. 1: system view of confined interrogation;
+- p. 5 — Fig. 2: enclave/application address-space layout;
+- p. 6 — Fig. 3: confined-environment launch memory layout;
+- p. 7 — Fig. 4: worker-integrity checking;
+- p. 8 — Fig. 5: adversarial anchor/worker-code modifications;
+- p. 10 — Fig. 6: default versus SMILE TCS layout;
+- p. 12 — Fig. 7: Hyper-Smile implementation components/control flow;
+- p. 12 — Fig. 8: zero-load session execution/waiting timeline;
+- p. 13 — Fig. 9: long-lived realistic SGX-SQLite workload benchmark;
+- p. 14 — Fig. 10: large-scale application benchmark;
+- p. 14 — Fig. 11: single- versus multi-enclave introspection benchmark;
+- p. 14 — Fig. 12: code-integrity case study;
+- p. 15 — Fig. 13: SSA introspection;
+- p. 15 — Fig. 14: stack/ROP analysis;
+- p. 15 — Fig. 15: enclave-location verification / relay-attack scenario.
 
-The figure system appears to progress:
+The visual argument therefore progresses:
 
-**mechanism state/layout → implementation → timing/performance → scaling → security applications**
+**security boundary → mechanism state → attack resistance → implementation realization → timing/cost → deployment scaling → concrete forensic/security applications**
 
-Final figure count, exact page placement, and page-area use require PDF inspection.
+The important archival-extension signal is visual as well as textual: Hyper-Smile receives its own architecture figure and then a contiguous block of comparative deployment evidence rather than being inserted as a minor variant.
 
 ---
 
 # 15. Table inventory and rhetorical jobs
 
-Verified:
+Verified TDSC table sequence:
 
-- Table I — CPU context passed into enclave;
-- Table II — code lines / implementation size;
-- Table III — default SMM/hypervisor handling overhead;
-- Table IV — per-page introspection overhead;
-- Table V — SMM-Smile versus Hyper-Smile prototype comparison;
-- Table VI — zero-load session overhead comparison.
+- p. 6 — Table I: CPU context passed into the enclave;
+- p. 9 — Table II: code lines for SMM-Smile modules;
+- p. 12 — Table III: default SMM versus hypervisor handling overhead;
+- p. 13 — Table IV: one-page introspection speed;
+- p. 13 — Table V: SMM-Smile versus Hyper-Smile prototype comparison;
+- p. 13 — Table VI: zero-load session-time decomposition;
+- p. 16 — Table VII: trust-boundary comparison with other attestation schemes.
 
 Notable pattern:
-the tables make the system auditable.
+the tables make the system auditable rather than merely summarize headline results.
 
 They expose:
 - protocol state;
 - implementation size;
 - cost decomposition;
-- predecessor-versus-extension trade-offs.
+- predecessor-versus-extension trade-offs;
+- trust-boundary assumptions.
 
-No historical “conference paper versus journal paper” publication table is needed.
+There is no historical “conference paper versus journal paper” novelty table. The extension is visible through the new technical object, new evaluation block, and changed deployment/security question.
 
 ---
 
@@ -646,24 +659,105 @@ This is much closer to Smile's extension pattern than a “MILCOM plus 120 exper
 
 ---
 
-# 27. PDF visual-audit blocker
+# 27. Completed visual audit
 
-The exact TDSC PDF is still required before this card can be marked COMPLETE.
+## Exact source identities
 
-Needed:
-- exact PDF/version verification;
-- page-by-page render;
-- page pacing;
-- page-1 visual framing;
-- exact figure/table inventory;
-- figure/table page area;
-- float placement;
-- visual grammar;
-- section page boundaries;
-- confirmation of how much inherited versus new material occupies the 18-page article.
+Conference PDF SHA-256:
+`7ac26641f898199a32c75cd1538c4226d9e70406b979bfdab0c411986e9c6d5c`
 
-Requested source:
-**Toward Secure Live Enclave Introspection**
-DOI `10.1109/TDSC.2026.3720276`
+Conference Mathpix Markdown SHA-256:
+`ff07691de4ddd3fd62c5841abcc1523b3575b926a6ab2854a18c102a860ed1ee`
 
-Once the PDF is available, complete the visual layer of this card before opening Exemplar 4.
+TDSC PDF SHA-256:
+`6c0c09444d75941afb9875ef9cc4949caed856ddb1d4c33c44462dd249137684`
+
+TDSC Mathpix Markdown SHA-256:
+`ed59d0724f5cfc47e5c1d30ea27e2190b353d6fa4948cecd4526e45ac95d4333`
+
+Verified page counts:
+- conference: 16 pages;
+- TDSC: 18 pages.
+
+## Page-level architecture
+
+### Conference
+
+- p. 1 — Introduction.
+- p. 2 — Background and start of Synopsis.
+- p. 3 — problem statement / approach.
+- pp. 4–6 — detailed mechanism.
+- pp. 7–9 — security evaluation.
+- pp. 9–10 — prototype implementation.
+- pp. 11–12 — evaluation and applications.
+- p. 13 — related work and discussion.
+- p. 14 — conclusion and references.
+- pp. 15–16 — references plus appendix material.
+
+### TDSC
+
+- p. 1 — Introduction.
+- pp. 2–3 — expanded background and Synopsis, now including virtualization context.
+- pp. 4–7 — inherited/shared mechanism exposition.
+- pp. 7–9 — revised security evaluation.
+- pp. 9–10 — SMM-Smile implementation.
+- p. 11 — dedicated Hyper-Smile implementation exposition.
+- p. 12 — Hyper-Smile architecture plus transition into evaluation.
+- pp. 12–14 — comparative deployment/performance evaluation.
+- pp. 14–15 — application/security case studies.
+- p. 16 — related work plus discussion/trust-boundary comparison.
+- p. 17 — limitations, conclusion, artifact link, conference-version acknowledgement, references.
+- p. 18 — references and author biographies.
+
+## Visual pacing
+
+The conference version is compact and mechanism-centered. Its visual density rises through the implementation/evaluation section, but most pages are dominated by two-column prose with one or two compact technical objects.
+
+The TDSC article deliberately spends more page area on:
+- virtualization-specific architecture;
+- comparative cost decomposition;
+- realistic workload behavior;
+- large-scale and multi-enclave scaling;
+- deployment/trust trade-offs.
+
+The strongest extension block is pp. 11–14:
+**new implementation realization → architecture diagram → timing decomposition → realistic workload → large-scale benchmark → multi-enclave benchmark → predecessor-versus-extension comparison.**
+
+This creates an unmistakable archival-extension spine in the published layout.
+
+## Page-1 visual framing
+
+Page 1 remains conventional and restrained:
+- no hero figure;
+- abstract and introduction dominate;
+- the security problem and three security properties are foregrounded in prose;
+- the extension is framed through SMM-Smile’s deployment limitation and Hyper-Smile’s virtualized alternative.
+
+This is evidence against treating a large graphical abstract as mandatory for TDSC.
+
+## Float / whitespace behavior
+
+The article tolerates visually dense technical pages when the objects are tightly tied to the argument.
+
+Notable examples:
+- p. 12 combines the Hyper-Smile architecture, timing figure, overhead table, and start of evaluation;
+- p. 13 combines three tables plus a workload benchmark while still maintaining readable prose;
+- pp. 14–15 use multiple security/application visuals to make the forensic claims concrete.
+
+There is no obvious effort to keep every page visually sparse. The governing rule is rhetorical usefulness, not uniform visual density.
+
+## Final visual transfer
+
+The key transferable visual heuristic is:
+
+**An archival extension should occupy recognizable visual territory.**
+
+The new contribution should not be discoverable only by reading contribution bullets. In this exemplar, the new Hyper-Smile system has:
+- its own implementation subsection;
+- its own architecture figure;
+- its own overhead decomposition;
+- its own realistic-workload evidence;
+- its own scaling experiments;
+- an explicit comparison table against the predecessor.
+
+For DQNGuard, the eventual TDSC paper should similarly make the target-blind surrogate-selection contribution visually unmistakable through its method figure, evaluation progression, and operating/dependability evidence rather than relying on prose labels such as “journal extension.”
