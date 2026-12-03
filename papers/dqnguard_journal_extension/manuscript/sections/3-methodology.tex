@@ -7,7 +7,7 @@ We consider five RF preliminary-action (PA) behaviors: Scan, Burst, Sustain, Hop
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=\textwidth]{hero_dqnguard_geometry_pipeline.pdf}
+    \includegraphics[width=\textwidth]{hero_dqnguard_geometry_pipeline_v2.pdf}
     \caption{DQNGuard evidence flow and target-blind surrogate selection. OTA RF windows are transformed into IQ, FFT, DCT, and polar representations and encoded by the multi-branch PA backbone. Candidate surrogate behaviors are assessed through confidence-space and feature-space geometry; the confidence-geometry margin determines which surrogate nomination is used. The held-out target unknown is unavailable during backbone training, surrogate selection, and threshold fitting and enters only after the decision is fixed for evaluation. The selected surrogate supplies proxy-open evidence to DQNGuard, while known calibration samples determine the final 5\% known-rejection budget.}
     \label{fig:hero_geometry}
 \end{figure*}

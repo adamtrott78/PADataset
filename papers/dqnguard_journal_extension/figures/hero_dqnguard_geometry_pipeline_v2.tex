@@ -1,0 +1,151 @@
+\documentclass[tikz,border=1.5pt]{standalone}
+\usepackage{xcolor}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,calc}
+
+\definecolor{ink}{HTML}{3F4852}
+\definecolor{rfbg}{HTML}{F6F7F9}
+\definecolor{backbonebg}{HTML}{EDF1F6}
+\definecolor{selectbg}{HTML}{EFF5FA}
+\definecolor{decisionbg}{HTML}{E8F0F7}
+\definecolor{boxfill}{HTML}{FFFFFF}
+\definecolor{bluefill}{HTML}{DCEAF6}
+\definecolor{bluestroke}{HTML}{2F638F}
+\definecolor{greenfill}{HTML}{E6F1E2}
+\definecolor{greenstroke}{HTML}{4E7D4E}
+\definecolor{redfill}{HTML}{FFF0EE}
+\definecolor{redstroke}{HTML}{B23A3A}
+\definecolor{knownfill}{HTML}{DCEFD7}
+\definecolor{unknownfill}{HTML}{F9DEDA}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1mm,y=1mm,
+  font=\sffamily,
+  outer/.style={draw=ink,rounded corners=1.6mm,line width=0.65pt},
+  divider/.style={draw=ink!70,line width=0.45pt},
+  block/.style={draw=ink,fill=boxfill,rounded corners=0.9mm,line width=0.42pt,
+                align=center,inner sep=1.05pt,font=\sffamily\tiny},
+  confblock/.style={draw=bluestroke,fill=bluefill,rounded corners=0.9mm,line width=0.48pt,
+                align=center,inner sep=1.0pt,font=\sffamily\tiny},
+  featblock/.style={draw=greenstroke,fill=greenfill,rounded corners=0.9mm,line width=0.48pt,
+                align=center,inner sep=1.0pt,font=\sffamily\tiny},
+  adaptblock/.style={draw=bluestroke,fill=bluefill!75,rounded corners=0.9mm,line width=0.55pt,
+                align=center,inner sep=1.0pt,font=\sffamily\tiny},
+  guardblock/.style={draw=bluestroke,fill=bluefill,rounded corners=0.9mm,line width=0.52pt,
+                align=center,inner sep=1.0pt,font=\sffamily\tiny},
+  arr/.style={-{Stealth[length=1.25mm,width=0.95mm]},draw=ink,line width=0.42pt},
+  confarr/.style={-{Stealth[length=1.25mm,width=0.95mm]},draw=bluestroke,line width=0.44pt},
+  featarr/.style={-{Stealth[length=1.25mm,width=0.95mm]},draw=greenstroke,line width=0.44pt}
+]
+
+% Panel backgrounds.  Everything remains inside one enclosing figure frame.
+\fill[rfbg]       (0,0)   rectangle (41,60);
+\fill[backbonebg] (41,0)  rectangle (84,60);
+\fill[selectbg]   (84,0)  rectangle (145,60);
+\fill[decisionbg] (145,0) rectangle (182,60);
+
+% Outer frame and structural dividers.
+\draw[outer] (0,0) rectangle (182,60);
+\draw[divider] (41,0) -- (41,60);
+\draw[divider] (84,0) -- (84,60);
+\draw[divider] (145,0) -- (145,60);
+\draw[divider] (0,52) -- (182,52);
+
+% Section headings.
+\node[font=\sffamily\bfseries\scriptsize] at (20.5,56.3) {RF Observation};
+\node[font=\sffamily\bfseries\scriptsize] at (62.5,56.3) {PA Backbone};
+\node[font=\sffamily\bfseries\scriptsize] at (114.5,56.3) {Target-Blind Surrogate Selection};
+\node[font=\sffamily\bfseries\scriptsize] at (163.5,56.3) {DQNGuard Decision};
+
+% Target quarantine is a boundary condition, not a routed signal.
+\fill[redfill] (85.0,46.2) rectangle (180.7,50.8);
+\draw[redstroke,line width=0.45pt,rounded corners=0.5mm] (85.0,46.2) rectangle (180.7,50.8);
+\node[font=\sffamily\tiny,text=redstroke,align=center] at (132.85,48.5)
+{\textbf{Held-out target unknown quarantined} --- excluded from training, surrogate selection, and threshold fitting; used only for final evaluation};
+
+% -------------------------------------------------------------------------
+% 1) RF observation: a single straight evidence path.
+% -------------------------------------------------------------------------
+\node[block,minimum width=11.5mm,minimum height=9.2mm] (window) at (7.3,30.0)
+{\textbf{OTA RF}\\[-1pt]\textbf{window}\\[-1pt]\scriptsize complex I/Q};
+
+\node[block,minimum width=13.0mm,minimum height=10.2mm] (domains) at (21.1,30.0)
+{\textbf{Representations}\\[-1pt]\scriptsize IQ / FFT\\[-1pt]\scriptsize DCT / polar};
+
+\node[block,minimum width=11.5mm,minimum height=10.2mm] (pooled) at (35.0,30.0)
+{\textbf{8 channels}\\[-1pt]\scriptsize adaptive avg. pool\\[-1pt]\scriptsize $16{,}384$};
+
+\draw[arr] (window.east) -- (domains.west);
+\draw[arr] (domains.east) -- (pooled.west);
+
+% -------------------------------------------------------------------------
+% 2) PA backbone: still a straight path; no fan-out arrows.
+% -------------------------------------------------------------------------
+\node[block,minimum width=11.5mm,minimum height=10.2mm] (branches) at (47.5,30.0)
+{\textbf{8 parallel}\\[-1pt]\textbf{Conv1D branches}};
+
+\node[block,minimum width=11.5mm,minimum height=10.2mm] (fusion) at (61.5,30.0)
+{\textbf{Feature fusion}\\[-1pt]\scriptsize 1024 $\rightarrow$ 512\\[-1pt]\scriptsize $\rightarrow$ 256};
+
+\node[block,minimum width=12.0mm,minimum height=10.2mm] (evidence) at (76.5,30.0)
+{\textbf{Backbone evidence}\\[-1pt]\scriptsize confidence / logits\\[-1pt]\scriptsize 256-D embedding};
+
+\draw[arr] (pooled.east) -- (branches.west);
+\draw[arr] (branches.east) -- (fusion.west);
+\draw[arr] (fusion.east) -- (evidence.west);
+
+% -------------------------------------------------------------------------
+% 3) Surrogate selection: one fork, two geometry lanes, one merge.
+% -------------------------------------------------------------------------
+\node[block,minimum width=13.5mm,minimum height=10.5mm] (candidates) at (92.0,30.0)
+{\textbf{4 candidate}\\[-1pt]\textbf{surrogates}\\[-1pt]\scriptsize proxy-open evidence};
+
+\node[confblock,minimum width=19.0mm,minimum height=10.0mm] (confgeom) at (110.7,38.0)
+{\textbf{Confidence geometry}\\[-1pt]\scriptsize top-1 drop $\cdot$ gap drop\\[-1pt]\scriptsize entropy rise};
+
+\node[featblock,minimum width=19.0mm,minimum height=10.0mm] (featgeom) at (110.7,21.5)
+{\textbf{Feature geometry}\\[-1pt]\scriptsize surrogate separation\\[-1pt]\scriptsize from known centroids};
+
+\node[adaptblock,minimum width=17.0mm,minimum height=12.0mm] (adaptive) at (134.0,30.0)
+{\textbf{Geometry-adaptive}\\[-1pt]\textbf{selector}\\[-1pt]\scriptsize low margin: confidence\\[-1pt]\scriptsize high margin: feature};
+
+\draw[arr] (evidence.east) -- (candidates.west);
+
+% Fork from the candidate block.  Orthogonal paths stay in open whitespace.
+\draw[arr] (candidates.east) -- ++(2.0,0) |- (confgeom.west);
+\draw[arr] (candidates.east) -- ++(2.0,0) |- (featgeom.west);
+
+% Merge into the adaptive selector without crossing.
+\draw[confarr] (confgeom.east) -- ++(1.8,0) |- ($(adaptive.west)+(0,3.0)$);
+\draw[featarr] (featgeom.east) -- ++(1.8,0) |- ($(adaptive.west)+(0,-3.0)$);
+
+% -------------------------------------------------------------------------
+% 4) DQNGuard decision: compact vertical pipeline.
+% -------------------------------------------------------------------------
+\node[guardblock,minimum width=28.0mm,minimum height=7.5mm] (selected) at (163.5,39.0)
+{\textbf{Selected surrogate} \scriptsize supplies proxy-open evidence};
+
+\node[guardblock,minimum width=28.0mm,minimum height=9.2mm] (guard) at (163.5,27.2)
+{\textbf{DQNGuard}\\[-1pt]\scriptsize predicted-class calibration\\[-1pt]\scriptsize confidence / variance / energy evidence};
+
+\node[guardblock,minimum width=28.0mm,minimum height=8.2mm] (threshold) at (163.5,15.4)
+{\textbf{Known-rejection threshold}\\[-1pt]\scriptsize 5\% calibration budget};
+
+\node[draw=greenstroke,fill=knownfill,rounded corners=0.8mm,line width=0.45pt,
+      minimum width=12mm,minimum height=5.6mm,align=center,font=\sffamily\tiny] (known) at (155.8,5.2)
+{\textbf{Known PA}};
+
+\node[draw=redstroke,fill=unknownfill,rounded corners=0.8mm,line width=0.45pt,
+      minimum width=12mm,minimum height=5.6mm,align=center,font=\sffamily\tiny] (unknown) at (171.3,5.2)
+{\textbf{Unknown}};
+
+\draw[arr] (adaptive.east) -- ++(2.0,0) |- (selected.west);
+\draw[arr] (selected.south) -- (guard.north);
+\draw[arr] (guard.south) -- (threshold.north);
+\draw[arr] (threshold.south) -- ++(0,-2.1) -| (known.north);
+\draw[arr] (threshold.south) -- ++(0,-2.1) -| (unknown.north);
+
+\end{tikzpicture}
+\end{document}
