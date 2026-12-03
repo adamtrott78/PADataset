@@ -13,11 +13,12 @@ FIG_SCRIPTS= \
 all: manuscript
 
 assets:
-	@for script in $(FIG_SCRIPTS); do python3 $$script; done
+	@for script in $(FIG_SCRIPTS); do python3 $script; done
 	python3 ../tables/make_core_tables.py
+	cd ../figures && pdflatex -interaction=nonstopmode -halt-on-error hero_dqnguard_geometry_pipeline.tex
 
 hero:
-	@echo "Archival hero renderer is specified in ../recomposition/HERO_FIGURE_SPEC.md and is not yet wired into the manuscript."
+	cd ../figures && pdflatex -interaction=nonstopmode -halt-on-error hero_dqnguard_geometry_pipeline.tex
 
 manuscript:
 	mkdir -p $(OUT)

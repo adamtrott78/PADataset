@@ -5,6 +5,13 @@ This section summarizes the RF evidence path required to understand DQNGuard and
 
 We consider five RF preliminary-action (PA) behaviors: Scan, Burst, Sustain, Hop, and Replay. An over-the-air RF window is first represented through four complementary signal domains: raw in-phase and quadrature (IQ) samples, the real and imaginary components of the fast Fourier transform (FFT), discrete cosine transform (DCT) coefficients of the I and Q sequences, and polar magnitude and phase. These representations form eight input channels. Adaptive average pooling reduces each channel to a sequence length of 16,384 before classification.
 
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{hero_dqnguard_geometry_pipeline.pdf}
+    \caption{DQNGuard evidence flow and target-blind surrogate selection. OTA RF windows are transformed into IQ, FFT, DCT, and polar representations and encoded by the multi-branch PA backbone. Candidate surrogate behaviors are assessed through confidence-space and feature-space geometry; the confidence-geometry margin determines which surrogate nomination is used. The held-out target unknown is unavailable during backbone training, surrogate selection, and threshold fitting and enters only after the decision is fixed for evaluation. The selected surrogate supplies proxy-open evidence to DQNGuard, while known calibration samples determine the final 5\% known-rejection budget.}
+    \label{fig:hero_geometry}
+\end{figure*}
+
 The closed-set PA backbone uses eight independent convolutional branches, one per input channel. Each branch applies three one-dimensional convolutional stages with output widths 32, 64, and 128, followed by adaptive average pooling to a 128-value branch representation. Concatenating the eight branches produces a 1,024-value vector, which is passed through a multilayer perceptron with widths 1,024, 512, and 256 before the final known-class classifier. For a window $x$, the backbone produces logits
 \begin{equation}
     z=f_{\theta}(x)\in\mathbb{R}^{K},

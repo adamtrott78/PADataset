@@ -1,0 +1,167 @@
+\documentclass[tikz,border=1.5pt]{standalone}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,calc,positioning}
+
+\definecolor{slate}{HTML}{46515E}
+\definecolor{inputfill}{HTML}{F3F4F6}
+\definecolor{backbonefill}{HTML}{E6EBF3}
+\definecolor{selectfill}{HTML}{EAF2FB}
+\definecolor{confFill}{HTML}{E3EEF8}
+\definecolor{featFill}{HTML}{E9F1E4}
+\definecolor{adaptiveFill}{HTML}{DCE9F7}
+\definecolor{guardfill}{HTML}{B9D2E7}
+\definecolor{knownfill}{HTML}{DCEFD7}
+\definecolor{knownstroke}{HTML}{3F7A46}
+\definecolor{unkfill}{HTML}{F9DEDA}
+\definecolor{unkstroke}{HTML}{B23A3A}
+\definecolor{targetfill}{HTML}{FFF1F0}
+\definecolor{targetstroke}{HTML}{B23A3A}
+\definecolor{guardstroke}{HTML}{2F638F}
+\definecolor{whitebox}{HTML}{FBFCFE}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1mm,y=1mm,font=\sffamily,
+  panel/.style={draw=slate,rounded corners=1.8mm,line width=0.55pt,inner sep=0pt},
+  block/.style={draw=slate,fill=whitebox,rounded corners=1.0mm,line width=0.42pt,
+                align=center,inner sep=1.25pt,font=\sffamily\scriptsize},
+  tinyblock/.style={draw=slate,fill=whitebox,rounded corners=0.9mm,line width=0.40pt,
+                align=center,inner sep=1.0pt,font=\sffamily\tiny},
+  confblock/.style={draw=guardstroke,fill=confFill,rounded corners=1.0mm,line width=0.50pt,
+                align=center,inner sep=1.15pt,font=\sffamily\scriptsize},
+  featblock/.style={draw=knownstroke,fill=featFill,rounded corners=1.0mm,line width=0.50pt,
+                align=center,inner sep=1.15pt,font=\sffamily\scriptsize},
+  adaptblock/.style={draw=guardstroke,fill=adaptiveFill,rounded corners=1.0mm,line width=0.60pt,
+                align=center,inner sep=1.2pt,font=\sffamily\scriptsize},
+  guardblock/.style={draw=guardstroke,fill=guardfill,rounded corners=1.0mm,line width=0.60pt,
+                align=center,inner sep=1.2pt,font=\sffamily\scriptsize},
+  targetbox/.style={draw=targetstroke,fill=targetfill,rounded corners=1.0mm,line width=0.50pt,
+                align=center,inner sep=1.1pt,font=\sffamily\scriptsize},
+  knownbox/.style={draw=knownstroke,fill=knownfill,rounded corners=1.0mm,line width=0.45pt,
+                align=center,inner sep=1.1pt,font=\sffamily\scriptsize},
+  unknownbox/.style={draw=unkstroke,fill=unkfill,rounded corners=1.0mm,line width=0.45pt,
+                align=center,inner sep=1.1pt,font=\sffamily\scriptsize},
+  arr/.style={-{Stealth[length=1.35mm,width=1.05mm]},draw=slate,line width=0.44pt},
+  confarr/.style={-{Stealth[length=1.35mm,width=1.05mm]},draw=guardstroke,line width=0.44pt},
+  featarr/.style={-{Stealth[length=1.35mm,width=1.05mm]},draw=knownstroke,line width=0.44pt},
+  targetarr/.style={-{Stealth[length=1.35mm,width=1.05mm]},draw=targetstroke,dashed,line width=0.45pt}
+]
+
+% Main grouped regions
+\node[panel,fill=inputfill,minimum width=43mm,minimum height=54mm,anchor=south west] (rfpanel) at (0,0) {};
+\node[panel,fill=backbonefill,minimum width=36mm,minimum height=54mm,anchor=south west] (cnnPanel) at (44,0) {};
+\node[panel,fill=selectfill,minimum width=67mm,minimum height=54mm,anchor=south west] (selPanel) at (81,0) {};
+\node[panel,fill=guardfill!55,minimum width=37mm,minimum height=54mm,anchor=south west] (decisionPanel) at (149,0) {};
+
+\node[font=\sffamily\bfseries\small] at (21.5,51.0) {RF Observation};
+\node[font=\sffamily\bfseries\small] at (62,51.0) {PA Backbone};
+\node[font=\sffamily\bfseries\small] at (114.5,51.0) {Target-Blind Surrogate Selection};
+\node[font=\sffamily\bfseries\small] at (167.5,51.0) {DQNGuard Decision};
+
+% RF observation and transforms
+\node[block,minimum width=19mm,minimum height=7.5mm] (window) at (8.5,29.0)
+{\textbf{OTA RF Window}\\[-1pt]\tiny complex I/Q};
+
+\node[tinyblock,minimum width=10mm,minimum height=5.0mm] (iq) at (27.8,42.0) {\textbf{IQ}};
+\node[tinyblock,minimum width=10mm,minimum height=5.0mm] (fft) at (27.8,34.0) {\textbf{FFT}};
+\node[tinyblock,minimum width=10mm,minimum height=5.0mm] (dct) at (27.8,26.0) {\textbf{DCT}};
+\node[tinyblock,minimum width=10mm,minimum height=5.0mm] (polar) at (27.8,18.0) {\textbf{Polar}};
+
+\node[block,minimum width=26mm,minimum height=8.0mm] (pool) at (27.0,8.3)
+{\textbf{8-channel representation}\\[-1pt]\tiny adaptive avg. pool $\rightarrow 16{,}384$};
+
+\draw[arr] (window.east) -- (iq.west);
+\draw[arr] (window.east) -- (fft.west);
+\draw[arr] (window.east) -- (dct.west);
+\draw[arr] (window.east) -- (polar.west);
+\draw[arr] (iq.south) -- (pool.north east);
+\draw[arr] (fft.south) -- ($(pool.north east)+(-3,0)$);
+\draw[arr] (dct.south) -- ($(pool.north)+(2,0)$);
+\draw[arr] (polar.south) -- (pool.north);
+
+% Backbone
+\node[block,minimum width=27mm,minimum height=9mm] (branches) at (62,39.5)
+{\textbf{8 independent Conv1D branches}\\[-1pt]\tiny IQ / FFT / DCT / polar channels};
+
+\node[block,minimum width=25mm,minimum height=8mm] (embedding) at (62,26.0)
+{\textbf{Feature fusion}\\[-1pt]\tiny 1024 $\rightarrow$ 512 $\rightarrow$ 256};
+
+\node[tinyblock,minimum width=13mm,minimum height=6.6mm] (confidence) at (55.5,11.5)
+{\textbf{Confidence}\\[-1pt]\tiny softmax / logits};
+
+\node[tinyblock,minimum width=13mm,minimum height=6.6mm] (features) at (69.8,11.5)
+{\textbf{Embedding}\\[-1pt]\tiny 256-D feature};
+
+\draw[arr] (pool.east) -- (branches.west);
+\draw[arr] (branches.south) -- (embedding.north);
+\draw[arr] (embedding.south) -- (confidence.north);
+\draw[arr] (embedding.south) -- (features.north);
+
+% Surrogate selection region
+\node[block,minimum width=37mm,minimum height=7.2mm] (candidates) at (114.5,42.2)
+{\textbf{Four candidate surrogate behaviors}\\[-1pt]\tiny proxy-open evidence; target excluded};
+
+\node[confblock,minimum width=28mm,minimum height=14mm] (confgeom) at (97.6,26.0)
+{\textbf{Confidence-space geometry}\\[-1pt]
+\tiny top-1 drop\\[-1pt]
+\tiny top-two gap drop\\[-1pt]
+\tiny entropy rise};
+
+\node[featblock,minimum width=28mm,minimum height=14mm] (featgeom) at (131.3,26.0)
+{\textbf{Feature-space geometry}\\[-1pt]
+\tiny surrogate separation\\[-1pt]
+\tiny from known-class\\[-1pt]
+\tiny centroid geometry};
+
+\node[adaptblock,minimum width=45mm,minimum height=10.5mm] (adaptive) at (114.5,8.6)
+{\textbf{Geometry-adaptive selector}\\[-1pt]
+\tiny confidence margin below threshold $\rightarrow$ confidence geometry\\[-1pt]
+\tiny at/above threshold $\rightarrow$ feature geometry};
+
+\draw[arr] (confidence.east) -- (confgeom.west);
+\draw[arr] (features.east) -- (featgeom.west);
+\draw[arr] (candidates.south west) -- (confgeom.north);
+\draw[arr] (candidates.south east) -- (featgeom.north);
+\draw[confarr] (confgeom.south) -- ($(adaptive.north)+(-9,0)$);
+\draw[featarr] (featgeom.south) -- ($(adaptive.north)+(9,0)$);
+
+% True-target quarantine
+\node[targetbox,minimum width=24mm,minimum height=7.6mm] (target) at (114.5,52.8)
+{\textbf{Held-out target unknown}\\[-1pt]\tiny unavailable during selection};
+
+\draw[targetarr] (target.south) -- ++(0,-3.0);
+\node[font=\sffamily\tiny,text=targetstroke,fill=white,inner sep=0.7pt] at (114.5,47.3)
+{blocked from selection};
+
+% DQNGuard decision region
+\node[guardblock,minimum width=29mm,minimum height=8.2mm] (selected) at (167.5,42.0)
+{\textbf{Selected surrogate}\\[-1pt]\tiny supplies proxy-open evidence};
+
+\node[guardblock,minimum width=29mm,minimum height=12.0mm] (guard) at (167.5,26.2)
+{\textbf{DQNGuard}\\[-1pt]\tiny predicted-class calibration\\[-1pt]\tiny confidence / variance / energy evidence};
+
+\node[guardblock,minimum width=29mm,minimum height=8.5mm] (threshold) at (167.5,11.3)
+{\textbf{Known-rejection threshold}\\[-1pt]\tiny 5\% calibration budget};
+
+\draw[arr] (adaptive.east) -- (selected.west);
+\draw[arr] (selected.south) -- (guard.north);
+\draw[arr] (guard.south) -- (threshold.north);
+
+\node[knownbox,minimum width=13mm,minimum height=6.2mm] (known) at (157.6,2.0)
+{\textbf{Known PA}};
+\node[unknownbox,minimum width=13mm,minimum height=6.2mm] (unknown) at (177.4,2.0)
+{\textbf{Unknown}};
+
+\draw[arr] (threshold.south) -- ++(0,-2.6) -| (known.north);
+\draw[arr] (threshold.south) -- ++(0,-2.6) -| (unknown.north);
+
+% Target only enters after decision is fixed
+\draw[targetarr] (target.east) -- ++(60,0) |- ($(unknown.east)+(2.5,0)$);
+\node[font=\sffamily\tiny,text=targetstroke,fill=white,inner sep=0.7pt] at (154.0,52.8)
+{evaluation only after selection is fixed};
+
+\end{tikzpicture}
+\end{document}
