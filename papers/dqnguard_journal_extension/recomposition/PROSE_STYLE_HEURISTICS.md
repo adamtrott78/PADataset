@@ -35,6 +35,33 @@ Better:
 
 ---
 
+
+# 1A. Define the positive system semantics before negating a misreading
+
+Before writing a corrective sentence, state the actual system semantics directly:
+- what happens;
+- when it happens;
+- what information is available;
+- what role the object plays.
+
+Preferred pattern:
+**positive definition → consequence → clarification only if needed**.
+
+Avoid using negation as a substitute for definition.
+
+Weak:
+> The surrogate selector is not an online component.
+
+Better:
+> Surrogate selection is performed during pre-deployment configuration. Live RF windows are then evaluated by the resulting configured DQNGuard path.
+
+The second form teaches the lifecycle without forcing the reader to infer the positive meaning from a denial.
+
+This rule is related to, but broader than, the anti-strawman rule above:
+- a negative contrast may be factually correct and still be poor exposition if the positive semantics have not been established;
+- captions and figure labels should not carry first-time methodological corrections that belong in prose;
+- reserve “not X” wording for a genuine plausible misunderstanding that remains after direct definition.
+
 # 2. Avoid publication-type adjectives as scientific labels
 
 Remove:
