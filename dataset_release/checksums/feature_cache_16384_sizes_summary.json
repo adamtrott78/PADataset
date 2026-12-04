@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "representation": "DQNGuard normal L=16384 feature-cache derivative",
+  "cache_root": "_feature_cache_nvme/len16384/norm/ota__ota_core_high_run01__high_run01",
+  "generated_from_padataset_sha": "5f8a62807af6341339207df17e563ef9cbf5b2d0",
+  "files_per_protocol": 120,
+  "total_files": 360,
+  "protocols": {
+    "wifi": {
+      "files": 120,
+      "total_bytes": 26141750532,
+      "receipt_id": "job-48f53f90-e1be-4e9c-84a2-e5f8a57d767b"
+    },
+    "bluetooth": {
+      "files": 120,
+      "total_bytes": 26220936000,
+      "receipt_id": "job-6b684cc6-5a9d-4f78-a46e-ce282fb8864a"
+    },
+    "zigbee": {
+      "files": 120,
+      "total_bytes": 26220411676,
+      "receipt_id": "job-c59492d4-d16f-4598-9473-6ada8860bb51"
+    }
+  },
+  "total_bytes": 78583098208,
+  "note": "Derivative model-ready feature cache; not raw RF data."
+}
