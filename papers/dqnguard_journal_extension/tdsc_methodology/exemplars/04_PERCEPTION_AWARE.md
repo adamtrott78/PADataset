@@ -2,7 +2,7 @@
 
 ## Status
 
-**ANALYSIS COMPLETE; FINAL SOURCE/CONFERENCE VISUAL VERIFICATION PENDING**
+**PUBLIC CONFERENCE VISUAL AUDIT COMPLETE; PUBLIC PDF BYTE HASH PENDING**
 
 Primary role:
 **A — conference-to-TDSC extension**
@@ -67,12 +67,20 @@ Exact local source identities used for this analysis:
 
 ## Conference predecessor
 
-Verified against:
-- the exact 15-page predecessor entry in the private Lambda exemplar corpus;
-- its persistent 15-page render set, whose page-count check passed;
-- the author-hosted / public CCS version and arXiv full text for structural and textual cross-checking.
+Authoritative public source used for the completion pass:
 
-The bounded Workspace Shell surface cannot currently read the private corpus path outside the authorized repository sandbox, so the private predecessor file SHA is not duplicated into this public card. The bibliographic identity, 15-page count, method structure, and conference-to-journal delta were independently verified.
+- author-hosted public PDF: `https://cs.ou.edu/~shangqing/res/22ccs/22dqz-ccs.pdf`
+- arXiv identity: `2207.13192`
+- DOI / CCS identity: `10.1145/3548606.3559350`
+- published page range: 905–919
+- PDF page count: 15
+- all 15 public-PDF pages rendered through the web PDF surface and visually inspected at readable scale
+- the public PDF visibly carries the arXiv `2207.13192v1` footer and matches the CCS title/authors/structure
+- the previously transferred Lambda corpus independently reported the same predecessor as 15 expected / 15 rendered pages = PASS
+
+The prior Lambda Mathpix Markdown remains a derived convenience only and is **not** a completion gate.
+
+One provenance item remains open: the current web PDF surface exposes rendered pages and extracted text but not the raw PDF byte stream, so an exact SHA-256 of this public PDF cannot be computed truthfully from this execution surface. Do not substitute a text hash, screenshot hash, Git blob SHA, or inferred value for the PDF SHA-256.
 
 ---
 
@@ -669,28 +677,43 @@ The last substantive idea is that the generalized defense makes copyright detect
 
 The conference predecessor is visually dense and compact.
 
-Verified characteristics:
-- no page-1 hero;
-- two-column ACM layout;
-- early background and attack formulation;
-- human study and qDev consume substantial middle-page territory;
-- compact figures and tables are interleaved with method prose;
-- results occupy a major late-paper block;
-- defense is discussion-level rather than a full mechanism/evaluation block.
+## Completed 15-page public-PDF visual audit
 
-Selected predecessor visual checks confirm:
-- early figures establish music / DTW / human-perception machinery;
-- the attack method is centered on fingerprinting, timbre-space narrowing, and dynamic clipping;
-- result pages couple human ratings, qDev, and attack-success behavior;
-- the late paper contains defense discussion but no implemented defense evaluation comparable to the TDSC Section VIII.
+- **p. 1:** title, abstract, and Introduction. No hero figure. The opening is prose-led and frames the gap between mathematical perturbation distance and human perception.
+- **p. 2:** Introduction contributions close; Background and Design Motivation begin. Fig. 1 introduces the multi-track music signal representation.
+- **p. 3:** threat model and the start of Reverse-Engineering Human Perception. Fig. 2 explains DTW-based deviation measurement.
+- **p. 4:** Fig. 3 occupies the top as a four-panel perturbation/feature demonstration; Fig. 4 gives the human-study workflow. This page is the visual bridge from signal perturbation to empirical perception modeling.
+- **p. 5:** Fig. 5 spans the top with the distribution of human ratings across 60 music pairs; dataset generation, participant protocol, ethics, and regression setup dominate the rest.
+- **p. 6:** Tables 1–3 compactly validate the regression model, correlation of qDev with human ratings, and feature sensitivity. Section 4, Perception-Aware Attack Strategies, begins in the lower-right column.
+- **p. 7:** Fig. 6 visualizes audio fingerprint generation; Table 4 compares noise versus instrument-generated notes. The page narrows the feasible attack search space around timbre/fingerprint behavior.
+- **p. 8:** Fig. 7 explains dynamic clipping. The attack formulation closes and the realistic black-box copyright-detector section begins.
+- **p. 9:** Fig. 8 shows the YouTube-threshold/surrogate calibration process. Experimental setup begins on the same page.
+- **p. 10:** Fig. 9 plus Tables 5–7 form a dense perception-quality validation page: human ratings versus qDev, held-out-group prediction, regression comparison, and dynamic-versus-static clipping.
+- **p. 11:** Fig. 10 tests perception without a reference signal; Fig. 11 directly couples attack-success rate with qDev; Table 8 provides exact no-reference human ratings. This is the strongest conference page for the benefit-versus-quality tradeoff.
+- **p. 12:** Tables 9–10 study instrument-count and feature-manipulation effects. Section 6.5 Discussions begins, exposing limitations and future directions rather than hiding them.
+- **p. 13:** Discussion continues into generalizability and vulnerability disclosure; Section 7 discusses defense strategies; Related Work begins. Defense remains conceptual, not an implemented/evaluated mechanism.
+- **p. 14:** Related Work closes; Section 9 Conclusion lands briefly on the human-perception model and perception-aware attack; references begin.
+- **p. 15:** references only.
 
-The 15-page private-corpus render set passed page-count verification.
+## Visual grammar
+
+The CCS visual sequence is:
+
+**signal representation → deviation measurement → perceptual-feature evidence → human-study pipeline → human-rating distribution → fingerprint mechanism → dynamic clipping → black-box surrogate calibration → perceptual-quality validation → no-reference human perception → attack-success/quality tradeoff → parameter/feature sensitivity**
+
+The paper is already empirically rich. Its late Results block is not thin: pp. 10–12 contain multiple figures and tables that validate perception quality, transfer to new participants, attack effectiveness, dynamic clipping, instrument count, and alternative feature manipulations.
+
+That matters for extension analysis. The TDSC article cannot be explained as simply “CCS plus more experiments,” because the conference version already devotes substantial visual and page territory to evaluation.
+
+The previously rendered private-corpus copy independently reported 15/15 pages PASS.
 
 ---
 
 # 23. Conference-to-journal visual delta
 
 The archival extension is visible even before reading every sentence.
+
+The fresh 15-page CCS audit strengthens this conclusion: the predecessor already has a mature visual/evaluation system. Therefore the archival delta is best explained by **new technical objects and a new defense block**, not by raw figure count or a generic increase in evaluation volume.
 
 ## Inherited visual territory
 
@@ -909,16 +932,18 @@ That is closely aligned with the extension logic used in this exemplar.
 - title/authors/venue: verified
 - DOI: verified
 - pages 905–919 / 15 pages: verified
-- private corpus PDF present: verified by corpus inventory
-- private corpus Markdown present: verified by corpus inventory
-- private persistent 15-page render set: PASS
-- full-text structure: cross-checked against public/arXiv and author-hosted copies
-- representative page visuals across method/results/late-paper discussion: inspected
-- exact private-corpus SHA: deferred to future corpus-manifest ingestion because bounded Workspace Shell cannot read the private staging directory from the current task sandbox
+- authoritative public author-hosted PDF: verified
+- arXiv identity `2207.13192`: verified
+- public PDF page count: 15
+- every public-PDF page visually inspected at readable scale: verified, 15/15
+- full-text structure: verified against the public PDF
+- figure/table progression: verified page-by-page
+- page-1 framing: verified
+- method/results/discussion/conclusion visual pacing: verified
+- private Lambda corpus predecessor render: independently reported 15/15 PASS
+- private Mathpix SHA: **not a completion requirement**
+- public PDF SHA-256: **PENDING — raw PDF bytes are not exposed by the current web PDF execution surface**
 
-This deferred verification does not change the scientific/structural findings, but under the project's strict one-exemplar-at-a-time protocol **Exemplar 04 must not be promoted to COMPLETE and Exemplar 05 must not be opened** until:
-- the exact private conference PDF SHA-256 is recorded;
-- the exact private conference Mathpix SHA-256 is recorded;
-- all 15 private conference page PNGs are visually inspected at readable scale.
+The scientific, structural, and visual audit is complete. The sole remaining strict provenance gate is the exact SHA-256 of the authoritative public PDF bytes.
 
-The private corpus already reports a 15/15 render PASS, so no source regeneration is required.
+**Exemplar 05 must not be opened until that byte hash is recorded and Exemplar 04 is promoted to COMPLETE.**
