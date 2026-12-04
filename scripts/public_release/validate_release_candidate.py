@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -51,15 +50,29 @@ def main() -> int:
         if "approved LICENSE is absent" not in gate.stderr:
             raise RuntimeError(f"unexpected publication-gate failure:\n{gate.stderr}")
 
-        # Representation-specific Kaggle template must remain unresolved.
-        kg = subprocess.run(
-            [sys.executable, "dataset_release/kaggle/validate_metadata.py",
-             "dataset_release/kaggle/dataset-metadata.feature-cache.template.json"],
+        template_path = ROOT / "dataset_release/kaggle/dataset-metadata.feature-cache.template.json"
+        template = json.loads(template_path.read_text(encoding="utf-8"))
+
+        # Unresolved publication template must fail closed.
+        kg_unresolved = subprocess.run(
+            [sys.executable, "dataset_release/kaggle/validate_metadata.py", str(template_path)],
             cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
             check=False,
         )
-        if kg.returncode == 0 or "placeholder" not in kg.stderr.lower():
+        if kg_unresolved.returncode == 0 or "placeholder" not in kg_unresolved.stderr.lower():
             raise RuntimeError("Kaggle staging template did not fail closed on unresolved placeholders")
+
+        # A synthetic, non-publishing resolution proves the staged metadata shape
+        # and current CC-BY-4.0 token are accepted by our preflight.
+        resolved = dict(template)
+        resolved["id"] = "staging-user/padataset-dqnguard-feature-cache-16384"
+        resolved["licenses"] = [{"name": "CC-BY-4.0"}]
+        resolved_path = tmp / "dataset-metadata.resolved-synthetic.json"
+        resolved_path.write_text(json.dumps(resolved, indent=2) + "\n", encoding="utf-8")
+        kg_resolved = run(
+            "dataset_release/kaggle/validate_metadata.py",
+            str(resolved_path),
+        )
 
         summary = json.loads(
             (ROOT / "dataset_release/checksums/feature_cache_16384_sizes_summary.json")
@@ -72,8 +85,10 @@ def main() -> int:
         print(validate.stdout.strip())
         print(verify.stdout.strip())
         print(reproduce.stdout.strip())
+        print(kg_resolved.stdout.strip())
         print("PUBLICATION_METADATA_GATE=CLOSED_AS_EXPECTED")
         print("KAGGLE_TEMPLATE_GATE=CLOSED_AS_EXPECTED")
+        print("KAGGLE_SYNTHETIC_METADATA=PASS")
         print("FEATURE_CACHE_SUMMARY=PASS files=360 bytes=78583098208")
         print("PUBLIC_RELEASE_CANDIDATE_VALIDATION=PASS")
     return 0
