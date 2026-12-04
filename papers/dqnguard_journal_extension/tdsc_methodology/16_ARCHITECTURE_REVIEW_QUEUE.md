@@ -17,7 +17,7 @@ Priority:
 
 ## AR-01 — Cyber/EW / CWoS operational framing
 **Priority:** P0  
-**Status:** OPEN — FIRST RECONCILIATION ITEM
+**Status:** RESOLVED — ACCEPTED WITH BOUNDED AMENDMENT
 
 User concern:
 the article must preserve and strengthen the battlefield rationale for DQNGuard, especially the role of rapid RF sensing and open-world inference in cyberspace windows of superiority.
@@ -33,11 +33,12 @@ Key ideas supplied by user:
 Evidence-bound caution:
 do not claim DQNGuard implements the entire autonomous command/reasoning hierarchy, guarantees confidentiality/integrity, or itself creates a CWoS.
 
-Reconciliation tasks:
-1. recover authoritative CWoS definition and operational constraints;
-2. distinguish official CWoS language from project-specific QR-CWoS terminology;
-3. decide exact Introduction / Discussion / Conclusion touchpoints;
-4. decide whether any CWoS context belongs in Fig. 1 or only prose.
+Resolution:
+1. CWoS framing strengthened in Introduction, a compact Section II bridge, Discussion, and Conclusion;
+2. DQNGuard remains an RF sensing/triage layer, not an end-to-end CWoS system;
+3. Fig. 1 uses a light outer **CWoS operational context** frame, an inner evaluated RF sensing/selection frame, and one **downstream cyber/EMS reasoning** consumer;
+4. one compact caption scope sentence is allowed when needed; detailed boundary stays in prose;
+5. full battlefield hierarchy/LLM/vehicle/CWoS-estimation pipeline remains excluded.
 
 ---
 
