@@ -106,6 +106,8 @@ Role:
 
 ## CW-5 — “Better Be Computer or I’m Dumb”: A Large-Scale Evaluation of Humans as Audio Deepfake Detectors
 
+**Status: COMPLETE — durable card: `composition_exemplars/CW05_BETTER_BE_COMPUTER.md`**
+
 Venue:
 ACM CCS 2024.
 
