@@ -16,6 +16,148 @@ preserve the user's high-effort manual critique as a first-class architecture au
 
 This document does **not** merely restate generic heuristics. It records how every substantive directive from the Dec. 2 critique survives, changes, or is superseded after the TDSC technical and writing exemplar syntheses.
 
+
+# 0. Priority / force map
+
+The Dec. 2 critique is **not a flat checklist**. Directives carry different force.
+
+Priority is inferred from:
+- explicit user emphasis in the critique;
+- language such as **“main problem,” “most important conceptual insight,” “must become impossible to miss,” “should not use,”** and **“do not”**;
+- whether the directive protects scientific validity / reader interpretation versus merely preserving a currently successful manuscript surface.
+
+## Tier 1 — LOAD-BEARING / HIGHEST PRIORITY
+
+These control architecture and wording even if satisfying them requires changing previously strong sections.
+
+### T1.1 — Rebuild publication vocabulary / remove experiment-infrastructure leakage
+
+The critique's governing diagnosis is that the manuscript's main defect is **reader-interface contamination from experiment infrastructure**.
+
+This includes:
+- publication-facing terminology;
+- removal of code/project labels;
+- behavior names;
+- metric names;
+- selector names;
+- comparator names;
+- replication language;
+- diagnostic upper-bound language;
+- removal of CSV/JSON/SHA/run-oriented prose.
+
+**This is the highest-priority user directive in the critique.**
+
+A section may be restructured or rewritten if necessary to satisfy this vocabulary/interface requirement.
+
+### T1.2 — Geometry-adaptive scientific framing
+
+The critique explicitly calls confidence-space + feature-space geometry **“the most important conceptual insight from the manual review.”**
+
+This is therefore architecture-level, not cosmetic terminology.
+
+The final manuscript must present:
+- confidence-space geometry;
+- feature-space geometry;
+- their complementary roles;
+- geometry-adaptive selection;
+- intuitive switching direction.
+
+Any old A/B/C presentation that obscures this framing loses.
+
+### T1.3 — No-target-leakage / target-blind information boundary
+
+The critique says this **“must become impossible to miss.”**
+
+This is a validity requirement:
+- define surrogate-open behavior;
+- define available evidence;
+- state true-target unavailability;
+- state when target outcomes become visible;
+- distinguish deployable selection from retrospective evaluation.
+
+If a section arrangement makes this boundary less obvious, change the section arrangement.
+
+### T1.4 — Reader-facing scientific names over project history
+
+Direct bans on PA IDs, p/t shorthand, six-rep, code variables, DQN-IDS-style, meta-oracle language, known-budgeted, and publication-type adjectives are hard constraints.
+
+These are not optional cleanup items.
+
+---
+
+## Tier 2 — STRONG SCIENTIFIC / ARGUMENTATIVE DIRECTIVES
+
+These should normally survive, but their exact surface may change.
+
+- self-contained inherited DQNGuard/data/model exposition;
+- target/surrogate formalization;
+- known-rejection operating interpretation;
+- cross-fitting semantics;
+- four major Results questions / evidence jobs;
+- target-surrogate matrix as central evidence;
+- residual/failure analysis;
+- geometry-complementarity Discussion;
+- VarMax relationship where scientifically useful;
+- exact historical/current comparison discipline;
+- figure/table redundancy elimination;
+- conclusion significance landing.
+
+These are important because they determine what the article proves and how a reviewer can audit it.
+
+---
+
+## Tier 3 — PRESERVATION PREFERENCES / SUCCESSFUL CURRENT SURFACES
+
+These are **not frozen architecture**.
+
+Examples:
+- Introduction and Related Work were judged the strongest parts of that draft;
+- Methodology was judged generally very good;
+- the current conclusion was judged mostly strong;
+- an updated hero/orientation figure was strongly favored.
+
+Interpretation:
+**preserve the successful scientific functions and good prose where they remain useful; do not preserve section boundaries, placement, or wording merely because the old draft was good.**
+
+The new TDSC architecture may:
+- restructure these sections;
+- move material;
+- merge/split subsections;
+- change Related Work placement;
+- replace the hero concept;
+provided the high-value content and Tier-1/Tier-2 directives are better served.
+
+---
+
+## Tier 4 — IMPLEMENTATION / PRODUCTION DETAILS
+
+Important later, but they do not control architecture:
+
+- LaTeX reference macro consistency;
+- float whitespace;
+- exact label placement;
+- exact column width;
+- point annotations;
+- final table formatting;
+- page-by-page render cleanup.
+
+These become binding during component construction and final production.
+
+---
+
+## Conflict rule
+
+When two critique directives conflict:
+
+**Tier 1 > Tier 2 > Tier 3 > Tier 4.**
+
+Example:
+if preserving the old Introduction structure would force awkward Rule B/C language or obscure the target-blind boundary, **change the Introduction structure**.
+
+The critique's section-preservation comments must never be used to block the more strongly emphasized vocabulary, geometry, or information-boundary repairs.
+
+---
+
 Classification:
 - **PRESERVE** — carry directly into the TDSC architecture/rebuild.
 - **STRENGTHEN** — preserve and give more explicit structural authority.
@@ -86,16 +228,22 @@ Later exemplar analysis independently supports:
 
 ### Architecture consequence
 
-**Default architecture keeps Introduction and Related Work in their existing early positions.**
+Preserve the **successful functions** of the existing Introduction and Related Work:
+- operational RF framing;
+- preliminary-action motivation;
+- original DQNGuard → unresolved robustness progression;
+- compact literature logic.
 
-The integrated heuristic file had left Related Work placement open because TDSC exemplars support both early and late placement. The user's manuscript-specific critique breaks that tie:
-the existing compact Related Work was explicitly judged strong.
+Do **not** freeze:
+- their exact section boundaries;
+- Related Work placement;
+- paragraph order;
+- current wording.
 
-Therefore:
-- early Related Work is now the **default architecture choice**;
-- moving it later would require a specific demonstrated improvement, not generic exemplar preference.
+These are Tier-3 preservation preferences. They may be reorganized if doing so improves the higher-priority vocabulary, geometry-adaptive framing, target-blind information boundary, or overall TDSC argument.
 
-The Introduction is a **targeted revision surface**, not a blank-sheet rewrite.
+The correct default is:
+**reuse strong material where it still fits, not preserve the shell.**
 
 ---
 
@@ -123,9 +271,9 @@ Repair:
 
 ### Architecture consequence
 
-The new architecture should **not replace Methodology with an entirely new conceptual organization**.
+Preserve the current Methodology's **scientifically correct formal content** where useful, but do not freeze its current section shell or organization.
 
-It should retain the current formal spine while adding two reader-facing layers:
+The new architecture should ensure two reader-facing layers regardless of where they live:
 
 1. a compact inherited DQNGuard/data/evidence-flow orientation;
 2. a plain-language geometry-adaptive selector overview before detailed formalism.
@@ -800,23 +948,30 @@ The generic integrated TDSC policy intentionally left several choices open.
 
 The user's manuscript-specific critique now resolves or biases several of them.
 
-## Resolved/defaulted by the critique
+## Weighted by the critique
 
-### Introduction
-**Preserve existing high-level structure; targeted revision only.**
+### Highest-priority architecture constraints
+1. **Publication vocabulary / reader interface must be rebuilt.**
+2. **Confidence-space + feature-space geometry must become the scientific framing.**
+3. **Target-blind / no-target-leakage semantics must be impossible to miss.**
+4. **Project/internal labels must not dictate public structure or names.**
 
-### Related Work
-**Keep early by default.**
-It was explicitly judged strong and compact.
-Move only with a concrete demonstrated benefit.
+These may justify restructuring previously strong sections.
 
-### Methodology
-**Preserve formal spine.**
-Add self-contained DQNGuard background + conceptual geometry overview + stronger information boundary.
+### Strong scientific priors
+- preserve the four major Results evidence jobs unless a better architecture demonstrably improves them;
+- retain target-surrogate dependence as central evidence;
+- retain KR/operating-cost interpretation;
+- retain residual-risk analysis;
+- retain self-contained inherited DQNGuard exposition.
 
-### Results questions
-**Four-RQ structure is the strong default.**
-Refine wording, do not casually collapse/reinvent.
+### Preservation preferences, not freezes
+- reuse strong Introduction material;
+- reuse strong Related Work material;
+- reuse correct Methodology formalism;
+- reuse a strong Conclusion landing where possible.
+
+Their exact placement, boundaries, and wording remain open.
 
 ### Target-surrogate matrix
 **Primary main-text visual.**
@@ -852,11 +1007,12 @@ For manuscript-specific composition choices:
 
 1. **frozen scientific evidence / experiment semantics**
 2. **current TDSC requirements**
-3. **explicit user directives in the Dec. 2 manual critique**
-4. **TDSC technical exemplar synthesis**
-5. **composition/writing exemplar synthesis**
-6. **integrated heuristic policy**
-7. existing manuscript/assets as reusable material
+3. **Tier-1 user directives from the Dec. 2 manual critique**
+4. **Tier-2 user directives from the Dec. 2 manual critique**
+5. **TDSC technical exemplar synthesis**
+6. **composition/writing exemplar synthesis**
+7. **Tier-3 preservation preferences from the Dec. 2 critique**
+8. existing manuscript/assets as reusable material
 
 The exemplar corpus informs the user's critique; it does not erase it.
 
