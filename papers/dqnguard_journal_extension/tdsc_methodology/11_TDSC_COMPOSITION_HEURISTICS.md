@@ -483,6 +483,39 @@ A reviewer should not need to reverse-engineer Methods to decode the plot.
 
 ---
 
+
+# 16A. Semantic ownership across prose, figures, and captions
+
+Important lifecycle, scope, and information-boundary semantics belong first in prose.
+
+Use this order:
+
+1. **Prose defines the semantics positively**
+   - what happens;
+   - when;
+   - with what information;
+   - under what scope.
+
+2. **Figure visualizes those semantics**
+   - stages, boundaries, timing, or information flow should be legible from the visual structure.
+
+3. **Caption identifies and reinforces**
+   - describe what the figure encodes;
+   - add interpretive help where useful;
+   - do not make the caption the first place a reviewer learns a central timing/scope rule.
+
+4. **Corrective negation is last resort**
+   - use only when a real plausible misreading remains.
+
+This is the visual/writing counterpart of the anti-strawman policy:
+**define the true system first; do not build exposition around denying an invented alternative.**
+
+For DQNGuard Fig. 1:
+- prose defines pre-deployment surrogate configuration and live RF inference before the figure;
+- the figure visibly separates those phases;
+- the caption describes the workflow and CWoS context;
+- no caption-first disclaimer is required.
+
 # 17. Discussion policy
 
 Discussion must reorganize evidence around meaning.
