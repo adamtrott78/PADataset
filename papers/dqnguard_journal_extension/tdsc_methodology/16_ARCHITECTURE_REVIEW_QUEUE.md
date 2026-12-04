@@ -1,0 +1,337 @@
+# 16 — TDSC Architecture Review Queue
+
+Status: **ACTIVE RECONCILIATION QUEUE — 2026-12-04**
+
+Purpose:
+convert the user's full architecture review into discrete, reviewable amendments against the frozen baseline in `15_TDSC_ARTICLE_ARCHITECTURE_BASELINE.md`.
+
+Rule:
+the frozen architecture changes only when an item below is explicitly reconciled.
+
+Priority:
+- **P0** — can materially change the article's scientific framing or architecture;
+- **P1** — important interpretation / figure / discussion issue;
+- **P2** — useful improvement, optional experiment, or production detail.
+
+---
+
+## AR-01 — Cyber/EW / CWoS operational framing
+**Priority:** P0  
+**Status:** OPEN — FIRST RECONCILIATION ITEM
+
+User concern:
+the article must preserve and strengthen the battlefield rationale for DQNGuard, especially the role of rapid RF sensing and open-world inference in cyberspace windows of superiority.
+
+Key ideas supplied by user:
+- communications/networked sensing are central to battlefield operations;
+- distributed edge sensing can feed higher-level reasoning;
+- edge systems are latency/compute constrained;
+- closed-set unknown misclassification can corrupt downstream reasoning;
+- explicit unknown routing preserves ambiguity and supports later analysis/label-making;
+- this matters because useful cyberspace windows are time-bounded.
+
+Evidence-bound caution:
+do not claim DQNGuard implements the entire autonomous command/reasoning hierarchy, guarantees confidentiality/integrity, or itself creates a CWoS.
+
+Reconciliation tasks:
+1. recover authoritative CWoS definition and operational constraints;
+2. distinguish official CWoS language from project-specific QR-CWoS terminology;
+3. decide exact Introduction / Discussion / Conclusion touchpoints;
+4. decide whether any CWoS context belongs in Fig. 1 or only prose.
+
+---
+
+## AR-02 — Prior MILCOM paper is supplied with TDSC submission
+**Priority:** P0  
+**Status:** VERIFIED / NEEDS ARCHITECTURE CONSEQUENCE
+
+Verified IEEE Computer Society policy:
+- prior related published work must be cited;
+- copies must be supplied as supporting documentation;
+- authors must describe differences from the preliminary/conference version.
+
+Architecture consequence to reconcile:
+- article remains self-contained;
+- extension delta must be reviewer-obvious;
+- use concise prior-work delta in Introduction rather than a study-evolution table;
+- detailed delta belongs in cover letter/submission documentation.
+
+---
+
+## AR-03 — Twelve-page overlength threshold
+**Priority:** P1  
+**Status:** VERIFIED / BASELINE UPDATED
+
+Verified IEEE Computer Society policy:
+- regular Transactions threshold = 12 formatted pages including references;
+- $220 mandatory charge per page or fraction beyond threshold after final editing/layout;
+- submission-page limits may differ.
+
+Working policy:
+draft naturally, tolerate temporary page 13, strategically compress after complete draft.
+
+---
+
+## AR-04 — Why problem formulation precedes Related Work
+**Priority:** P0  
+**Status:** OPEN
+
+User request:
+explain which exemplar papers and heuristics justify Section II before Related Work.
+
+Reconciliation requires:
+- distinguish TDSC convention from DQNGuard-specific epistemic need;
+- cite exemplar patterns and synthesis heuristics;
+- decide whether baseline placement survives review.
+
+---
+
+## AR-05 — Clustering / K-means / multi-domain feature-geometry alternative
+**Priority:** P0/P1  
+**Status:** OPEN — LITERATURE GAP
+
+User concern:
+signal practitioners naturally ask why feature-space clustering alone is not sufficient for anomaly detection / CWoS use.
+
+Potential article value:
+- explain limitations/assumptions of clustering-only OSR;
+- distinguish live anomaly detection from our use of feature geometry for **pre-deployment surrogate selection**;
+- show why confidence-space evidence remains necessary;
+- connect this directly to RQ3 complementarity.
+
+Do not claim:
+- K-means is inherently too energy-intensive;
+- our method is lower-energy;
+unless evidence supports the claim.
+
+Need:
+targeted literature review before changing Related Work or claims.
+
+---
+
+## AR-06 — Known-rejection interpretation vs backbone classification error
+**Priority:** P1  
+**Status:** OPEN — CONCEPTUAL CHECK FIRST
+
+User hypothesis:
+some observed known-side error may be attributable to the closed-set classifier itself, and this might establish a floor separate from OSR rejection.
+
+Need to distinguish:
+- known-class misclassification;
+- known rejection as unknown;
+- 5% known-rejection calibration target;
+- OSR macro-F1.
+
+Do not launch new experiments until checking whether existing frozen artifacts already contain enough data.
+
+Potential outputs:
+- clarification in Discussion without new data;
+- optional error decomposition if data already exist;
+- advisor-gated follow-on measurement if it requires reruns.
+
+---
+
+## AR-07 — What “deployment / information boundary” means
+**Priority:** P1  
+**Status:** OPEN — EXPLANATION / WORDING
+
+Need reader-facing definition:
+- what information exists when the selector is fit/used;
+- what target-unknown information is unavailable;
+- which quantities are evaluation-only;
+- when target outcomes become visible;
+- what candidate-surrogate availability the deployment scenario assumes.
+
+This is a validity boundary, not a claim that the paper implements the whole battlefield deployment system.
+
+---
+
+## AR-08 — Optional lightweight edge-compute / energy evidence
+**Priority:** P2  
+**Status:** DEFERRED / ADVISOR-GATED
+
+Potential value:
+support edge-deployment relevance with latency, compute, memory, or energy evidence.
+
+Risks:
+- new measurement campaign;
+- hardware dependence;
+- four-day initial-draft deadline;
+- may broaden scope away from frozen contribution.
+
+Current recommendation:
+do not block initial draft.
+Record as optional advisor decision after draft review.
+
+A no-new-experiment argument remains available:
+geometry-based surrogate selection occurs before live target deployment; it need not add per-window clustering/search cost to the deployed DQNGuard inference path.
+
+---
+
+## AR-09 — Figure 1 operational framing vs mechanism clarity
+**Priority:** P1  
+**Status:** OPEN FOR FIGURE REVIEW
+
+User agrees:
+surrogate-selector logic deserves its own clear visual and the old all-in-one hero was too sprawling.
+
+Question:
+whether to include CWoS/downstream context in Fig. 1.
+
+Baseline bias:
+keep Fig. 1 focused on evidence origins + selector + target-blind boundary.
+Operational CWoS significance belongs mainly in prose.
+A small downstream-context cue is admissible only if it does not dilute the mechanism.
+
+---
+
+## AR-10 — Figure 3 must prove geometric complementarity
+**Priority:** P0/P1  
+**Status:** ACCEPTED REQUIREMENT
+
+Figure 3 is the visual heart of RQ3.
+
+It must make immediately legible:
+- neither geometry is sufficient across all cases;
+- which cases favor confidence geometry;
+- which favor feature geometry;
+- threshold direction;
+- correct switching;
+- switching failures;
+- why adaptive selection improves surrogate choice.
+
+This requirement is frozen; rendering remains open.
+
+---
+
+## AR-11 — Figure 4 residual failure and error attribution
+**Priority:** P1  
+**Status:** OPEN WITH AR-06 DEPENDENCY
+
+Figure 4 must show exactly:
+- where geometry-adaptive selection fails;
+- by how much;
+- where it succeeds.
+
+If known-class backbone error could otherwise be confused with OSR rejection error, clarify the metric semantics in prose/caption. Add new decomposition only if justified by AR-06.
+
+---
+
+## AR-12 — Minimal figure count / no clutter
+**Priority:** P1  
+**Status:** ACCEPTED
+
+Default main-text inventory remains intentional and sparse.
+Do not add figures until figure review demonstrates a missing reader job.
+
+Removed default artifacts remain removed:
+- study-evolution table;
+- duplicate DQNGuard heatmap;
+- aggregate duplicate of Table I;
+- selector duplicate of Table II;
+- separate gate/per-target/regret figures unless the four primary visuals fail.
+
+---
+
+## AR-13 — Holistic figure-review protocol
+**Priority:** P1  
+**Status:** ACCEPTED / BASELINE CODIFIED
+
+Reviewer starts with zero local figure knowledge and reads sequentially:
+intro prose → figure → caption → figure → continuation/interpretation → optional return to figure.
+
+A figure passes only if the full prose+caption+visual system lets the reviewer explain:
+- encodings;
+- purpose;
+- evidence;
+- RQ answer;
+- limitation.
+
+---
+
+## AR-14 — Contributions ↔ RQs ↔ evidence objects
+**Priority:** P1  
+**Status:** ACCEPTED
+
+Maintain explicit alignment:
+- C1 / RQ1 / Fig. 2 — surrogate dependence;
+- C2+C3 / RQ3 / Fig. 1 + Fig. 3 + Table II — complementary geometry and adaptive selection;
+- RQ2 / Table I — comparative operating context;
+- C4 / RQ4 / Fig. 4 + Table II — operating cost and residual risk.
+
+Do not force one contribution bullet per RQ if that creates artificial symmetry.
+
+---
+
+## AR-15 — Reproducibility / GitHub handling
+**Priority:** P1/P2  
+**Status:** OPEN — SMALL SURFACE PREFERRED
+
+User preference:
+make code/data public but avoid an internal-provenance-heavy section.
+
+Baseline recommendation:
+one concise **Data and Code Availability** statement/paragraph, with repository/data link or formal repository citation.
+No CSV/JSON/SHA/run-ID discussion.
+No reproducibility contribution bullet by default.
+
+Need final placement and IEEE-compatible link/citation form later.
+
+---
+
+## AR-16 — Conclusion must return to CWoS operational significance
+**Priority:** P1  
+**Status:** ACCEPTED SUBJECT TO AR-01
+
+Conclusion should reconnect:
+- target-blind unknown handling;
+- preservation of known evidence;
+- geometry-adaptive robustness;
+to the time-sensitive downstream RF/cyber sensing role established in the Introduction.
+
+Do not claim end-to-end CWoS creation or autonomous command.
+
+---
+
+## AR-17 — Discussion wording
+**Priority:** P2  
+**Status:** ACCEPTED
+
+Avoid awkward repeated-root phrase such as “dependence as a dependability issue.”
+
+Preferred job:
+explain **why surrogate dependence threatens reliable open-world operation**.
+
+Exact wording later.
+
+---
+
+## AR-18 — Deadline / experiment-freeze discipline
+**Priority:** P0 PROCESS  
+**Status:** FROZEN
+
+Initial draft deadline: approximately four days.
+
+Policy:
+- no new experiments before initial draft unless a genuine fatal evidence gap is discovered;
+- optional experiment ideas go to advisor-gated queue;
+- prefer existing frozen evidence and conceptual clarification;
+- after initial draft, present optional additions to advisor with cost/benefit.
+
+---
+
+# Reconciliation order
+
+Recommended order:
+
+1. **AR-01** — CWoS operational framing;
+2. **AR-02** — conference-extension submission context/delta;
+3. **AR-04** — Section II before Related Work rationale;
+4. **AR-05** — clustering/K-means literature gap;
+5. **AR-06 + AR-07** — KR/backbone error and deployment-information boundary;
+6. **AR-08** — optional edge-compute experiment decision;
+7. **AR-09–AR-13** — figure system during figure review;
+8. **AR-15** — data/code availability;
+9. page-budget check after first complete draft.
+
+This ordering protects the frozen architecture from being rewritten wholesale while still allowing evidence-backed amendments.
