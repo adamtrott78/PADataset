@@ -1,0 +1,206 @@
+# 15 — Frozen TDSC Article Architecture Baseline
+
+Status: **FROZEN ARCHITECTURE BASELINE — USER REVIEWED 2026-12-04**
+
+This file freezes the article's structural bones after the first full user architecture review.
+
+It is deliberately **not immutable**. Changes are permitted only through explicit reconciliation items recorded in `16_ARCHITECTURE_REVIEW_QUEUE.md`. Stream-of-consciousness ideas, new experiments, or legacy manuscript structure do not silently override this baseline.
+
+## Governing scientific spine
+
+**surrogate dependence**
+→ **target-blind surrogate-selection problem**
+→ **confidence-space geometry + feature-space geometry**
+→ **geometry-adaptive surrogate selection**
+→ **replicated operating evidence**
+→ **residual risk and deployment meaning**
+
+The article remains self-contained even though the original MILCOM DQNGuard paper will be supplied as prior-work documentation during IEEE Computer Society submission.
+
+## Section architecture
+
+### I. Introduction
+
+Jobs:
+- establish the cyber/EW operational importance of RF preliminary-action sensing;
+- connect the problem to cyberspace windows of superiority without claiming that DQNGuard is the entire CWoS system;
+- explain why closed-set misclassification of novel RF behavior is dangerous to downstream reasoning;
+- identify the original DQNGuard contribution and unresolved surrogate dependence;
+- introduce target-blind surrogate selection;
+- preview confidence-space and feature-space geometry as complementary novelty views;
+- state contributions and RQs.
+
+The exact operational framing is OPEN for reconciliation item AR-01.
+
+### II. Background and Surrogate-Selection Problem
+
+Jobs:
+- make inherited DQNGuard/data/model context self-contained;
+- define target unknown, surrogate behavior, candidate surrogate, known behavior/class;
+- explain the OTA/eight-channel evidence path at the level needed for the new method;
+- define the fixed-surrogate dependency;
+- define the target-blind information boundary before solution details.
+
+This section remains distinct from Related Work.
+
+### III. Related Work
+
+Jobs:
+- position OSR/calibration;
+- VarMax;
+- learned decision heads / RF-adapted DQN-IDS;
+- RF open-set sensing;
+- original DQNGuard;
+- any clustering/feature-geometry lineage that proves necessary after AR-05 reconciliation.
+
+Placement after the problem formulation is the baseline, subject to AR-04 review.
+
+### IV. Target-Blind Geometry-Adaptive Surrogate Selection
+
+Conceptual order:
+
+candidate-surrogate selection problem
+
+→ **confidence-space geometry**
+→ confidence-geometry shift score
+→ confidence-geometry selector
+
+→ **feature-space geometry**
+→ feature-geometry separation margin
+→ feature-geometry selector
+
+→ confidence-space nomination margin
+→ **geometry-adaptive surrogate selector**
+→ cross-target / leave-one-target-out fitting
+
+The two geometries are the scientific concepts. Scores and selectors operationalize them.
+
+### V. Experimental Design
+
+Jobs:
+- five behaviors;
+- 20 ordered target–surrogate directions;
+- six replications and exact partition/training-seed semantics;
+- target isolation;
+- DQNGuard, RF-adapted DQN-IDS, VarMax;
+- surrogate-recall baseline;
+- ideal geometry selector and ideal all-surrogate selector as retrospective non-deployable diagnostics;
+- Unknown F1, Known rejection, OSR macro-F1;
+- statistical reporting.
+
+No study-evolution table in main text.
+
+### VI. Results
+
+Four evidence-driven RQs:
+
+**RQ1 — Surrogate dependence**
+How strongly and consistently does surrogate choice affect DQNGuard across target behaviors and robustness replications?
+
+**RQ2 — Operating robustness**
+How do DQNGuard, RF-adapted DQN-IDS, and VarMax behave across the complete robustness study when Unknown F1 is interpreted together with Known rejection and OSR macro-F1?
+
+**RQ3 — Target-blind geometry-adaptive selection**
+Can complementary confidence-space and feature-space geometry support surrogate selection without observing the target unknown, and how much does geometry-adaptive selection improve over either geometry alone?
+
+**RQ4 — Residual risk**
+Where does geometry-adaptive selection still fail, and what do those failures reveal about residual surrogate risk and deployment/generalization limits?
+
+RQ3 is the center of gravity of the article.
+
+### VII. Discussion
+
+Required jobs:
+- interpret structured surrogate dependence as an operational reliability/dependability concern without repetitive wording;
+- explain why confidence-space and feature-space geometry complement one another;
+- interpret Known rejection as a co-equal operating cost;
+- explain target-blind deployment/information constraints;
+- interpret residual failures/regret;
+- bound candidate-surrogate availability and generalization;
+- clearly localized limitations;
+- concise data/code availability statement if retained.
+
+The exact handling of backbone-only known-class error is OPEN under AR-06.
+
+### VIII. Conclusion
+
+Jobs:
+- restate the operational problem;
+- restate target-blind geometry-adaptive response;
+- couple Unknown F1 gains with Known rejection;
+- reiterate the wider cyber/EW/CWoS significance at the evidence-supported level;
+- state residual boundary succinctly;
+- end on dependable open-world RF sensing significance, not a future-work list.
+
+## Frozen initial main-text evidence inventory
+
+### Figure 1 — mechanism / information boundary
+Two conceptual jobs:
+- Panel A: OTA/multi-domain backbone evidence origins;
+- Panel B: four candidate surrogates → two geometries → two nominations → adaptive choice → selected surrogate / DQNGuard calibration, with target unknown outside the selection boundary.
+
+Whether this becomes one or two figures is deferred to figure review.
+
+### Figure 2 — replicated target–surrogate matrix
+Primary RQ1 evidence proving structured surrogate dependence.
+
+### Table I — method operating comparison
+Exact U-F1 / KR / OSR macro-F1 for DQNGuard, RF-adapted DQN-IDS, and VarMax.
+
+### Table II — surrogate-selection comparison
+Exact results for random selection, surrogate-recall baseline, confidence-geometry selector, feature-geometry selector, geometry-adaptive selector, and retrospective ideal diagnostics. Conventional readable layout required.
+
+### Figure 3 — geometry-adaptive regime map
+Primary RQ3 mechanism/evidence figure. Must make expert disagreement, threshold direction, correct switching, incorrect switching, and need for adaptation immediately legible.
+
+### Figure 4 — residual-risk matrix
+Primary RQ4 evidence. Must localize where the adaptive policy fails and by how much.
+
+## Removed from default main text
+
+- study-evolution table;
+- duplicate DQNGuard panel in cross-method heatmaps;
+- aggregate performance figure duplicating Table I;
+- selector progression figure duplicating Table II;
+- separate per-target gate artifact unless Figure 3 cannot do its job;
+- separate regret/rank figure unless Figure 4 + Table II cannot communicate the tail.
+
+Additional figures are admitted only after holistic figure review demonstrates a missing reader job.
+
+## Contribution architecture
+
+1. replicated characterization of surrogate dependence;
+2. complementary target-blind confidence-space and feature-space geometry;
+3. geometry-adaptive surrogate selection with leakage-safe cross-target fitting;
+4. operating-cost and residual-risk evaluation.
+
+Reproducibility is not a co-equal scientific contribution by default.
+
+## Figure-review protocol
+
+Every retained figure will be audited as a sequential reviewer experience:
+
+1. reviewer reaches the prose introducing the figure with only prior-paper context already supplied by the article;
+2. reviewer reads the introduction to the figure;
+3. reviewer inspects the figure;
+4. reviewer reads the caption;
+5. reviewer re-inspects the figure;
+6. reviewer returns to the prose and reads through the interpretation;
+7. reviewer should now be able to state:
+   - what question the figure answers;
+   - how its encodings work;
+   - what evidence it provides;
+   - how it answers the corresponding RQ;
+   - what limitation/exception remains.
+
+If not, repair the prose/figure/caption system before adding another figure.
+
+## Page policy
+
+The current IEEE Computer Society Transactions regular-paper overlength threshold is 12 formatted pages including references; pages or fractions beyond that threshold incur mandatory overlength charges.
+
+Working drafting policy:
+- allow the first complete draft to breathe, including temporary spill to page 13;
+- compress only after the full scientific story exists;
+- target a final paper near 12 formatted pages;
+- cut duplicated evidence before cutting definitions, information-boundary explanation, RQ setup, figure interpretation, or limitations.
