@@ -61,6 +61,7 @@ Current preserved recomposed manuscript remains a comparison baseline, not a dis
 - `09_COMPOSITION_WRITING_HEURISTICS.md` — frozen synthesis of the five complete composition/writing exemplar cards
 - `10_PRIOR_HEURISTICS_CLASSIFICATION.md` — final KEEP / ADAPT / RETIRE / TDSC-OVERRIDDEN classification of the prior methodology
 - `11_TDSC_COMPOSITION_HEURISTICS.md` — integrated pre-architecture TDSC composition policy
+- `12_USER_REVIEW_CROSSWALK.md` — directive-by-directive crosswalk of the Dec. 2 manual critique into the architecture policy
 
 These are methodology inputs only. They do not authorize manuscript rewriting yet.
 
