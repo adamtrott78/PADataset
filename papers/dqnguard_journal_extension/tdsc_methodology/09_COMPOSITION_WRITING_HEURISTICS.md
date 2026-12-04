@@ -430,6 +430,40 @@ Across all five cards:
 
 ---
 
+
+## CW-S25 — Define semantics affirmatively before corrective negation
+
+Strong papers establish the operative facts first:
+- what the system does;
+- when each stage occurs;
+- what information is available;
+- what outputs leave the system;
+- what larger operational role the system serves.
+
+Only after those semantics are clear should prose reject a plausible competing interpretation.
+
+Exemplar pattern:
+- **RearView** states threat/design conditions before the mechanism, so later architecture prose does not need defensive caveats.
+- **Perception-Aware** localizes attacker knowledge and unavailable information before method details.
+- **vCNN** explains the service relation in prose and uses figures/captions to reinforce that relation rather than introduce it for the first time.
+- **Alert Alchemy** uses an operational pipeline to show upstream/downstream position while the prose supplies the interpretation.
+- **KARMA** explains operational usability and unevaluated interface scope in prose instead of overloading the framework caption.
+
+**Rule:**
+prefer:
+**positive semantic definition → visual reinforcement → targeted clarification if still necessary**
+
+over:
+**ambiguous description → caption disclaimer → “this is not X” repair**.
+
+This rule generalizes the anti-strawman policy:
+- do not manufacture a false interpretation merely to negate it;
+- do not lead with what the system does *not* do when the reader can be told directly what it *does*;
+- use negation only when a real, plausible misunderstanding remains after positive definition.
+
+**DQNGuard implication:**
+pre-deployment surrogate selection, live RF inference, target-blind information access, CWoS operational context, and downstream cyber/EMS reasoning should be defined affirmatively in prose before Fig. 1. The figure visualizes those already-defined semantics; the caption remains concise and descriptive.
+
 # 4. Role-specific craft patterns
 
 ## 4.1 vCNN — dense technical exposition
