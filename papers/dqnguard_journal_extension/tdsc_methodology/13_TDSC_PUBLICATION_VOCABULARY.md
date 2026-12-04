@@ -177,7 +177,7 @@ Do not rely on “quarantine” alone to explain the information boundary.
 
 ---
 
-# 5. Confidence-space evidence
+# 5. Confidence-space geometry
 
 The current implementation combines:
 - top-1 confidence decrease;
@@ -185,8 +185,16 @@ The current implementation combines:
 - predictive entropy increase;
 standardized across candidate surrogates.
 
-## **confidence-space shift score**
-**Status: RECOMMENDED — central article terminology**
+## **confidence-space geometry**
+**Status: FROZEN — central scientific paradigm**
+
+Meaning:
+the classifier-output view of candidate-surrogate novelty: how surrogate evidence changes top-class confidence, confidence separation, and predictive uncertainty relative to known-like behavior.
+
+This is the primary conceptual name. The scalar below is one measurement of this geometry.
+
+### **confidence-geometry shift score**
+**Status: RECOMMENDED supporting term**
 
 Definition:
 a standardized composite score measuring how strongly one candidate surrogate shifts the classifier's confidence structure away from known-like behavior.
@@ -204,8 +212,8 @@ Retire from publication:
 
 ---
 
-## **confidence-space selector**
-**Status: RECOMMENDED — central article terminology**
+### **confidence-geometry selector**
+**Status: RECOMMENDED supporting term**
 
 Definition:
 selects the candidate surrogate with the largest confidence-space shift score.
@@ -220,12 +228,20 @@ the phrase directly names the evidence domain and the decision role.
 
 ---
 
-# 6. Feature-space evidence
+# 6. Feature-space geometry
 
 The current feature-space evidence is based on the median centroid margin of surrogate calibration samples relative to known-class embedding geometry.
 
-## **feature-space separation margin**
-**Status: RECOMMENDED — central article terminology**
+## **feature-space geometry**
+**Status: FROZEN — central scientific paradigm**
+
+Meaning:
+the learned-representation view of candidate-surrogate novelty: how surrogate evidence separates from the known embedding structure.
+
+This is the primary conceptual name. The margin below is one measurement of this geometry.
+
+### **feature-geometry separation margin**
+**Status: RECOMMENDED supporting term**
 
 Definition:
 the median centroid-based margin describing how strongly a candidate surrogate separates from the known embedding geometry.
@@ -246,8 +262,8 @@ Retire from publication:
 
 ---
 
-## **feature-space selector**
-**Status: RECOMMENDED — central article terminology**
+### **feature-geometry selector**
+**Status: RECOMMENDED supporting term**
 
 Definition:
 selects the candidate surrogate with the largest feature-space separation margin.
@@ -627,21 +643,25 @@ Most vocabulary can be frozen without ambiguity.
 
 The remaining high-value choices are:
 
-## Decision A — geometry score family
+## Decision A — geometry paradigm
 
-Recommended:
-- **confidence-space shift score**
-- **confidence-space selector**
-- **feature-space separation margin**
-- **feature-space selector**
-- **confidence-space nomination margin**
-- **geometry-adaptive surrogate selector**
+**RESOLVED by user clarification.**
 
-Alternative:
-retain “confidence-geometry / feature-geometry” in some names.
+Primary article concepts:
+- **confidence-space geometry**
+- **feature-space geometry**
+- **geometry-adaptive surrogate selection**
 
-Recommendation:
-prefer the **space-based** names because they match the conceptual distinction the user emphasized and are easier for a new reader to infer.
+These are the central scientific paradigm and should recur in the Introduction, Methodology, figures, Results, Discussion, and Conclusion.
+
+Supporting scalar/selector names may use concise forms such as:
+- confidence-geometry shift score;
+- confidence-geometry selector;
+- feature-geometry separation margin;
+- feature-geometry selector;
+- confidence-geometry nomination margin.
+
+The supporting names must remain subordinate to the two geometry concepts rather than becoming a new project taxonomy.
 
 ---
 
