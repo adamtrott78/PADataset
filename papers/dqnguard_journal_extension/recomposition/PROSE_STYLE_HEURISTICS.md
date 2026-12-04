@@ -6,7 +6,7 @@ Remove stylistic artifacts that increase reviewer effort or make technically cor
 
 ---
 
-# 1. Ban default contrast templates
+# 1. Use contrast only when there is a real competing interpretation
 
 Do not habitually write:
 - “not X, but Y”
@@ -15,9 +15,11 @@ Do not habitually write:
 - “does not X; instead Y”
 - “the problem is not only X, but Y”
 
-Use contrast only when the reader has a real competing interpretation that must be rejected.
+Use contrast when the reader could reasonably hold a competing interpretation and rejecting it adds scientific precision.
 
-Default: state the positive claim directly.
+Do **not** manufacture a weak or obviously false X merely to create a “not X, but Y” construction. In particular, never write that a method/result “is not” something that it plainly **is** just to make the preferred framing sound more dramatic.
+
+Default: state the positive claim directly. If X is also true, write the relationship honestly (for example, that the study both expands robustness evidence and introduces a new geometry-adaptive selection method) instead of denying X.
 
 Bad:
 > The experimental design is constructed to test robustness rather than merely increase sample count.
