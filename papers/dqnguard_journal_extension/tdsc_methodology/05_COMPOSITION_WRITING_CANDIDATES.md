@@ -12,6 +12,8 @@ Awards below are used as external quality signals only. Each paper must still ea
 
 ## CW-1 — vCNN: Verifiable Convolutional Neural Network Based on zk-SNARKs
 
+**Status: COMPLETE — durable card: `composition_exemplars/CW01_VCNN.md`**
+
 Venue:
 IEEE Transactions on Dependable and Secure Computing, 2024.
 
