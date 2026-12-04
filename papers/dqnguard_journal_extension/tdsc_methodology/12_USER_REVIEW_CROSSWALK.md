@@ -19,6 +19,32 @@ This document does **not** merely restate generic heuristics. It records how eve
 
 # 0. Priority / force map
 
+## Central article contribution clarification
+
+The user has clarified that the **vocabulary repair and the B/C paradigm shift are not secondary editorial cleanup**. They are tightly coupled to the article's main scientific contribution over the original DQNGuard study.
+
+The publication must recast the former Rule B / Rule C machinery as two complementary scientific views of novelty:
+
+- **confidence-space geometry** — novelty evidence expressed in the classifier-output/confidence structure;
+- **feature-space geometry** — novelty evidence expressed in the learned embedding/feature structure.
+
+The article's main new methodological contribution is then the **geometry-adaptive surrogate-selection paradigm** that decides which geometric view to trust without observing the true unknown target.
+
+This framing should be prominent in:
+- the article problem statement;
+- contribution bullets;
+- method overview;
+- public selector terminology;
+- primary mechanism visual(s);
+- Results interpretation;
+- Discussion/significance;
+- Conclusion.
+
+Therefore, old A/B/C project naming is not merely stylistically undesirable; it actively obscures the scientific novelty and should not organize the paper.
+
+The original DQNGuard contribution remains the inherited open-world RF detection foundation. The present article's central extension is the shift from a fixed-surrogate assumption to **target-blind, geometry-adaptive surrogate selection using complementary confidence-space and feature-space evidence**.
+
+
 The Dec. 2 critique is **not a flat checklist**. Directives carry different force.
 
 Priority is inferred from:
