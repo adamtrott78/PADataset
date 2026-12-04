@@ -1,8 +1,8 @@
 # 02 — Candidate TDSC Exemplar Shortlist
 
-Status: **candidate set, not yet frozen**
+Status: **TECHNICAL CORE FROZEN — six complete exemplars cover roles A–F**
 
-The final core set will be chosen after access/full-text verification.
+The six-paper technical core has passed full-source and page-by-page visual verification. Supplemental candidates remain available only if later synthesis exposes a named uncovered composition gap.
 
 ---
 
@@ -170,19 +170,19 @@ E or F if KARMA/RearView proves less useful compositionally.
 
 ---
 
-# Initial proposed six-paper core
+# Frozen six-paper technical core
 
-Subject to full-text access and first-pass verification:
+1. **Perception-Aware Attack...** — Role A conference-extension model
+2. **CARD** — Role B robustness/transfer model
+3. **IS-WARS** — Role C RF/wireless security model
+4. **Toward Secure Live Enclave Introspection / SMILE lineage** — Role D system-security mechanism + extension model
+5. **RearView** — Role E modern intrusion/anomaly-detection model
+6. **KARMA** — Role F compact/page-efficient TDSC model
 
-1. **Perception-Aware Attack...** — extension model
-2. **CARD** — robustness/transfer model
-3. **IS-WARS** — RF/wireless security model
-4. **Toward Secure Live Enclave Introspection** — system-security mechanism model
-5. **RearView** — modern intrusion-detection/evaluation model
-6. **KARMA** — compact TDSC model
+All six have complete durable exemplar cards with exact-source provenance and page-by-page visual audits.
 
-Supplemental:
+Supplemental only:
 - Air-Gap Electromagnetic Covert Channel
 - Anomaly Detection in Event-Triggered Traffic Time Series...
 
-The first six are not frozen until we verify that complete source access is sufficient and that their heuristic roles are non-redundant.
+**Stop rule is active:** do not analyze another technical exemplar unless the completed synthesis in `08_TDSC_TECHNICAL_HEURISTICS.md` or later methodology work identifies a concrete uncovered gap.
