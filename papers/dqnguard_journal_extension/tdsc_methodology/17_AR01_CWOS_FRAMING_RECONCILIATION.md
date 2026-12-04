@@ -176,8 +176,22 @@ Use nested visual scope rather than another process node:
    - visually subordinate: light fill or thin/dashed boundary.
 
 2. **Inner evaluated-system frame**
-   - label: **RF preliminary-action sensing and target-blind surrogate selection**
-   - contains the evaluated path from OTA RF preliminary-action sensing through backbone evidence, the two geometry views, adaptive surrogate selection, and DQNGuard known/unknown routing.
+   - label: **RF preliminary-action sensing and open-world decision configuration**
+   - contains two explicitly separated phases:
+
+   **Pre-deployment configuration**
+   - trained backbone / candidate-surrogate evidence;
+   - confidence-space geometry + feature-space geometry;
+   - geometry-adaptive surrogate selection;
+   - selected surrogate;
+   - DQNGuard calibration/configuration.
+
+   **Live RF inference**
+   - OTA RF window;
+   - configured backbone + DQNGuard decision path;
+   - known PA evidence or unknown behavior candidate.
+
+   The geometry-adaptive selector is not part of the per-window live inference path.
 
 3. **Downstream consumer**
    - one terminal box outside the inner evaluated-system frame but inside the outer operational-context frame:
@@ -185,7 +199,7 @@ Use nested visual scope rather than another process node:
    - receives known PA evidence / unknown behavior candidates.
 
 This is the operational sandwich:
-**CWoS context → evaluated RF sensing/selection mechanism → downstream cyber/EMS reasoning**.
+**CWoS context → pre-deployment configuration + live RF sensing → downstream cyber/EMS reasoning**.
 
 The context frame must not look like a computational stage. A large ordinary process box labeled “CWoS” would incorrectly imply that DQNGuard directly computes or estimates a CWoS.
 
@@ -200,7 +214,10 @@ Do not write a long defensive disclaimer.
 Use one compact scope sentence if the rendered figure could otherwise imply that downstream reasoning is evaluated.
 
 Preferred semantic form:
-> Downstream cyber/EMS reasoning is included only to locate the evaluated RF sensing and surrogate-selection mechanism within the wider CWoS operational context.
+> The wider CWoS context frames the operational role of the evaluated RF sensing system, whose known and unknown outputs feed downstream cyber/EMS reasoning.
+
+Timing sentence when needed:
+> Surrogate selection and DQNGuard calibration occur before deployment; live RF inference uses the resulting configured decision path.
 
 The detailed claim boundary belongs in the surrounding Section II prose and later Discussion, not repeatedly in the caption.
 
@@ -242,3 +259,24 @@ The final treatment follows the analyzed exemplars rather than a generic diagram
 - **Invisible Finger:** distinguishes experimental instrumentation from actual attacker access through the threat-model/prose boundary rather than silently letting evaluation apparatus imply deployable capability.
 
 Synthesis: use visual hierarchy to distinguish context from mechanism, one compact caption clause where misinterpretation is plausible, and full scope explanation in prose.
+
+
+## 12. Final timing clarification
+
+The figure and manuscript must never imply that geometry-adaptive surrogate selection is executed for every live RF window.
+
+Frozen interpretation:
+- backbone training occurs first;
+- candidate-surrogate evidence is evaluated during pre-deployment configuration;
+- the geometry-adaptive selector chooses which surrogate configuration to use;
+- DQNGuard is calibrated/configured using that choice;
+- deployment then runs the already configured RF inference path.
+
+This distinction matters for operational interpretation:
+the article currently makes **no measured claim** about the computational or energy cost of surrogate selection, but that cost is not automatically a per-window battlefield inference cost because the selection step is pre-deployment.
+
+Any future runtime/energy analysis should separately measure:
+1. pre-deployment selector/configuration cost;
+2. live per-window inference cost.
+
+AR-01 is now fully closed at the architecture level.
