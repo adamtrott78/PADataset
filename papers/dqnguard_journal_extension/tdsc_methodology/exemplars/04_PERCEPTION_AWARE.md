@@ -2,7 +2,7 @@
 
 ## Status
 
-**COMPLETE — TECHNICAL, EXTENSION, WRITING, AND PAGE-BY-PAGE JOURNAL VISUAL AUDIT COMPLETE**
+**ANALYSIS COMPLETE; FINAL SOURCE/CONFERENCE VISUAL VERIFICATION PENDING**
 
 Primary role:
 **A — conference-to-TDSC extension**
@@ -916,4 +916,9 @@ That is closely aligned with the extension logic used in this exemplar.
 - representative page visuals across method/results/late-paper discussion: inspected
 - exact private-corpus SHA: deferred to future corpus-manifest ingestion because bounded Workspace Shell cannot read the private staging directory from the current task sandbox
 
-This deferred hash does not change the scientific/structural exemplar findings. It should be backfilled when the publication-general private corpus repository is created.
+This deferred verification does not change the scientific/structural findings, but under the project's strict one-exemplar-at-a-time protocol **Exemplar 04 must not be promoted to COMPLETE and Exemplar 05 must not be opened** until:
+- the exact private conference PDF SHA-256 is recorded;
+- the exact private conference Mathpix SHA-256 is recorded;
+- all 15 private conference page PNGs are visually inspected at readable scale.
+
+The private corpus already reports a 15/15 render PASS, so no source regeneration is required.
