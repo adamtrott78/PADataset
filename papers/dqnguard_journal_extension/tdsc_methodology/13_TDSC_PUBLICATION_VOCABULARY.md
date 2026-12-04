@@ -1,0 +1,664 @@
+# 13 — TDSC Publication Vocabulary Freeze Candidate
+
+Status: **USER-REVIEW GATE — VOCABULARY PRECEDES ARCHITECTURE**
+
+Authority:
+- Dec. 2 manual critique, weighted by `12_USER_REVIEW_CROSSWALK.md`;
+- exact replication semantics;
+- current verified Methodology / Experimental Design semantics;
+- TDSC technical and composition exemplar syntheses.
+
+Purpose:
+freeze the **reader-facing scientific vocabulary** before article architecture, figures, or prose are rebuilt.
+
+This document distinguishes:
+- **FROZEN** — semantics and wording are sufficiently clear to use now;
+- **RECOMMENDED** — preferred wording, pending user approval;
+- **RETIRED** — must not shape the publication;
+- **INTERNAL ONLY** — may remain in code/provenance but not reader-facing prose.
+
+The controlling rule is:
+
+> one scientific concept → one stable public name.
+
+---
+
+# 1. Highest-priority vocabulary doctrine
+
+The publication must sound like a scientific article, not an experiment-control system.
+
+Reader-facing language should describe:
+
+- the RF behavior;
+- the open-set role;
+- the geometric evidence;
+- the selector decision;
+- the operating cost;
+- the residual risk.
+
+It should not expose:
+
+- internal IDs;
+- rule letters inherited from experiment history;
+- run/seed shorthand;
+- code variables;
+- JSON/CSV/provenance vocabulary;
+- venue-history adjectives.
+
+Vocabulary is allowed to reshape the architecture.
+Architecture is **not** allowed to force old vocabulary back into the paper.
+
+---
+
+# 2. Preliminary-action names
+
+| Internal | Public term | Status |
+|---|---|---|
+| PA1 | **Scan** | FROZEN |
+| PA2 | **Burst** | FROZEN |
+| PA3 | **Sustain** | FROZEN |
+| PA4 | **Hop** | FROZEN |
+| PA8 | **Replay** | FROZEN |
+
+Rules:
+- no mixed forms such as “Burst/PA2” or “Hop/PA4” in main text;
+- numeric IDs may appear only in a reproducibility dictionary if ever necessary.
+
+---
+
+# 3. Open-set roles
+
+## **target unknown**
+**Status: FROZEN**
+
+Definition:
+the behavior withheld as the true unseen class for evaluation.
+
+Required property:
+its samples, labels, and held-out performance outcomes are unavailable to surrogate selection.
+
+Do not alternate routinely with:
+- target-open;
+- true target;
+- held-out target class;
+unless grammar requires a one-off descriptive phrase.
+
+---
+
+## **surrogate behavior**
+**Status: FROZEN**
+
+Definition:
+a non-target behavior used as proxy open-set evidence for DQNGuard.
+
+First definition may say:
+“surrogate behavior (proxy open-set behavior).”
+
+After definition, use **surrogate behavior**.
+
+Avoid:
+- surrogate-open class as the default noun;
+- proxy class;
+- calibration-open class.
+
+---
+
+## **candidate surrogate**
+**Status: FROZEN**
+
+Definition:
+one of the four non-target behaviors eligible to serve as the surrogate for a fixed target unknown.
+
+Use when discussing selection among alternatives.
+
+---
+
+## **known behaviors / known classes**
+**Status: FROZEN**
+
+Use:
+- **known behaviors** in conceptual prose;
+- **known classes** where classifier taxonomy is specifically intended.
+
+Do not treat the two as stylistic synonyms inside the same sentence.
+
+---
+
+# 4. Information-boundary vocabulary
+
+## **target-blind surrogate selection**
+**Status: FROZEN**
+
+Meaning:
+surrogate selection performed without access to samples, labels, or outcomes from the target unknown.
+
+This is the preferred scientific phrase for the new selection problem.
+
+Avoid:
+- target-open firewall;
+- blind target selection;
+- target-free, unless a later sentence needs a descriptive synonym.
+
+---
+
+## **target quarantine**
+**Status: RECOMMENDED**
+
+Meaning:
+the procedural exclusion of the target unknown from training, selection, and threshold fitting until evaluation.
+
+Use sparingly as a compact noun after the full target-blind condition has been defined.
+
+Do not rely on “quarantine” alone to explain the information boundary.
+
+---
+
+# 5. Confidence-space evidence
+
+The current implementation combines:
+- top-1 confidence decrease;
+- top-two confidence-gap decrease;
+- predictive entropy increase;
+standardized across candidate surrogates.
+
+## **confidence-space shift score**
+**Status: RECOMMENDED**
+
+Definition:
+a standardized composite score measuring how strongly one candidate surrogate shifts the classifier's confidence structure away from known-like behavior.
+
+Why this name:
+- “confidence-space” matches the user's preferred conceptual framing;
+- “shift” describes what the score measures;
+- avoids the vague phrase “confidence geometry score”;
+- avoids code identity.
+
+Retire from publication:
+- Rule B;
+- `confidence_geometry_score`;
+- confidence-geometry shift score, if the user prefers the clearer “confidence-space” form.
+
+---
+
+## **confidence-space selector**
+**Status: RECOMMENDED**
+
+Definition:
+selects the candidate surrogate with the largest confidence-space shift score.
+
+This is preferred over:
+- confidence-geometry selector;
+- Rule B;
+- confidence selector.
+
+Reason:
+the phrase directly names the evidence domain and the decision role.
+
+---
+
+# 6. Feature-space evidence
+
+The current feature-space evidence is based on the median centroid margin of surrogate calibration samples relative to known-class embedding geometry.
+
+## **feature-space separation margin**
+**Status: RECOMMENDED**
+
+Definition:
+the median centroid-based margin describing how strongly a candidate surrogate separates from the known embedding geometry.
+
+Why this name:
+- “feature-space” matches the conceptual framing;
+- “separation” explains the meaning;
+- “margin” preserves the actual statistic.
+
+Alternative if brevity is preferred:
+**feature-space margin**.
+
+Retire from publication:
+- Rule C;
+- `sur_centroid_margin_median`;
+- centroid selector;
+- feature-geometry margin, if a plainer term is preferred.
+
+---
+
+## **feature-space selector**
+**Status: RECOMMENDED**
+
+Definition:
+selects the candidate surrogate with the largest feature-space separation margin.
+
+Preferred over:
+- feature-geometry selector;
+- Rule C.
+
+---
+
+# 7. Adaptive selector vocabulary
+
+The selector compares the top two **confidence-space shift scores**.
+
+## **confidence-space nomination margin**
+**Status: RECOMMENDED**
+
+Definition:
+difference between the largest and second-largest confidence-space shift scores among the four candidate surrogates.
+
+Why this name:
+- “nomination margin” makes clear that the quantity measures how decisively the confidence-space selector favors its top candidate;
+- avoids confusion with classifier class-confidence margin;
+- avoids the opaque B-margin label.
+
+Retire:
+- B-margin;
+- Rule-B margin;
+- confidence-geometry margin;
+- `Frozen_BC_margin_gate_v1`.
+
+---
+
+## **geometry-adaptive surrogate selector**
+**Status: RECOMMENDED / HIGH PRIORITY**
+
+Definition:
+uses the confidence-space nomination margin to choose between:
+- the confidence-space selector;
+- the feature-space selector.
+
+Frozen evaluated direction:
+- below the fitted threshold → confidence-space nomination;
+- at or above the fitted threshold → feature-space nomination.
+
+This is the preferred name for the main new selector.
+
+Possible shortened form after first definition:
+**geometry-adaptive selector**.
+
+Do not introduce an acronym unless repeated use proves genuinely cumbersome.
+
+---
+
+# 8. Baseline formerly called Rule A
+
+Exact behavior:
+for each candidate surrogate, measure the fraction of its calibration samples rejected as unknown at the known-calibrated threshold; select the candidate with the highest recall.
+
+## **surrogate-recall baseline**
+**Status: RECOMMENDED**
+
+Why:
+- describes the actual measured quantity;
+- makes clear this is a baseline;
+- avoids letting “Rule A” control the method taxonomy.
+
+Do not give this baseline equal conceptual status with the two geometry experts unless the final evidence architecture requires it.
+
+Retire:
+- Rule A as the publication-facing name;
+- calibration-open recall rule.
+
+---
+
+# 9. Known-rejection terminology
+
+## **known-rejection budget**
+**Status: FROZEN**
+
+Meaning:
+the calibration target controlling rejection of known samples.
+
+Preferred prose:
+“a 5% known-rejection budget.”
+
+---
+
+## **known rejection**
+**Short form: KR**
+**Status: FROZEN**
+
+Meaning:
+the realized fraction of held-out known samples rejected as unknown.
+
+Important:
+the budget is a calibration target;
+KR is an observed held-out metric.
+
+Do not imply that a 5% budget guarantees exactly 5% held-out KR.
+
+Retire:
+- known-budgeted;
+- known-only budget;
+- known-reject rate as a display label.
+
+---
+
+# 10. Primary metrics
+
+| Concept | Public name | Short form | Status |
+|---|---|---|---|
+| unknown-class detection F1 | **Unknown F1** | **U-F1** | FROZEN |
+| realized known-sample rejection | **Known rejection** | **KR** | FROZEN |
+| joint open-set macro average | **OSR macro-F1** | **OSR macro-F1** | FROZEN |
+
+Rules:
+- prefer full names in prose and tables when space permits;
+- Unknown F1 should remain near Known rejection when interpretation could otherwise be misleading;
+- never shorten OSR macro-F1 to “OSR F1.”
+
+---
+
+# 11. Replication vocabulary
+
+Exact semantics are frozen:
+
+- five data partitions with the backbone training seed fixed;
+- one additional retraining of the reference partition with a different backbone training seed;
+- DQNGuard evaluator seed fixed.
+
+## Aggregate wording
+
+Preferred:
+**six robustness replications**
+
+Status: **RECOMMENDED**
+
+Preferred explanation:
+> Five replications vary the train/validation/test partition while holding the backbone training seed fixed; a sixth retains the reference partition and changes the backbone training seed.
+
+Avoid:
+- six-rep;
+- six seeds;
+- six initialization seeds;
+- full partition × training-seed factorial.
+
+---
+
+## Individual labels
+
+| Internal | Public label | Status |
+|---|---|---|
+| p0t0 | **Reference** | FROZEN |
+| p1t0 | **Partition 1** | FROZEN |
+| p2t0 | **Partition 2** | FROZEN |
+| p3t0 | **Partition 3** | FROZEN |
+| p4t0 | **Partition 4** | FROZEN |
+| p0t1 | **Training-seed replication** | FROZEN |
+
+Do not call the sixth case “initialization seed” alone because the training seed also controls stochastic training and DataLoader behavior.
+
+---
+
+# 12. Selector-evaluation unit
+
+Internal phrases:
+- target×rep group;
+- decision group;
+- selection case.
+
+## **target–replication condition**
+**Status: RECOMMENDED**
+
+Definition:
+one target behavior under one robustness replication, containing four candidate surrogate choices.
+
+This is preferred when a compact noun is necessary.
+
+Usually, prose should be explicit:
+> “for each target behavior under each robustness replication…”
+
+Avoid “decision group.”
+
+---
+
+# 13. Retrospective diagnostic bounds
+
+These quantities use outcomes unavailable to deployable selection.
+
+Two concepts exist:
+
+1. retrospective best of the two geometry experts;
+2. retrospective best surrogate among all four candidates.
+
+## Recommended clean scientific names
+
+### **ideal geometry selector**
+**Status: USER DECISION**
+
+Meaning:
+after outcomes are observed, chooses whichever of the confidence-space or feature-space selectors achieved the higher Unknown F1.
+
+Advantages:
+- removes B/C legacy;
+- reads naturally beside geometry-adaptive selector.
+
+Prior user-preferred alternative:
+**ideal B/C selector**.
+
+---
+
+### **ideal all-surrogate selector**
+**Status: RECOMMENDED / USER CONFIRMATION**
+
+Meaning:
+after outcomes are observed, chooses the highest-Unknown-F1 candidate among all four surrogates.
+
+At first use:
+explicitly call both **retrospective, non-deployable diagnostic upper bounds**.
+
+Retire:
+- meta-oracle;
+- full four-surrogate oracle;
+- retrospective best geometry selector, if the cleaner ideal terminology is approved.
+
+---
+
+# 14. DQN-IDS-derived comparator
+
+The comparison head adapts the confidence-state DQN formulation of Tiwari et al. to the common RF evidence used here.
+
+## **RF-adapted DQN-IDS decision head**
+**Status: RECOMMENDED for first definition**
+
+Subsequent compact label:
+**RF-adapted DQN-IDS**
+
+Status: **RECOMMENDED**
+
+Required qualification:
+this is an adaptation of the confidence-based decision component, not a literal reproduction of the original IIoT deployment.
+
+Retire:
+- DQN-IDS-style;
+- RF-adapted DQN-IDS-style.
+
+---
+
+# 15. Prior/current study vocabulary
+
+| Referent | Preferred term | Status |
+|---|---|---|
+| prior publication | **original DQNGuard study** | FROZEN |
+| old fixed surrogate result | **original fixed-Scan evaluation** | FROZEN |
+| old pairwise matrix | **original Target–Surrogate Matrix** | RECOMMENDED |
+| present repeated study | **present robustness study** | RECOMMENDED |
+| current article | **this article** / **present study** | FROZEN |
+
+Avoid as scientific adjectives:
+- conference evidence;
+- journal evidence;
+- journal method;
+- journal problem;
+- journal result;
+- journal-specific.
+
+Venue language is allowed only when publication history itself is the subject.
+
+---
+
+# 16. DQNGuard RF representation vocabulary
+
+## **OTA RF window**
+Status: FROZEN
+
+Current paper-facing facts:
+- 32 ms;
+- 12.5 MS/s;
+- 400,000 complex I/Q samples.
+
+---
+
+## **eight-channel multi-domain representation**
+Status: RECOMMENDED
+
+Composed from:
+- raw I/Q;
+- FFT real/imaginary;
+- DCT of I/Q;
+- polar magnitude/phase.
+
+---
+
+## **feature sequence length of 16,384**
+Status: FROZEN
+
+Use as current paper truth.
+
+The inherited 8,192 value is historical provenance only and should not be introduced into main prose unless a specific historical comparison requires it.
+
+---
+
+## **256-dimensional learned embedding**
+Status: FROZEN
+
+Use when defining feature-space evidence.
+
+---
+
+# 17. Reproducibility vocabulary
+
+Reader-facing:
+- public repository;
+- PADataset;
+- data/code availability;
+- figure/table regeneration instructions;
+- supplementary material, if applicable.
+
+Internal only:
+- CSV/JSON evidence;
+- artifact manifest;
+- SHA;
+- run ID;
+- receipt;
+- cache key;
+- checkpoint filename.
+
+The paper should never ask the reader to understand provenance machinery in order to understand the science.
+
+---
+
+# 18. Banned reader-facing strings
+
+Main manuscript audit should normally return zero hits for:
+
+- PA1
+- PA2
+- PA3
+- PA4
+- PA8
+- p0t0
+- p1t0
+- p2t0
+- p3t0
+- p4t0
+- p0t1
+- six-rep
+- target×rep
+- decision group
+- Rule A
+- Rule B
+- Rule C
+- B-margin
+- confidence_geometry_score
+- sur_centroid_margin_median
+- Frozen_BC_margin_gate_v1
+- DQN-IDS-style
+- RF-adapted DQN-IDS-style
+- meta-oracle
+- B/C meta-oracle
+- full four-surrogate oracle
+- known-budgeted
+- journal evidence
+- journal method
+- journal problem
+- journal performance
+- conference evidence
+
+A banned term may appear in internal documentation or a reproducibility mapping, not as the main publication vocabulary.
+
+---
+
+# 19. Three terminology decisions requiring user approval
+
+Most vocabulary can be frozen without ambiguity.
+
+The remaining high-value choices are:
+
+## Decision A — geometry score family
+
+Recommended:
+- **confidence-space shift score**
+- **confidence-space selector**
+- **feature-space separation margin**
+- **feature-space selector**
+- **confidence-space nomination margin**
+- **geometry-adaptive surrogate selector**
+
+Alternative:
+retain “confidence-geometry / feature-geometry” in some names.
+
+Recommendation:
+prefer the **space-based** names because they match the conceptual distinction the user emphasized and are easier for a new reader to infer.
+
+---
+
+## Decision B — retrospective best-of-two name
+
+Recommended:
+**ideal geometry selector**
+
+Alternative previously favored by the user:
+**ideal B/C selector**
+
+Recommendation:
+**ideal geometry selector**, because public B/C labels are otherwise retired.
+
+---
+
+## Decision C — replication aggregate phrase
+
+Recommended:
+**six robustness replications**
+
+Alternative:
+**six replications**
+
+Recommendation:
+use **six replications** in ordinary prose and **six robustness replications** where the experimental role needs emphasis.
+
+---
+
+# 20. Vocabulary-first architecture rule
+
+Article architecture may begin only after Decisions A–C are resolved.
+
+Once frozen:
+- section headings;
+- RQ wording;
+- figure labels;
+- table labels;
+- captions;
+- method names;
+- Discussion language
+must all use this dictionary.
+
+No architecture element may reintroduce old project labels merely because the old manuscript used them.
