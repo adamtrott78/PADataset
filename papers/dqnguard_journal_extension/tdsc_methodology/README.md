@@ -57,6 +57,7 @@ Current preserved recomposed manuscript remains a comparison baseline, not a dis
 - `01_EXEMPLAR_SELECTION_PROTOCOL.md`
 - `02_EXEMPLAR_CANDIDATES.md`
 - `03_PRIOR_HEURISTICS_REUSE_MAP.md`
+- `08_TDSC_TECHNICAL_HEURISTICS.md` — frozen synthesis of the six complete technical TDSC exemplar cards
 
 These are methodology inputs only. They do not authorize manuscript rewriting yet.
 
@@ -64,7 +65,7 @@ Additional methodology files:
 - `04_COMPOSITION_WRITING_EXEMPLAR_PROTOCOL.md`
 - `05_COMPOSITION_WRITING_CANDIDATES.md`
 
-The exemplar count is not capped at six; six is only the initial role-coverage target.
+The technical core is now frozen at six because roles A–F are covered. Add another technical exemplar only if later synthesis identifies a concrete uncovered gap. The separate composition/writing exemplar stream remains active.
 
 
 
