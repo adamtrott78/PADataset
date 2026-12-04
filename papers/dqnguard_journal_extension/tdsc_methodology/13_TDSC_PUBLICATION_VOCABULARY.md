@@ -1,6 +1,6 @@
 # 13 — TDSC Publication Vocabulary Freeze Candidate
 
-Status: **USER-REVIEW GATE — VOCABULARY PRECEDES ARCHITECTURE**
+Status: **FROZEN PUBLICATION VOCABULARY — USER APPROVED 2026-12-03**
 
 Authority:
 - Dec. 2 manual critique, weighted by `12_USER_REVIEW_CROSSWALK.md`;
@@ -194,7 +194,7 @@ the classifier-output view of candidate-surrogate novelty: how surrogate evidenc
 This is the primary conceptual name. The scalar below is one measurement of this geometry.
 
 ### **confidence-geometry shift score**
-**Status: RECOMMENDED supporting term**
+**Status: FROZEN supporting term**
 
 Definition:
 a standardized composite score measuring how strongly one candidate surrogate shifts the classifier's confidence structure away from known-like behavior.
@@ -298,7 +298,7 @@ Retire:
 ---
 
 ## **geometry-adaptive surrogate selector**
-**Status: RECOMMENDED / CENTRAL CONTRIBUTION**
+**Status: FROZEN / CENTRAL CONTRIBUTION**
 
 Definition:
 uses the confidence-space nomination margin to choose between:
@@ -324,7 +324,7 @@ Exact behavior:
 for each candidate surrogate, measure the fraction of its calibration samples rejected as unknown at the known-calibrated threshold; select the candidate with the highest recall.
 
 ## **surrogate-recall baseline**
-**Status: RECOMMENDED**
+**Status: FROZEN**
 
 Why:
 - describes the actual measured quantity;
@@ -400,7 +400,7 @@ Exact semantics are frozen:
 Preferred:
 **six robustness replications**
 
-Status: **RECOMMENDED**
+Status: **FROZEN**
 
 Preferred explanation:
 > Five replications vary the train/validation/test partition while holding the backbone training seed fixed; a sixth retains the reference partition and changes the backbone training seed.
@@ -436,7 +436,7 @@ Internal phrases:
 - selection case.
 
 ## **target–replication condition**
-**Status: RECOMMENDED**
+**Status: FROZEN**
 
 Definition:
 one target behavior under one robustness replication, containing four candidate surrogate choices.
@@ -462,7 +462,7 @@ Two concepts exist:
 ## Recommended clean scientific names
 
 ### **ideal geometry selector**
-**Status: USER DECISION**
+**Status: FROZEN**
 
 Meaning:
 after outcomes are observed, chooses whichever of the confidence-space or feature-space selectors achieved the higher Unknown F1.
@@ -477,7 +477,7 @@ Prior user-preferred alternative:
 ---
 
 ### **ideal all-surrogate selector**
-**Status: RECOMMENDED / USER CONFIRMATION**
+**Status: FROZEN**
 
 Meaning:
 after outcomes are observed, chooses the highest-Unknown-F1 candidate among all four surrogates.
@@ -497,12 +497,12 @@ Retire:
 The comparison head adapts the confidence-state DQN formulation of Tiwari et al. to the common RF evidence used here.
 
 ## **RF-adapted DQN-IDS decision head**
-**Status: RECOMMENDED for first definition**
+**Status: FROZEN for first definition**
 
 Subsequent compact label:
 **RF-adapted DQN-IDS**
 
-Status: **RECOMMENDED**
+Status: **FROZEN**
 
 Required qualification:
 this is an adaptation of the confidence-based decision component, not a literal reproduction of the original IIoT deployment.
@@ -667,35 +667,47 @@ The supporting names must remain subordinate to the two geometry concepts rather
 
 ## Decision B — retrospective best-of-two name
 
-Recommended:
-**ideal geometry selector**
+**RESOLVED / FROZEN:** **ideal geometry selector**.
 
-Alternative previously favored by the user:
-**ideal B/C selector**
-
-Recommendation:
-**ideal geometry selector**, because public B/C labels are otherwise retired.
+The prior **ideal B/C selector** wording is retired from the public vocabulary because B/C is no longer the article-facing paradigm.
 
 ---
 
 ## Decision C — replication aggregate phrase
 
-Recommended:
-**six robustness replications**
-
-Alternative:
-**six replications**
-
-Recommendation:
-use **six replications** in ordinary prose and **six robustness replications** where the experimental role needs emphasis.
+**RESOLVED / FROZEN:** use **six replications** in ordinary prose and **six robustness replications** when the experimental role needs emphasis.
 
 ---
 
+
+---
+
+# 19A. Frozen legacy-to-public mapping
+
+| Legacy / internal name | Frozen reader-facing name |
+|---|---|
+| Rule A | **surrogate-recall baseline** |
+| Rule B | **confidence-geometry selector** |
+| Rule C | **feature-geometry selector** |
+| `confidence_geometry_score` | **confidence-geometry shift score** |
+| `sur_centroid_margin_median` | **feature-geometry separation margin** |
+| B-margin / Rule-B margin | **confidence-space nomination margin** |
+| B/C gate / `Frozen_BC_margin_gate_v1` | **geometry-adaptive surrogate selector** |
+| B/C meta-oracle / `BC_retrospective_meta_oracle` | **ideal geometry selector** |
+| Full oracle / `Full_four_surrogate_oracle` | **ideal all-surrogate selector** |
+| DQN-IDS-style | **RF-adapted DQN-IDS** |
+
+The two primary conceptual objects remain:
+- **confidence-space geometry**;
+- **feature-space geometry**.
+
+The scalar and selector names above are supporting vocabulary for those two geometries.
+
 # 20. Vocabulary-first architecture rule
 
-Article architecture may begin only after Decisions A–C are resolved.
+Decisions A–C are resolved. Article architecture may now begin.
 
-Once frozen:
+From this frozen vocabulary onward:
 - section headings;
 - RQ wording;
 - figure labels;
