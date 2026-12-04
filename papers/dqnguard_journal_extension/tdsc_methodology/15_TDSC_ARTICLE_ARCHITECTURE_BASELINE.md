@@ -155,13 +155,17 @@ Visual scope:
 
 The outer frame is context, not a computational stage. The phase split must make clear that surrogate selection is a pre-deployment configuration operation, while live inference uses the selected/configured DQNGuard path.
 
-Caption guidance:
-- avoid “locate”;
-- one compact operational-context sentence is sufficient;
-- add one compact timing sentence if the rendering could otherwise imply online surrogate selection.
+Timing/scope communication rule:
+- **primary explanation belongs in the prose immediately before Fig. 1**, after the pre-deployment/live distinction has been defined in Section II;
+- the figure itself must visibly label **Pre-deployment configuration** and **Live RF inference**;
+- the caption should describe those visible phases concisely rather than introduce a defensive scope/timing disclaimer;
+- avoid “locate.”
 
-Preferred semantic direction:
-**The wider CWoS context frames the operational role of the evaluated RF sensing system, whose known and unknown outputs feed downstream cyber/EMS reasoning. Surrogate selection and DQNGuard calibration occur before deployment; live RF inference uses the resulting configured decision path.**
+Preferred prose semantics before the figure:
+**After model training, surrogate selection is performed once as a pre-deployment configuration step. The selected surrogate determines the DQNGuard configuration used during live operation; incoming RF windows then follow the fixed calibrated inference path, without rerunning surrogate selection online.**
+
+Preferred caption semantics:
+**Operationally situated DQNGuard workflow, separating pre-deployment surrogate configuration from live RF inference within the wider CWoS context. Known PA evidence and unknown behavior candidates feed downstream cyber/EMS reasoning.**
 
 Whether the pre-deployment/live split ultimately renders as two visual lanes, two subpanels, or one annotated flow remains deferred to figure review.
 
