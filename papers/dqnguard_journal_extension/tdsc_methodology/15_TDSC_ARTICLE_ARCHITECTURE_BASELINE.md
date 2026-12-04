@@ -30,7 +30,7 @@ Jobs:
 - preview confidence-space and feature-space geometry as complementary novelty views;
 - state contributions and RQs.
 
-The exact operational framing is OPEN for reconciliation item AR-01.
+Operational framing is resolved by AR-01: CWoS motivates time-sensitive trustworthy RF evidence, while DQNGuard remains an RF sensing/triage layer rather than an end-to-end CWoS system.
 
 ### II. Background and Surrogate-Selection Problem
 
@@ -134,12 +134,18 @@ Jobs:
 
 ## Frozen initial main-text evidence inventory
 
-### Figure 1 — mechanism / information boundary
-Two conceptual jobs:
-- Panel A: OTA/multi-domain backbone evidence origins;
-- Panel B: four candidate surrogates → two geometries → two nominations → adaptive choice → selected surrogate / DQNGuard calibration, with target unknown outside the selection boundary.
+### Figure 1 — operationally situated mechanism / information boundary
 
-Whether this becomes one or two figures is deferred to figure review.
+Visual scope:
+- light outer frame: **CWoS operational context**;
+- inner evaluated-system frame: **RF preliminary-action sensing and target-blind surrogate selection**;
+- Panel A: OTA/multi-domain backbone evidence origins;
+- Panel B: four candidate surrogates → two geometries → two nominations → adaptive choice → selected surrogate / DQNGuard calibration, with target unknown outside the selection boundary;
+- one downstream contextual consumer outside the evaluated-system frame but inside the CWoS frame: **downstream cyber/EMS reasoning**.
+
+The outer frame is context, not a computational stage. The caption may use one compact sentence clarifying that downstream reasoning is shown only to locate the evaluated RF sensing/selection mechanism in the wider operational context.
+
+Whether Panel A/B ultimately render as one or two numbered figures remains deferred to figure review.
 
 ### Figure 2 — replicated target–surrogate matrix
 Primary RQ1 evidence proving structured surrogate dependence.
