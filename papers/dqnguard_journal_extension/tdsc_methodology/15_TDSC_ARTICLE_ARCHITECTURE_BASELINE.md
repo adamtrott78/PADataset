@@ -138,14 +138,32 @@ Jobs:
 
 Visual scope:
 - light outer frame: **CWoS operational context**;
-- inner evaluated-system frame: **RF preliminary-action sensing and target-blind surrogate selection**;
-- Panel A: OTA/multi-domain backbone evidence origins;
-- Panel B: four candidate surrogates → two geometries → two nominations → adaptive choice → selected surrogate / DQNGuard calibration, with target unknown outside the selection boundary;
+- inner evaluated-system frame: **RF preliminary-action sensing and open-world decision configuration**;
+- the inner frame is explicitly split by deployment phase:
+
+  **Pre-deployment configuration**
+  - trained multi-domain backbone provides confidence-space and feature-space evidence for the four candidate surrogates;
+  - geometry-adaptive surrogate selection chooses the surrogate configuration without access to the future target unknown;
+  - the selected surrogate is then used to configure/calibrate the DQNGuard open-set decision layer.
+
+  **Live RF inference**
+  - OTA RF windows pass through the already configured backbone + DQNGuard decision path;
+  - live outputs are **known PA evidence** or **unknown behavior candidates**;
+  - the geometry-adaptive surrogate selector is **not rerun for each live RF window**.
+
 - one downstream contextual consumer outside the evaluated-system frame but inside the CWoS frame: **downstream cyber/EMS reasoning**.
 
-The outer frame is context, not a computational stage. The caption may use one compact sentence clarifying that downstream reasoning is shown only to locate the evaluated RF sensing/selection mechanism in the wider operational context.
+The outer frame is context, not a computational stage. The phase split must make clear that surrogate selection is a pre-deployment configuration operation, while live inference uses the selected/configured DQNGuard path.
 
-Whether Panel A/B ultimately render as one or two numbered figures remains deferred to figure review.
+Caption guidance:
+- avoid “locate”;
+- one compact operational-context sentence is sufficient;
+- add one compact timing sentence if the rendering could otherwise imply online surrogate selection.
+
+Preferred semantic direction:
+**The wider CWoS context frames the operational role of the evaluated RF sensing system, whose known and unknown outputs feed downstream cyber/EMS reasoning. Surrogate selection and DQNGuard calibration occur before deployment; live RF inference uses the resulting configured decision path.**
+
+Whether the pre-deployment/live split ultimately renders as two visual lanes, two subpanels, or one annotated flow remains deferred to figure review.
 
 ### Figure 2 — replicated target–surrogate matrix
 Primary RQ1 evidence proving structured surrogate dependence.
