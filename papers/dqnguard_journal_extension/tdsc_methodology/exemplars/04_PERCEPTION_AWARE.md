@@ -2,7 +2,7 @@
 
 ## Status
 
-**PUBLIC CONFERENCE VISUAL AUDIT COMPLETE; PUBLIC PDF BYTE HASH PENDING**
+**COMPLETE — TECHNICAL, WRITING, SOURCE, AND PAGE-BY-PAGE VISUAL AUDIT COMPLETE**
 
 Primary role:
 **A — conference-to-TDSC extension**
@@ -942,8 +942,9 @@ That is closely aligned with the extension logic used in this exemplar.
 - method/results/discussion/conclusion visual pacing: verified
 - private Lambda corpus predecessor render: independently reported 15/15 PASS
 - private Mathpix SHA: **not a completion requirement**
-- public PDF SHA-256: **PENDING — raw PDF bytes are not exposed by the current web PDF execution surface**
+- exact conference PDF SHA-256: `15cd62b2499388d9e634739c84b36d7cf6dabb83d4c2db3a4ffe64686ab04cad`
+- exact conference Mathpix Markdown SHA-256: `64a080e13e11f8349337f422ad7c3f1cef84b82f04dfa03de85248da6534608b`
+- exact transferred conference PDF rendered locally at 200 DPI: verified, 15 PNG pages
+- every rendered PNG page visually inspected individually: verified, 15/15
 
-The scientific, structural, and visual audit is complete. The sole remaining strict provenance gate is the exact SHA-256 of the authoritative public PDF bytes.
-
-**Exemplar 05 must not be opened until that byte hash is recorded and Exemplar 04 is promoted to COMPLETE.**
+**Exemplar 04 completion gate: PASS.**
