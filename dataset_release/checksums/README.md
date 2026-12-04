@@ -1,27 +1,23 @@
-# Frozen 16,384 feature-cache checksums
+# Frozen 16,384 feature-cache identity
 
-These manifests bind the **derived DQNGuard feature-cache representation** used by the surviving final experiment lineage.
+These manifests bind the **derived DQNGuard feature-cache representation** used by the surviving final experiment lineage. This representation is not raw RF data.
 
-The cache was inspected through the already-authorized read-only PADataset evidence mount owned by the parent MTH602 task. The public-release task itself remains GitHub-owned; the shared Workspace Shell PADataset execution snapshot was **not** moved, because doing so would break the still-active MTH602 task bound to the frozen scientific source SHA.
+## Exact file geometry and size
 
-## Exact file geometry
+The normal cache contains exactly **360 HDF5 files**:
 
-The normal 16,384 cache contains exactly **360 HDF5 files**:
+| Protocol | PA1 parts | PA2 | PA3 | PA4 | PA8 | Total files | Exact bytes |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Wi-Fi | 40 | 20 | 20 | 20 | 20 | 120 | 26,141,750,532 |
+| Bluetooth | 40 | 20 | 20 | 20 | 20 | 120 | 26,220,936,000 |
+| Zigbee | 40 | 20 | 20 | 20 | 20 | 120 | 26,220,411,676 |
+| **Total** | **120** | **60** | **60** | **60** | **60** | **360** | **78,583,098,208** |
 
-| Protocol | PA1 parts | PA2 | PA3 | PA4 | PA8 | Total |
-|---|---:|---:|---:|---:|---:|---:|
-| Wi-Fi | 40 | 20 | 20 | 20 | 20 | 120 |
-| Bluetooth | 40 | 20 | 20 | 20 | 20 | 120 |
-| Zigbee | 40 | 20 | 20 | 20 | 20 | 120 |
-| **Total** | **120** | **60** | **60** | **60** | **60** | **360** |
+## SHA-256 manifests
 
-This matches the repository's expected cache geometry.
-
-## Manifests
-
-- `feature_cache_16384_wifi.sha256` — 120 files
-- `feature_cache_16384_bluetooth.sha256` — 120 files
-- `feature_cache_16384_zigbee.sha256` — 120 files
+- `feature_cache_16384_wifi.sha256`
+- `feature_cache_16384_bluetooth.sha256`
+- `feature_cache_16384_zigbee.sha256`
 
 Each line is:
 
@@ -29,21 +25,34 @@ Each line is:
 <sha256><two spaces><public-relative cache filename>
 ```
 
-No machine-local absolute path is recorded.
+## Exact byte-size manifests
+
+- `feature_cache_16384_wifi.sizes.tsv`
+- `feature_cache_16384_bluetooth.sizes.tsv`
+- `feature_cache_16384_zigbee.sizes.tsv`
+- `feature_cache_16384_sizes_summary.json`
+
+Each TSV row binds protocol, exact byte count, the already-frozen SHA-256, and filename.
+
+The size inventory was generated read-only through task-authorized Workspace Shell execution. Validation receipts:
+
+- Wi-Fi: `job-48f53f90-e1be-4e9c-84a2-e5f8a57d767b`
+- Bluetooth: `job-6b684cc6-5a9d-4f78-a46e-ce282fb8864a`
+- Zigbee: `job-c59492d4-d16f-4598-9473-6ada8860bb51`
+
+All three executions returned 120 rows, exit code 0, clean source, and SHA-256 values matching the committed checksum manifests.
 
 ## Evidence boundary
 
-Checksums were computed from the preserved read-only Lambda evidence tree while the clean Workspace Shell execution source remained pinned to PADataset `ff8446b43bfa8a550845a9e3be24f9d2287a1a82`.
+The measured files are the normal cache under:
 
-The release branch may advance independently because these checksum files are publication metadata, not scientific-result mutations.
+`_feature_cache_nvme/len16384/norm/ota__ota_core_high_run01__high_run01`
+
+The separate `norm_stfttracks64_v1` derivative is not part of this release identity.
 
 ## What remains unresolved
 
-These checksum manifests do **not** yet provide:
-
-- exact byte sizes for the 360 files;
-- the raw/model-ready OTA bank payload inventory;
-- final external hosting URLs;
-- final dataset license.
-
-The feature-cache identity is now fixed; raw-bank publication remains a separate staging problem.
+- raw/model-ready OTA bank publication is a separate second-tier problem;
+- final external hosting URLs are not assigned;
+- code/data licensing and final citation metadata are unresolved;
+- final staged payload still requires full-hash publication-unit validation before upload.

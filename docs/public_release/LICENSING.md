@@ -2,9 +2,9 @@
 
 ## Current state
 
-No repository-level code/data license is present at the stage-1 baseline. Repository visibility does not substitute for a license.
+No repository-level code/data license is present. Repository visibility does not substitute for a license, and no SPDX-tagged source was found in the release-branch audit.
 
-The public release therefore cannot be declared complete until rights and license terms are explicitly resolved.
+The public release therefore cannot be declared complete until rights and license terms are explicitly approved.
 
 ## Separate rights domains
 
@@ -16,18 +16,22 @@ At least three categories require independent consideration:
 
 A code license and a dataset/content license may appropriately differ.
 
-## Third-party material
+## Curated-package redistribution audit
 
-Historical reference-note directories contain third-party publications and derived OCR material. They are excluded by default from the curated public release package. This task does not assert redistribution rights for them.
+The public package is allowlist-built rather than a copy of the entire repository. Historical third-party reference PDFs/OCR derivatives are explicitly excluded from that package.
+
+The current audit therefore does **not** identify those historical reference materials as a blocker to distributing the curated package. This is not a legal opinion and does not establish rights to any excluded material.
+
+The remaining licensing gate is a rights-holder/publication decision for the original code/documentation and dataset/content, plus any attribution or NOTICE obligations for material actually included in the final allowlist.
 
 ## Decision gate
 
-Final license selection is a rights-holder/publication decision. Before final release, record:
+Before final release, record:
 
 - approved code license;
 - approved dataset/content license;
 - attribution/NOTICE requirements;
-- any excluded material due to incompatible or unknown rights;
-- the exact license files included in the release.
+- any additional excluded material due to incompatible or unknown rights;
+- exact `LICENSE`/NOTICE files included in the curated package.
 
-Do not publish a final release artifact while the license fields remain unresolved.
+Do not publish a final release artifact while these fields remain unresolved.

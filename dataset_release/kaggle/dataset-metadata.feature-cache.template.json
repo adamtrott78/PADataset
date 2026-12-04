@@ -1,0 +1,19 @@
+{
+  "title": "PADataset DQNGuard Feature Cache 16384",
+  "subtitle": "Derived Wi-Fi, Bluetooth, and Zigbee features for DQNGuard reproducibility",
+  "description": "Derived paper-reproducibility feature cache for PADataset/DQNGuard. Contains the frozen L=16384 eight-channel HDF5 representation for Wi-Fi, Bluetooth, and Zigbee. This dataset is model-ready derivative data and is not raw RF I/Q.",
+  "id": "<kaggle-owner>/<feature-cache-dataset-slug>",
+  "licenses": [
+    {
+      "name": "<approved-dataset-license>"
+    }
+  ],
+  "keywords": [
+    "wireless",
+    "cybersecurity",
+    "radio",
+    "open-set-recognition",
+    "hdf5"
+  ],
+  "expectedUpdateFrequency": "never"
+}

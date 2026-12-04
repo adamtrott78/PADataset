@@ -2,64 +2,79 @@
 
 Status: staging design; **no external dataset has been published**.
 
-## Scientific representations
+## Publication decision
 
-The repository describes two distinct publishable representations. They must not be conflated.
+The first public dataset unit is the **derived DQNGuard feature-cache representation at L=16,384**.
 
-### Raw/model-ready OTA I/Q banks
+This is a paper-reproducibility derivative, not raw RF data. The raw/model-ready OTA I/Q banks remain a planned second tier and are not required to block the first release unit while their authoritative storage backing is unavailable through the current read-only evidence surface.
 
-The bank builder writes MATLAB v7.3 files with:
+## Tier 1 for first publication: DQNGuard feature cache
 
-- `X [N,2,W]` single-precision real/imaginary I/Q, with `W=400000` for the retained OTA corpus;
-- `y`, `proto`;
-- `window_id`, `shard_id`, `record_id`, `source_id`.
+The frozen normal cache contains exactly 360 HDF5 files: 120 each for Wi-Fi, Bluetooth, and Zigbee. SHA-256 identity and exact byte sizes are frozen under `dataset_release/checksums/`.
 
-This is the preferred representation when the release is described as the RF dataset itself because it preserves the 400,000-sample OTA windows and sample-level provenance without requiring raw SDR tapes.
+| Protocol | Files | Exact bytes | Decimal GB | GiB |
+|---|---:|---:|---:|---:|
+| Wi-Fi | 120 | 26,141,750,532 | 26.142 | 24.346 |
+| Bluetooth | 120 | 26,220,936,000 | 26.221 | 24.420 |
+| Zigbee | 120 | 26,220,411,676 | 26.220 | 24.420 |
+| **Total** | **360** | **78,583,098,208** | **78.583** | **73.186** |
 
-### Derived experiment feature caches
+The representation is `Xfeat [N,8,16384]` float32 plus labels/provenance. The eight channels are I/Q, FFT real/imaginary, DCT(I/Q), magnitude, and phase.
 
-The experiment preprocessing chain produces `Xfeat [N,8,L]` float32 with `L=16384` for the surviving final DQNGuard lineage. The eight channels are I/Q, FFT real/imaginary, DCT(I/Q), magnitude, and phase transforms.
+### Why this is the first release unit
 
-This representation is appropriate as a **paper-reproducibility derivative**, not as a silent replacement for raw RF data.
+- every one of the 360 files has a frozen SHA-256 identity;
+- every file now has an exact byte size;
+- it is the model-ready representation used by the surviving DQNGuard experiment lineage;
+- its measured 78.58 GB total fits the current Kaggle 200 GB dataset ceiling;
+- it can be staged beneath protocol directories so the 360 HDF5 files are not 360 top-level files;
+- publication does not require pretending the derivative is raw RF data.
 
-## Planning-size estimate
+## Tier 2: raw/model-ready OTA I/Q banks
 
-The paper records a generation target of 10,000 windows for each of five PA classes across three protocols: 150,000 planned windows.
+The intended RF-dataset representation remains MATLAB v7.3/HDF5-compatible banks with logical `X [N,2,400000]` single-precision I/Q plus `y`, `proto`, `window_id`, `shard_id`, `record_id`, and `source_id`.
 
-Using the documented representations:
+Tracked preprocessing lineage expects these under:
 
-- raw OTA I/Q: `150000 × 400000 × 2 × 4` bytes ≈ **480 GB** uncompressed;
-- raw OTA I/Q per protocol at the planning target: ≈ **160 GB**;
-- 16,384-length eight-channel feature cache: `150000 × 8 × 16384 × 4` bytes ≈ **78.6 GB** before HDF5/metadata overhead.
+`data/<protocol>/ota/ota_core_high_run01/`
 
-These are planning estimates, not claims about the final captured/balanced payload. Capture loss, retained records, HDF5 overhead, and final selection must be measured from the actual payload inventory.
+Live read-only checks on 2026-12-04 found those directories absent from the mounted historical evidence surface for Wi-Fi, Bluetooth, and Zigbee. Therefore no raw-bank file identity, byte total, or public payload claim is made yet.
 
-## Kaggle constraint
+If raw publication is later required, first expose the authoritative bank backing read-only, then generate a separate exact inventory and partition it independently.
 
-Kaggle's current dataset documentation states a **200 GB per-dataset limit** and a maximum of 50 top-level files. It also states that uploaded archives are uncompressed server-side, so archive compression does not evade the dataset-size limit.
+## Kaggle staging
 
-Source checked 2026-12-02:
+Kaggle's official dataset documentation was re-checked on 2026-12-04 and states:
 
-- https://www.kaggle.com/docs/datasets#technical-specifications
-- https://github.com/Kaggle/kaggle-cli/blob/main/docs/datasets_metadata.md
+- 200 GB per dataset;
+- maximum 50 top-level files;
+- uploaded archives are uncompressed server-side and their directory structure is preserved.
 
-Re-check these platform limits immediately before publication.
+The first release unit should therefore use a directory-oriented staging layout such as:
 
-## Recommended staging architecture
+```text
+feature-cache-16384/
+  wifi/
+    *.h5
+  bluetooth/
+    *.h5
+  zigbee/
+    *.h5
+  FILES.csv
+  FILES.summary.json
+  DATA_CARD.md
+  README.md
+```
 
-Prepare both tiers independently:
+No final Kaggle upload is authorized by this staging decision.
 
-1. **Reproducibility derivative:** the exact 16,384 feature-cache files used by the frozen experiment lineage, plus labels/provenance, file inventory, checksums, and source Git bindings. At planning scale this plausibly fits one current Kaggle dataset.
-2. **Raw OTA RF data:** model-ready I/Q banks, partitioned by protocol or smaller publication unit as required by the measured uncompressed inventory. At the planning target, one all-protocol raw dataset would exceed the current Kaggle limit, while each protocol is approximately 160 GB before overhead.
+## Final publication gates
 
-The public GitHub repository should index every published data unit and state which representation each one contains.
+Before external publication:
 
-## What not to publish as the primary dataset
-
-Do not use TX tapes, local caches with absolute-path-only provenance, non-scientific operational files, or raw runtime artifacts as the reader-facing dataset package.
-
-TX/RX tapes and resplice intermediates may remain archival provenance, but they are not required for the primary public dataset if the released I/Q bank files retain window/shard/source identities.
-
-## Decision boundary
-
-No final payload identity is asserted until the selected data surface is authoritatively enumerated. The release tools therefore build and validate inventories from actual bytes rather than pre-populating fictional manifest rows.
+1. approve code and dataset/content licenses;
+2. resolve Kaggle owner/slug;
+3. stage the exact 360 payload files under the representation-specific layout;
+4. generate and full-hash-validate the final `FILES.csv`;
+5. rerun clean-clone, package, link/path, secret, and metadata validation;
+6. obtain explicit user authorization for GitHub release/tag and Kaggle publication.

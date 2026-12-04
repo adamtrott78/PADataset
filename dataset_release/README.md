@@ -1,17 +1,25 @@
 # PADataset dataset-release surface
 
-This directory stages the public dataset package contract. The complete RF payload is not tracked in Git; final file identities and checksums therefore come only from the actual selected payload bytes.
+This directory stages the public dataset package contract. No external dataset has been published.
 
-## Representations
+## Selected first public dataset unit
 
-Two tiers are prepared separately:
+The first staged unit is the **derived DQNGuard feature cache at L=16,384**, not raw RF data.
 
-1. **raw/model-ready OTA I/Q banks** — the RF dataset representation, preserving 400,000-sample windows and sample provenance;
-2. **derived 16,384 feature caches** — the exact type of representation used by the frozen DQNGuard experiment lineage.
+Exact frozen identity:
 
-See [PAYLOAD_STRATEGY.md](PAYLOAD_STRATEGY.md), [SCHEMA.md](SCHEMA.md), and [checksums/README.md](checksums/README.md).
+- Wi-Fi: 120 HDF5 files, 26,141,750,532 bytes;
+- Bluetooth: 120 HDF5 files, 26,220,936,000 bytes;
+- Zigbee: 120 HDF5 files, 26,220,411,676 bytes;
+- total: 360 files, 78,583,098,208 bytes.
 
-## Build an exact file inventory
+Per-file SHA-256 and byte-size manifests are under [checksums/](checksums/).
+
+The raw/model-ready OTA I/Q banks remain a separately planned second tier. Their expected tracked location is `data/<protocol>/ota/ota_core_high_run01/`, but that payload is not currently exposed through the mounted release evidence surface and is not claimed as part of the first unit.
+
+See [PAYLOAD_STRATEGY.md](PAYLOAD_STRATEGY.md), [DATA_CARD.md](DATA_CARD.md), and [SCHEMA.md](SCHEMA.md).
+
+## Build an exact staged-file inventory
 
 From any staged publication-unit directory:
 
@@ -22,7 +30,7 @@ python dataset_release/build_file_inventory.py \
   --summary /path/to/FILES.summary.json
 ```
 
-The output is deterministic and contains only relative paths, byte sizes, and SHA-256 digests. The output files must be outside the payload root so they cannot inventory themselves.
+The output is deterministic and contains relative paths, byte sizes, and SHA-256 digests. The inventory outputs must be outside the payload root so they cannot inventory themselves.
 
 ## Validate an inventory
 
@@ -38,24 +46,16 @@ Use `--skip-hash` only for a fast structural preflight; it is not release eviden
 
 ## Kaggle staging
 
-The Kaggle metadata template remains intentionally non-publishable until the owner/slug and approved license are supplied. Validate resolved metadata with:
-
-```bash
-python dataset_release/kaggle/validate_metadata.py /path/to/dataset-metadata.json \
-  --staging-root /path/to/kaggle/staging
-```
+The representation-specific feature-cache metadata template is [kaggle/dataset-metadata.feature-cache.template.json](kaggle/dataset-metadata.feature-cache.template.json). It deliberately remains non-publishable until owner/slug and approved dataset license are supplied.
 
 No upload is performed by these tools.
 
-## Frozen feature-cache identity
+## Current publication gates
 
-The complete 360-file 16,384 feature-cache file set has been enumerated and SHA-256 bound by protocol under [checksums/](checksums/). This resolves the derived paper-reproducibility payload identity without changing scientific values.
-
-## Current gates
-
-- final raw/cache payload inventory is unavailable in Git;
-- final code/data license is unresolved;
-- final Kaggle owner/slug is unresolved;
-- actual publication requires explicit user authorization.
-
-See [DATA_CARD.md](DATA_CARD.md) for scope and limitations.
+- approved code license;
+- approved dataset/content license;
+- final `CITATION.cff`;
+- final Kaggle owner/slug;
+- staging of the actual 360 feature-cache files and full-hash final inventory;
+- exact final clean-clone/package/link/path/secret/metadata validation;
+- explicit user authorization for GitHub release/tag and Kaggle publication.
