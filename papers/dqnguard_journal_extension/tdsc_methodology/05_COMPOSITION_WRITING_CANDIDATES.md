@@ -34,6 +34,8 @@ Role:
 
 ## CW-2 — VeriFi: Towards Verifiable Federated Unlearning
 
+**Status: COMPLETE — durable card: `composition_exemplars/CW02_VERIFI.md`**
+
 Venue:
 IEEE Transactions on Dependable and Secure Computing, 2024.
 
