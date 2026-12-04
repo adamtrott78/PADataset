@@ -36,9 +36,10 @@ do not claim DQNGuard implements the entire autonomous command/reasoning hierarc
 Resolution:
 1. CWoS framing strengthened in Introduction, a compact Section II bridge, Discussion, and Conclusion;
 2. DQNGuard remains an RF sensing/triage layer, not an end-to-end CWoS system;
-3. Fig. 1 uses a light outer **CWoS operational context** frame, an inner evaluated RF sensing/selection frame, and one **downstream cyber/EMS reasoning** consumer;
-4. one compact caption scope sentence is allowed when needed; detailed boundary stays in prose;
-5. full battlefield hierarchy/LLM/vehicle/CWoS-estimation pipeline remains excluded.
+3. Fig. 1 uses a light outer **CWoS operational context** frame, an inner evaluated RF system split into **pre-deployment configuration** and **live RF inference**, and one **downstream cyber/EMS reasoning** consumer;
+4. geometry-adaptive surrogate selection and DQNGuard calibration are explicitly pre-deployment; the selector is not shown as a per-window live inference operation;
+5. one compact caption scope sentence plus one timing sentence are allowed when needed; detailed boundary stays in prose;
+6. full battlefield hierarchy/LLM/vehicle/CWoS-estimation pipeline remains excluded.
 
 ---
 
