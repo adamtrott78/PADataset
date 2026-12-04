@@ -1,6 +1,6 @@
 # 17 — AR-01 Reconciliation Candidate: CWoS Operational Framing
 
-Status: **PROPOSED — AWAITING USER REVIEW**
+Status: **RESOLVED / ACCEPTED WITH BOUNDED AMENDMENT — 2026-12-04**
 
 This note reconciles AR-01 against:
 - the frozen TDSC architecture baseline;
@@ -164,28 +164,45 @@ Do not claim measured runtime/energy advantages without data.
 Return explicitly to the CWoS motivation:
 more dependable unknown handling and preservation of known evidence improve the quality of RF evidence available to time-sensitive downstream cyber/EMS reasoning.
 
-## 8. Figure 1 decision
+## 8. Figure 1 decision — RESOLVED
 
-Baseline recommendation:
-**do not add the full CWoS / battlefield hierarchy to Fig. 1.**
+Do **not** add the full CWoS / battlefield hierarchy to Fig. 1.
 
-Fig. 1's primary job is already difficult:
-- evidence origin;
-- two geometries;
-- adaptive switching;
-- target-blind information boundary.
+Use nested visual scope rather than another process node:
 
-Possible minimal contextual cue during figure review:
-one small terminal box such as
-**“downstream cyber/EMS reasoning”**
-after known/unknown outputs.
+1. **Outer contextual frame / light background region**
+   - label: **CWoS operational context**
+   - optional subtitle: **time-sensitive cyber/EMS sensing and reasoning**
+   - visually subordinate: light fill or thin/dashed boundary.
 
-Do not add:
-- commander hierarchy;
-- LLM blocks;
-- autonomous vehicle tree;
-- CWoS estimation pipeline;
-unless the figure remains immediately legible and the cue has a unique job.
+2. **Inner evaluated-system frame**
+   - label: **RF preliminary-action sensing and target-blind surrogate selection**
+   - contains the evaluated path from OTA RF preliminary-action sensing through backbone evidence, the two geometry views, adaptive surrogate selection, and DQNGuard known/unknown routing.
+
+3. **Downstream consumer**
+   - one terminal box outside the inner evaluated-system frame but inside the outer operational-context frame:
+     **downstream cyber/EMS reasoning**
+   - receives known PA evidence / unknown behavior candidates.
+
+This is the operational sandwich:
+**CWoS context → evaluated RF sensing/selection mechanism → downstream cyber/EMS reasoning**.
+
+The context frame must not look like a computational stage. A large ordinary process box labeled “CWoS” would incorrectly imply that DQNGuard directly computes or estimates a CWoS.
+
+Panel A/B labels remain internal to the evaluated mechanism:
+- Panel A: RF sensing / evidence origins;
+- Panel B: geometry-adaptive surrogate selection / target-blind boundary.
+
+### Caption boundary rule
+
+Do not write a long defensive disclaimer.
+
+Use one compact scope sentence if the rendered figure could otherwise imply that downstream reasoning is evaluated.
+
+Preferred semantic form:
+> Downstream cyber/EMS reasoning is included only to locate the evaluated RF sensing and surrogate-selection mechanism within the wider CWoS operational context.
+
+The detailed claim boundary belongs in the surrounding Section II prose and later Discussion, not repeatedly in the caption.
 
 ## 9. QR-CWoS terminology caution
 
@@ -199,9 +216,9 @@ Until then:
 - CWoS can be supported directly by Army/ARL sources;
 - QR-CWoS can be presented as the research/project framing already used by the original DQNGuard study.
 
-## 10. Recommended AR-01 disposition
+## 10. AR-01 disposition
 
-**ACCEPT WITH BOUNDED AMENDMENT**
+**RESOLVED: ACCEPT WITH BOUNDED AMENDMENT**
 
 Strengthen operational framing across Introduction, one compact Section II bridge, Discussion, and Conclusion.
 
@@ -212,3 +229,16 @@ Do not:
 - require new experiments.
 
 This amendment reinforces the frozen architecture rather than replacing it.
+
+
+## 11. Exemplar basis for the final figure/caption decision
+
+The final treatment follows the analyzed exemplars rather than a generic diagram convention:
+
+- **vCNN:** uses a service-scenario figure to make the larger application relation concrete, while information/privacy boundaries are established in nearby prose and formal sections. Its captions are concise; our writing audit explicitly concluded that DQNGuard may need a somewhat more interpretive caption because Fig. 1 carries a critical claim boundary.
+- **Alert Alchemy:** its simplified NIDS/NIPS pipeline locates the focal object upstream of downstream consequences. The pipeline communicates operational placement visually without turning every contextual component into the study object.
+- **RearView:** establishes operational threat context first, then gives the mechanism hero its own focused architecture figure. Security/design boundaries remain localized in text rather than overloaded into the architecture caption.
+- **KARMA:** keeps its framework figure to the evaluated training-to-deployment lifecycle and places unevaluated interface/operational possibilities in Discussion, explicitly marking interface design outside scope there.
+- **Invisible Finger:** distinguishes experimental instrumentation from actual attacker access through the threat-model/prose boundary rather than silently letting evaluation apparatus imply deployable capability.
+
+Synthesis: use visual hierarchy to distinguish context from mechanism, one compact caption clause where misinterpretation is plausible, and full scope explanation in prose.
