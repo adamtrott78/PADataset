@@ -83,6 +83,8 @@ Conference structure does not define TDSC section conventions.
 
 ## CW-4 — Alert Alchemy: SOC Workflows and Decisions in the Management of NIDS Rules
 
+**Status: COMPLETE — durable card: `composition_exemplars/CW04_ALERT_ALCHEMY.md`**
+
 Venue:
 ACM CCS 2023.
 
