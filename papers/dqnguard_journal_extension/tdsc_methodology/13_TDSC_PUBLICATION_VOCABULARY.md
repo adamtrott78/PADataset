@@ -23,6 +23,30 @@ The controlling rule is:
 
 ---
 
+# 0. Article-level vocabulary thesis
+
+Vocabulary is not being repaired only for readability. The terminology must expose the article's central scientific advancement over the original DQNGuard study.
+
+The publication-facing paradigm is:
+
+**fixed-surrogate DQNGuard**
+→ **surrogate-dependence problem**
+→ **two complementary novelty geometries**
+→ **target-blind geometry-adaptive surrogate selection**.
+
+The two novelty views are:
+
+1. **confidence-space geometry** — candidate surrogates are evaluated through changes in classifier confidence structure;
+2. **feature-space geometry** — candidate surrogates are evaluated through separation in the learned embedding structure.
+
+The final method uses these as complementary experts rather than historical Rules B/C.
+
+This is the article's primary methodological innovation and must control the terminology used in headings, contribution statements, figures, equations, Results, and Discussion.
+
+A/B/C labels may survive only as internal provenance aliases. They must not define the scientific paradigm presented to readers.
+
+---
+
 # 1. Highest-priority vocabulary doctrine
 
 The publication must sound like a scientific article, not an experiment-control system.
@@ -162,7 +186,7 @@ The current implementation combines:
 standardized across candidate surrogates.
 
 ## **confidence-space shift score**
-**Status: RECOMMENDED**
+**Status: RECOMMENDED — central article terminology**
 
 Definition:
 a standardized composite score measuring how strongly one candidate surrogate shifts the classifier's confidence structure away from known-like behavior.
@@ -181,7 +205,7 @@ Retire from publication:
 ---
 
 ## **confidence-space selector**
-**Status: RECOMMENDED**
+**Status: RECOMMENDED — central article terminology**
 
 Definition:
 selects the candidate surrogate with the largest confidence-space shift score.
@@ -201,7 +225,7 @@ the phrase directly names the evidence domain and the decision role.
 The current feature-space evidence is based on the median centroid margin of surrogate calibration samples relative to known-class embedding geometry.
 
 ## **feature-space separation margin**
-**Status: RECOMMENDED**
+**Status: RECOMMENDED — central article terminology**
 
 Definition:
 the median centroid-based margin describing how strongly a candidate surrogate separates from the known embedding geometry.
@@ -223,7 +247,7 @@ Retire from publication:
 ---
 
 ## **feature-space selector**
-**Status: RECOMMENDED**
+**Status: RECOMMENDED — central article terminology**
 
 Definition:
 selects the candidate surrogate with the largest feature-space separation margin.
@@ -258,7 +282,7 @@ Retire:
 ---
 
 ## **geometry-adaptive surrogate selector**
-**Status: RECOMMENDED / HIGH PRIORITY**
+**Status: RECOMMENDED / CENTRAL CONTRIBUTION**
 
 Definition:
 uses the confidence-space nomination margin to choose between:
