@@ -58,6 +58,7 @@ Current preserved recomposed manuscript remains a comparison baseline, not a dis
 - `02_EXEMPLAR_CANDIDATES.md`
 - `03_PRIOR_HEURISTICS_REUSE_MAP.md`
 - `08_TDSC_TECHNICAL_HEURISTICS.md` — frozen synthesis of the six complete technical TDSC exemplar cards
+- `09_COMPOSITION_WRITING_HEURISTICS.md` — frozen synthesis of the five complete composition/writing exemplar cards
 
 These are methodology inputs only. They do not authorize manuscript rewriting yet.
 
@@ -65,7 +66,7 @@ Additional methodology files:
 - `04_COMPOSITION_WRITING_EXEMPLAR_PROTOCOL.md`
 - `05_COMPOSITION_WRITING_CANDIDATES.md`
 
-The technical core is now frozen at six because roles A–F are covered. Add another technical exemplar only if later synthesis identifies a concrete uncovered gap. The separate composition/writing exemplar stream remains active.
+The technical core is now frozen at six because roles A–F are covered. Add another technical exemplar only if later synthesis identifies a concrete uncovered gap. The selected composition/writing exemplar stream is now complete and synthesized. Add another craft exemplar only if later drafting exposes a named uncovered writing/composition problem.
 
 
 
