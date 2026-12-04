@@ -103,6 +103,19 @@ This is a validity requirement:
 
 If a section arrangement makes this boundary less obvious, change the section arrangement.
 
+### T1.5 — No false contrast / strawman rhetoric
+
+The user clarified that contrast constructions are **not banned outright**. They are acceptable when a real competing interpretation exists and rejecting it improves precision.
+
+The prohibited failure mode is:
+- inventing an obviously weak interpretation X;
+- claiming “this is not X” when X is actually true;
+- using that false denial only to make Y sound like the important contribution.
+
+For this article, it is true that the study substantially expands robustness evidence **and** that its central methodological contribution is geometry-adaptive surrogate selection. The manuscript must state both accurately when both matter. It must not deny the expanded-evidence contribution merely to foreground the geometry contribution.
+
+Default prose should state the positive scientific claim directly. Contrast is reserved for genuine ambiguity.
+
 ### T1.4 — Reader-facing scientific names over project history
 
 Direct bans on PA IDs, p/t shorthand, six-rep, code variables, DQN-IDS-style, meta-oracle language, known-budgeted, and publication-type adjectives are hard constraints.
