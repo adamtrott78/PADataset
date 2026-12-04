@@ -1,6 +1,6 @@
 # 17 — AR-01 Reconciliation Candidate: CWoS Operational Framing
 
-Status: **RESOLVED / ACCEPTED WITH BOUNDED AMENDMENT — 2026-12-04**
+Status: **LOCKED / CLOSED — AR-01 COMPLETE — 2026-12-04**
 
 This note reconciles AR-01 against:
 - the frozen TDSC architecture baseline;
@@ -308,3 +308,21 @@ Exemplar basis:
 - Alert Alchemy uses system-context diagrams to show upstream/downstream relation without turning the caption into a scope statement.
 
 This is the final AR-01 communication policy.
+
+
+## 14. Heuristic promoted from AR-01
+
+AR-01 produced a reusable cross-paper rule now frozen in:
+- `09_COMPOSITION_WRITING_HEURISTICS.md` as **CW-S25 — Define semantics affirmatively before corrective negation**;
+- `PROSE_STYLE_HEURISTICS.md` as **Define the positive system semantics before negating a misreading**;
+- `11_TDSC_COMPOSITION_HEURISTICS.md` as **Semantic ownership across prose, figures, and captions**.
+
+The final policy is:
+
+**positive semantic definition in prose → visual reinforcement → concise caption → corrective negation only if a real ambiguity remains.**
+
+This directly addresses both:
+- the Fig. 1 pre-deployment/live-inference ambiguity;
+- the prior manuscript's overuse of “this is not X; it is Y” rhetoric.
+
+AR-01 is closed. Reopen only if later figure review reveals a concrete communication failure in the rendered artifact.
