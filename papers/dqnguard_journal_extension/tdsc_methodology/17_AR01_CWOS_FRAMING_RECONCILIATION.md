@@ -207,19 +207,26 @@ Panel A/B labels remain internal to the evaluated mechanism:
 - Panel A: RF sensing / evidence origins;
 - Panel B: geometry-adaptive surrogate selection / target-blind boundary.
 
-### Caption boundary rule
+### Prose / figure / caption division of labor
 
-Do not write a long defensive disclaimer.
-
-Use one compact scope sentence if the rendered figure could otherwise imply that downstream reasoning is evaluated.
+The **prose immediately before Fig. 1** owns the timing and scope semantics.
 
 Preferred semantic form:
-> The wider CWoS context frames the operational role of the evaluated RF sensing system, whose known and unknown outputs feed downstream cyber/EMS reasoning.
+> After model training, surrogate selection is performed once as a pre-deployment configuration step. The selected surrogate determines the DQNGuard configuration used during live operation; incoming RF windows then follow the fixed calibrated inference path, without rerunning surrogate selection online.
 
-Timing sentence when needed:
-> Surrogate selection and DQNGuard calibration occur before deployment; live RF inference uses the resulting configured decision path.
+The **figure** reinforces this by visibly separating:
+- **Pre-deployment configuration**;
+- **Live RF inference**.
 
-The detailed claim boundary belongs in the surrounding Section II prose and later Discussion, not repeatedly in the caption.
+The **caption** remains descriptive:
+> Operationally situated DQNGuard workflow, separating pre-deployment surrogate configuration from live RF inference within the wider CWoS context. Known PA evidence and unknown behavior candidates feed downstream cyber/EMS reasoning.
+
+Do not use the caption as the first place the reader learns:
+- that surrogate selection is pre-deployment;
+- that downstream reasoning is contextual;
+- that the selector is not executed per live RF window.
+
+Those semantics must already be established in prose.
 
 ## 9. QR-CWoS terminology caution
 
@@ -273,10 +280,31 @@ Frozen interpretation:
 - deployment then runs the already configured RF inference path.
 
 This distinction matters for operational interpretation:
-the article currently makes **no measured claim** about the computational or energy cost of surrogate selection, but that cost is not automatically a per-window battlefield inference cost because the selection step is pre-deployment.
+the article currently makes **no measured claim** about the computational or energy cost of surrogate selection. Because selection is a pre-deployment configuration step, its cost must not be presented or interpreted as a per-window live inference cost.
 
 Any future runtime/energy analysis should separately measure:
 1. pre-deployment selector/configuration cost;
 2. live per-window inference cost.
 
 AR-01 is now fully closed at the architecture level.
+
+
+## 13. Final exemplar-backed communication rule
+
+AR-01 closes with the following hierarchy:
+
+1. **Prose defines semantics.**
+   - timing, information access, and evaluated scope are stated before the figure.
+2. **Figure visualizes semantics.**
+   - nested operational context plus explicit pre-deployment/live phases.
+3. **Caption identifies the figure and reinforces the visible distinction.**
+   - no legalistic disclaimer;
+   - no first-time methodological clarification.
+
+Exemplar basis:
+- RearView and Perception-Aware localize security/design assumptions before method details;
+- KARMA carries unevaluated operational/interface boundaries in prose/Discussion;
+- vCNN uses concise descriptive captions and introduces service semantics in prose;
+- Alert Alchemy uses system-context diagrams to show upstream/downstream relation without turning the caption into a scope statement.
+
+This is the final AR-01 communication policy.
