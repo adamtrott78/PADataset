@@ -17,7 +17,7 @@ Priority:
 
 ## AR-01 — Cyber/EW / CWoS operational framing
 **Priority:** P0  
-**Status:** RESOLVED — ACCEPTED WITH BOUNDED AMENDMENT
+**Status:** LOCKED / CLOSED
 
 User concern:
 the article must preserve and strengthen the battlefield rationale for DQNGuard, especially the role of rapid RF sensing and open-world inference in cyberspace windows of superiority.
@@ -40,6 +40,8 @@ Resolution:
 4. geometry-adaptive surrogate selection and DQNGuard calibration are explicitly pre-deployment; the selector is not shown as a per-window live inference operation;
 5. timing and scope semantics are defined in prose before Fig. 1; the figure visually separates pre-deployment configuration from live inference; the caption stays concise and descriptive rather than carrying first-time clarification;
 6. full battlefield hierarchy/LLM/vehicle/CWoS-estimation pipeline remains excluded.
+
+Promoted heuristic: **positive semantic definition in prose → visual reinforcement → concise caption → corrective negation only for a genuine remaining ambiguity**.
 
 ---
 
