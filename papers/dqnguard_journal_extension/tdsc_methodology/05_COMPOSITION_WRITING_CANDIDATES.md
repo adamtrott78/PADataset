@@ -57,6 +57,8 @@ Role:
 
 ## CW-3 — Invisible Finger: Practical Electromagnetic Interference Attack on Touchscreen-based Electronic Devices
 
+**Status: COMPLETE — durable card: `composition_exemplars/CW03_INVISIBLE_FINGER.md`**
+
 Venue:
 IEEE Symposium on Security and Privacy, 2022.
 
