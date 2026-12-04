@@ -602,6 +602,8 @@ Active style constraints:
 - no code-shaped prose;
 - no project-history jargon;
 - no repetitive “not X but Y” templates;
+- use contrast only to reject a real, plausible competing interpretation;
+- never invent a strawman X or deny a statement that is factually true merely to dramatize Y;
 - no generic “journal novelty / journal evidence” wording;
 - no “six-rep” shorthand;
 - no DQN-IDS-style label;
