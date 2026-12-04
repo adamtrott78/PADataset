@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Candidate only: confirm release authorship and final archival citation before moving this file to repository-root CITATION.cff."
+title: "DQNGuard / PADataset"
+type: software
+authors:
+  - family-names: Trott
+    given-names: Adam
+  - family-names: Popillo
+    given-names: Cameron
+  - family-names: Bastian
+    given-names: Nathaniel D.
+  - family-names: Zhou
+    given-names: Roulin
+  - family-names: Kul
+    given-names: Gokhan
+repository-code: "https://github.com/adamtrott78/PADataset"
+keywords:
+  - radio-frequency
+  - open-set recognition
+  - cybersecurity
+  - DQNGuard

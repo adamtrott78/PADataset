@@ -10,10 +10,41 @@ import sys
 PLACEHOLDER = re.compile(r"<[^>]+>")
 ID_RE = re.compile(r"^[A-Za-z0-9_.-]+/[a-z0-9][a-z0-9-]{2,49}$")
 
+# Current Kaggle dataset license tokens, checked against the official kaggle-cli
+# dataset metadata documentation on 2026-12-04. Re-check before publication.
+KAGGLE_DATASET_LICENSES = {
+    "CC0-1.0",
+    "CC-BY-SA-3.0",
+    "CC-BY-SA-4.0",
+    "CC-BY-NC-SA-4.0",
+    "GPL-2.0",
+    "ODbL-1.0",
+    "DbCL-1.0",
+    "copyright-authors",
+    "other",
+    "unknown",
+    "CC-BY-4.0",
+    "CC-BY-NC-4.0",
+    "PDDL",
+    "CC-BY-3.0",
+    "CC-BY-3.0-IGO",
+    "US-Government-Works",
+    "CC-BY-NC-SA-3.0-IGO",
+    "CDLA-Permissive-1.0",
+    "CDLA-Sharing-1.0",
+    "CC-BY-ND-4.0",
+    "CC-BY-NC-ND-4.0",
+    "ODC-BY-1.0",
+    "LGPL-3.0",
+    "AGPL-3.0",
+    "FDL-1.3",
+    "EU-ODP-Legal-Notice",
+    "apache-2.0",
+    "GPL-3.0",
+}
 
 def fail(message: str) -> None:
     raise RuntimeError(message)
-
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Fail-closed preflight for Kaggle dataset-metadata.json.")
@@ -42,8 +73,11 @@ def main() -> int:
     licenses = data.get("licenses")
     if not isinstance(licenses, list) or len(licenses) != 1:
         fail("Kaggle metadata must contain exactly one approved license entry.")
-    if not isinstance(licenses[0], dict) or not str(licenses[0].get("name", "")).strip():
-        fail("Kaggle license entry must contain a non-empty name.")
+    if not isinstance(licenses[0], dict):
+        fail("Kaggle license entry must be an object.")
+    license_name = str(licenses[0].get("name", "")).strip()
+    if license_name not in KAGGLE_DATASET_LICENSES:
+        fail(f"Unsupported Kaggle dataset license token: {license_name!r}")
 
     root = args.staging_root.resolve() if args.staging_root else None
     resources = data.get("resources", [])
@@ -61,9 +95,8 @@ def main() -> int:
         if root and not (root / rp).is_file():
             fail(f"Declared Kaggle resource does not exist: {rel}")
 
-    print(f"KAGGLE_METADATA=PASS id={dataset_id} resources={len(resources or [])}")
+    print(f"KAGGLE_METADATA=PASS id={dataset_id} resources={len(resources or [])} license={license_name}")
     return 0
-
 
 if __name__ == "__main__":
     try:
