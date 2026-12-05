@@ -133,3 +133,36 @@ Do not add a new backbone-error/KR decomposition paragraph, table value, or trai
 The existing manuscript may still define and report the ordinary Known rejection budget/metric where the current DQNGuard method and Results require it; that is not the optional AR-06 expansion.
 
 After the advisor reviews the first draft, ask whether the explicit decomposition should appear as a table value, short paragraph, supplement item, or not at all.
+
+
+---
+
+## AQ-04 — Should Figure 1 retain the explicit target-unknown banner?
+
+**Origin:** Figure 1 component review / AR-07
+
+### Question for advisor
+
+Should Figure 1 keep a dedicated visual banner stating that the target unknown is unavailable during configuration, or should that target-blind boundary be communicated more subtly through the figure structure plus the surrounding prose/caption?
+
+### Why the banner may help
+
+- the target-blind information boundary is a load-bearing validity condition;
+- it makes current-target exclusion immediately visible during a figure-only skim;
+- it reduces the risk that a reviewer assumes target examples or target outcomes influenced surrogate selection.
+
+### Why the banner may hurt
+
+- it can become the most visually salient object even though the two-geometry adaptive selector is the article's technical center of gravity;
+- it consumes vertical space in the already information-dense pre-deployment region;
+- the same semantic boundary is already defined positively in the surrounding prose and can be reinforced in the caption;
+- a heavy red treatment can read like a warning/disclaimer rather than part of the scientific mechanism.
+
+### Current recommendation
+
+Keep the target-blind boundary **semantically mandatory** but treat the dedicated red banner as a **visual-design decision**. For the first draft, use the thinner/subordinate banner in Figure 1 v4; after the advisor sees the complete paper, ask whether to:
+1. retain it;
+2. reduce it to a small boundary annotation;
+3. remove the banner and rely on prose + caption + target-exclusion styling.
+
+Do not change the underlying target-blind claim regardless of the visual choice.
