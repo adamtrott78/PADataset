@@ -260,3 +260,27 @@ This deliberately mirrors the final MILCOM hero workflow:
 standalone TikZ source compiled to vector PDF, with the manuscript including the PDF through `\includegraphics`.
 
 The target-unknown banner remains semantically required but its exact visual treatment is now also recorded as advisor question AQ-04.
+
+
+---
+
+# 12. Build verification
+
+The authoritative Figure 1 source was compiled successfully with the documented standalone-TikZ command:
+
+```bash
+latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error \
+  hero_dqnguard_geometry_pipeline_v4.tex
+```
+
+Verified outputs:
+- vector PDF generated successfully;
+- review PNG generated from the PDF;
+- no image-generation output is required for publication.
+
+The final MILCOM DQNGuard hero used the same publication pattern:
+- standalone TikZ source: `papers/milcom2026/figures/hero_figure/hero_dqnguard_pipeline_s22_tikz.tex`;
+- compiled vector asset: `hero_dqnguard_pipeline_s22_tikz.pdf`;
+- manuscript inclusion: `\includegraphics[width=\textwidth]{figures/hero_figure/hero_dqnguard_pipeline_s22_tikz.pdf}`.
+
+Therefore the TDSC Figure 1 reproducibility contract intentionally mirrors the already successful MILCOM workflow.
