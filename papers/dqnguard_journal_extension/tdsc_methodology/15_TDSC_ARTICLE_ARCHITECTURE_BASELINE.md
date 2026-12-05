@@ -54,7 +54,10 @@ Jobs:
 - define target unknown, surrogate behavior, candidate surrogate, known behavior/class;
 - explain the OTA/eight-channel evidence path at the level needed for the new method;
 - define the known-rejection budget and original fixed-surrogate configuration;
-- define the target-blind information boundary before solution details;
+- define the **target-blind information boundary** before solution details;
+- distinguish the lifecycle stages: known-only backbone training/model selection → candidate-surrogate evidence → geometry-adaptive selection → DQNGuard configuration → live RF inference → evaluation-only target outcomes;
+- state that historical outcomes from other target behaviors may fit the cross-target switch, while no samples, labels, or outcomes from the current target unknown influence its surrogate choice;
+- define finite labeled candidate-surrogate availability as a pre-deployment assumption;
 - distinguish pre-deployment configuration from live RF inference;
 - state the exact surrogate-selection problem.
 
@@ -80,15 +83,18 @@ candidate-surrogate selection problem
 
 The two geometries are the scientific concepts. Scores and selectors operationalize them.
 
+For the cross-target switch, historical outcomes from other target behaviors may be used during fitting; the current held-out target's samples, labels, and outcomes remain unavailable to its own surrogate choice. The full-data threshold refit is deployment-form configuration only and is not used to report performance on the same historical cases.
+
 ### V. Experimental Design
 
 Jobs:
 - five behaviors;
 - 20 ordered target–surrogate directions;
 - six replications and exact partition/training-seed semantics;
-- target isolation;
+- target isolation with known-only backbone checkpoint selection and target-open validation disabled;
 - DQNGuard, RF-adapted DQN-IDS, VarMax;
 - surrogate-recall baseline;
+- leave-one-target-out switch-threshold fitting with current-target outcomes revealed only after choices are fixed;
 - ideal geometry selector and ideal all-surrogate selector as retrospective non-deployable diagnostics;
 - Unknown F1, Known rejection, OSR macro-F1;
 - statistical reporting.
@@ -120,13 +126,14 @@ Required jobs:
 - explain why confidence-space and feature-space geometry complement one another;
 - answer the practitioner question about clustering-based RF OSR without anti-clustering rhetoric;
 - interpret Known rejection as a co-equal operating cost;
-- explain target-blind deployment/information constraints;
+- explain the target-blind information boundary and pre-deployment/live-inference lifecycle;
 - interpret residual failures/regret;
-- bound candidate-surrogate availability and generalization;
+- bound the finite labeled candidate-surrogate availability assumption;
+- bound generalization beyond the historical target behaviors;
 - clearly localized limitations;
 - concise data/code availability statement if retained.
 
-The exact handling of backbone-only known-class error is OPEN under AR-06.
+AR-06 is locked internally: Known rejection and backbone misclassification are distinct error channels. The first draft does **not** add a new backbone-error/KR decomposition surface; that optional analysis remains advisor-gated in AQ-03. Standard KR budget/metric definitions remain where required by the existing method and Results.
 
 ### VIII. Conclusion
 
