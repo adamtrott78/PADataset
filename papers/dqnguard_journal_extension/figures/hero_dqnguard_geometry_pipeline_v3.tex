@@ -1,0 +1,155 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{xcolor}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,calc,positioning}
+
+\definecolor{ink}{HTML}{36404A}
+\definecolor{contextbg}{HTML}{F5F7FA}
+\definecolor{systembg}{HTML}{FFFFFF}
+\definecolor{prebg}{HTML}{EDF4FA}
+\definecolor{livebg}{HTML}{F4F6F8}
+\definecolor{confbg}{HTML}{E0ECF7}
+\definecolor{confstroke}{HTML}{2F638F}
+\definecolor{featbg}{HTML}{E8F2E5}
+\definecolor{featstroke}{HTML}{4E7D4E}
+\definecolor{adaptbg}{HTML}{E7EEF7}
+\definecolor{targetbg}{HTML}{FFF1EF}
+\definecolor{targetstroke}{HTML}{A94442}
+\definecolor{knownbg}{HTML}{E6F1E2}
+\definecolor{unknownbg}{HTML}{F9E2DE}
+\definecolor{contextstroke}{HTML}{7B8794}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1mm,y=1mm,
+  font=\sffamily,
+  box/.style={draw=ink,fill=white,rounded corners=1mm,line width=0.45pt,
+    align=center,inner sep=1mm,font=\sffamily\fontsize{6.0}{6.7}\selectfont},
+  conf/.style={draw=confstroke,fill=confbg,rounded corners=1mm,line width=0.55pt,
+    align=center,inner sep=1mm,font=\sffamily\fontsize{6.0}{6.7}\selectfont},
+  feat/.style={draw=featstroke,fill=featbg,rounded corners=1mm,line width=0.55pt,
+    align=center,inner sep=1mm,font=\sffamily\fontsize{6.0}{6.7}\selectfont},
+  adapt/.style={draw=confstroke,fill=adaptbg,rounded corners=1mm,line width=0.65pt,
+    align=center,inner sep=1mm,font=\sffamily\fontsize{6.0}{6.7}\selectfont},
+  arr/.style={-{Stealth[length=1.6mm,width=1.1mm]},draw=ink,line width=0.55pt},
+  confarr/.style={-{Stealth[length=1.6mm,width=1.1mm]},draw=confstroke,line width=0.58pt},
+  featarr/.style={-{Stealth[length=1.6mm,width=1.1mm]},draw=featstroke,line width=0.58pt},
+  configarr/.style={-{Stealth[length=1.6mm,width=1.1mm]},draw=contextstroke,dashed,line width=0.55pt}
+]
+
+% ------------------------------------------------------------------
+% Outer operational context: context, not a computational stage.
+% ------------------------------------------------------------------
+\fill[contextbg] (0,0) rectangle (190,84);
+\draw[contextstroke,dashed,line width=0.65pt,rounded corners=2mm] (0,0) rectangle (190,84);
+\node[anchor=west,font=\bfseries\fontsize{8.3}{9.2}\selectfont,text=ink] at (4,80.2)
+  {CWoS operational context};
+\node[anchor=west,font=\fontsize{5.7}{6.4}\selectfont,text=contextstroke] at (4,76.7)
+  {time-sensitive cyber/EMS sensing and reasoning};
+
+% ------------------------------------------------------------------
+% Evaluated system frame.
+% ------------------------------------------------------------------
+\fill[systembg] (4,6) rectangle (158,73.8);
+\draw[ink,line width=0.75pt,rounded corners=1.8mm] (4,6) rectangle (158,73.8);
+\node[anchor=west,font=\bfseries\fontsize{7.6}{8.4}\selectfont,text=ink] at (7,70.4)
+  {Evaluated RF preliminary-action sensing and open-world decision system};
+
+% Current target unknown: boundary condition, not a routed signal.
+\fill[targetbg] (8,63.2) rectangle (154,67.9);
+\draw[targetstroke,dashed,line width=0.55pt,rounded corners=0.7mm] (8,63.2) rectangle (154,67.9);
+\node[font=\fontsize{5.7}{6.3}\selectfont,text=targetstroke,align=center] at (81,65.55)
+  {\textbf{Future target unknown unavailable during configuration} --- samples, labels, and outcomes appear only after the choice is fixed};
+
+% Phase bands.
+\fill[prebg] (8,39.2) rectangle (154,61.2);
+\draw[contextstroke!65,line width=0.4pt,rounded corners=0.8mm] (8,39.2) rectangle (154,61.2);
+\node[anchor=west,font=\bfseries\fontsize{6.5}{7.2}\selectfont,text=ink] at (10,58.7)
+  {PRE-DEPLOYMENT CONFIGURATION};
+
+\fill[livebg] (8,10) rectangle (154,36.8);
+\draw[contextstroke!65,line width=0.4pt,rounded corners=0.8mm] (8,10) rectangle (154,36.8);
+\node[anchor=west,font=\bfseries\fontsize{6.5}{7.2}\selectfont,text=ink] at (10,34.2)
+  {LIVE RF INFERENCE};
+
+% ------------------------------------------------------------------
+% Pre-deployment configuration.
+% ------------------------------------------------------------------
+\node[box,text width=26mm] (configs) at (24,49.0)
+  {\textbf{Candidate surrogate configurations}\\finite labeled proxy-open pool\\candidate withheld from closed-set training};
+
+\node[conf,text width=25mm] (confgeom) at (61,54.0)
+  {\textbf{Confidence-space geometry}\\top-1 confidence; top-two gap; entropy};
+
+\node[feat,text width=25mm] (featgeom) at (61,44.5)
+  {\textbf{Feature-space geometry}\\surrogate separation from known centroids};
+
+\node[adapt,text width=25mm] (selector) at (99,49.0)
+  {\textbf{Geometry-adaptive selector}\\chooses which geometry nomination to trust};
+
+\node[box,text width=20mm] (selected) at (128,49.0)
+  {\textbf{Selected surrogate configuration}};
+
+\node[box,text width=19mm] (calibrate) at (146.0,49.0)
+  {\textbf{DQNGuard calibration}\\known + selected-surrogate evidence};
+
+\node[box,text width=24mm,font=\sffamily\fontsize{5.4}{6.0}\selectfont] (theta) at (99,58.2)
+  {cross-target switch $\theta$\\fit on other historical targets};
+
+\draw[arr] (configs.east) -- (confgeom.west);
+\draw[arr] (configs.east) -- (featgeom.west);
+\draw[confarr] (confgeom.east) -- ($(selector.west)+(0,2.2)$);
+\draw[featarr] (featgeom.east) -- ($(selector.west)+(0,-2.2)$);
+\draw[configarr] (theta.south) -- (selector.north);
+\draw[arr] (selector.east) -- (selected.west);
+\draw[arr] (selected.east) -- (calibrate.west);
+
+% ------------------------------------------------------------------
+% Live inference.
+% ------------------------------------------------------------------
+\node[box,text width=16mm] (ota) at (19,22.0)
+  {\textbf{OTA RF window}\\400k complex I/Q};
+
+\node[box,text width=20mm] (domains) at (46,22.0)
+  {\textbf{Multi-domain input}\\IQ / FFT / DCT / polar};
+
+\node[box,text width=20mm] (backbone) at (75,22.0)
+  {\textbf{Selected PA backbone}\\8-channel evidence};
+
+\node[box,text width=20mm] (guard) at (104,22.0)
+  {\textbf{Configured DQNGuard}\\fixed live decision path};
+
+\node[draw=featstroke,fill=knownbg,rounded corners=0.9mm,line width=0.5pt,
+      text width=15mm,align=center,inner sep=0.9mm,
+      font=\sffamily\fontsize{5.8}{6.4}\selectfont] (known) at (135,27.0)
+  {\textbf{Known PA evidence}};
+
+\node[draw=targetstroke,fill=unknownbg,rounded corners=0.9mm,line width=0.5pt,
+      text width=15mm,align=center,inner sep=0.9mm,
+      font=\sffamily\fontsize{5.8}{6.4}\selectfont] (unknown) at (135,17.0)
+  {\textbf{Unknown behavior candidate}};
+
+\draw[arr] (ota.east) -- (domains.west);
+\draw[arr] (domains.east) -- (backbone.west);
+\draw[arr] (backbone.east) -- (guard.west);
+\draw[arr] (guard.east) -- (known.west);
+\draw[arr] (guard.east) -- (unknown.west);
+
+% Configuration-to-live relationships.
+\draw[configarr] (selected.south) |- ($(backbone.north)+(0,1.2)$) -- (backbone.north);
+\draw[configarr] (calibrate.south) |- ($(guard.north)+(0,1.2)$) -- (guard.north);
+
+% ------------------------------------------------------------------
+% Contextual downstream consumer outside evaluated-system frame.
+% ------------------------------------------------------------------
+\node[draw=contextstroke,fill=white,rounded corners=1.2mm,line width=0.55pt,
+      text width=25mm,align=center,inner sep=1.2mm,
+      font=\sffamily\fontsize{6.2}{6.9}\selectfont] (downstream) at (174,22.0)
+  {\textbf{Downstream cyber/EMS reasoning}\\fusion, interpretation, response support};
+
+\draw[arr] (known.east) -- ++(6,0) |- ($(downstream.west)+(0,3.2)$);
+\draw[arr] (unknown.east) -- ++(6,0) |- ($(downstream.west)+(0,-3.2)$);
+
+\end{tikzpicture}
+\end{document}
