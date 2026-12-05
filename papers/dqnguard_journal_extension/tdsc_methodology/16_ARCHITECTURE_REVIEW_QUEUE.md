@@ -47,7 +47,7 @@ Promoted heuristic: **positive semantic definition in prose → visual reinforce
 
 ## AR-02 — Prior MILCOM paper is supplied with TDSC submission
 **Priority:** P0  
-**Status:** PROPOSED RESOLUTION — AWAITING USER REVIEW
+**Status:** LOCKED / CLOSED
 
 Verified IEEE Computer Society policy:
 - prior related published work must be cited;
@@ -60,7 +60,7 @@ Architecture consequence to reconcile:
 - use concise prior-work delta in Introduction rather than a study-evolution table;
 - detailed delta belongs in cover letter/submission documentation.
 
-Proposed AR-02 resolution:
+Locked AR-02 resolution:
 - attached MILCOM paper is comparison evidence, not prerequisite reading;
 - cite original DQNGuard and state predecessor → unresolved problem → present response in the Introduction;
 - keep inherited foundation needed for reader independence;
@@ -85,7 +85,7 @@ draft naturally, tolerate temporary page 13, strategically compress after comple
 
 ## AR-04 — Why problem formulation precedes Related Work
 **Priority:** P0  
-**Status:** PROPOSED BASELINE AMENDMENT — AWAITING USER REVIEW
+**Status:** LOCKED / CLOSED
 
 User request:
 explain which exemplar papers and heuristics justify Section II before Related Work.
@@ -95,7 +95,7 @@ Reconciliation requires:
 - cite exemplar patterns and synthesis heuristics;
 - decide whether baseline placement survives review.
 
-Proposed AR-04 resolution:
+Locked AR-04 resolution:
 - baseline ordering does **not** survive unchanged;
 - move Related Work to Section II;
 - move Background + Surrogate-Selection Problem to Section III;
