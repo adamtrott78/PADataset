@@ -1,0 +1,84 @@
+# 20 — Advisor Question Queue
+
+Status: **ACTIVE — POST-FIRST-DRAFT DECISION QUEUE**
+
+Purpose:
+preserve optional scientific additions that should **not** block the initial TDSC draft.
+
+Policy:
+- finish the evidence-complete initial draft first;
+- present each item to the advisor with a clear scientific benefit, cost, and scope consequence;
+- do not launch new experiments from this queue without explicit advisor/user authorization;
+- items may be added as later architecture reconciliations expose additional advisor-gated decisions.
+
+---
+
+## AQ-01 — Should we add a direct K-means / clustering runtime OSR baseline?
+
+**Origin:** AR-05
+
+### Question for advisor
+
+Would a direct K-means or centroid-distance live OSR baseline materially strengthen the TDSC submission, or would it broaden the paper beyond the surrogate-selection contribution without enough benefit?
+
+### Why it might help
+
+- signal/RF practitioners may naturally ask why live feature-space clustering is not sufficient;
+- a direct baseline could make the distinction between clustering-based rejection and DQNGuard especially concrete;
+- it could test whether a simple embedding-distance rejector remains competitive on PADataset.
+
+### Why it may not be necessary
+
+- clustering-based runtime rejection answers a different question from target-blind **pre-deployment surrogate selection**;
+- RQ3 already tests whether the feature-geometry expert alone is sufficient for surrogate selection;
+- RQ2 already compares live OSR methods;
+- the Related Work/Discussion can answer the clustering question accurately without manufacturing a weak baseline;
+- adding it requires new experiment design, threshold semantics, implementation, validation, and manuscript space.
+
+### Current recommendation
+
+**Do not add before the initial draft.**
+Ask advisor after reviewing the complete paper.
+
+---
+
+## AQ-02 — Should we add edge-compute / latency / energy measurements?
+
+**Origin:** AR-08
+
+### Question for advisor
+
+Would measured deployment-cost evidence—latency, memory, compute, or energy per live RF inference—materially strengthen the CWoS/edge-deployment claim enough to justify a new measurement campaign?
+
+### Why it might help
+
+- the Introduction motivates resource-constrained, low-latency edge sensing;
+- measured deployment cost could convert that motivation into direct feasibility evidence;
+- it could strengthen the distinction between pre-deployment configuration cost and live inference cost.
+
+### Why it may not be necessary
+
+- the central article contribution is surrogate-selection robustness, not model compression or hardware acceleration;
+- geometry-adaptive surrogate selection is pre-deployment and does not automatically add per-window selector cost;
+- hardware/energy measurements can become platform-specific and expand the paper's claim surface;
+- the initial draft deadline is short and the experiments have been frozen.
+
+### If advisor wants it
+
+Measure separately:
+1. pre-deployment surrogate-selection/configuration cost;
+2. live DQNGuard per-window inference latency;
+3. memory footprint;
+4. energy/power only if the measurement method is defensible;
+5. any alternative runtime detector cost only if a direct baseline is also authorized.
+
+### Current recommendation
+
+**Do not add before the initial draft.**
+Ask advisor after reviewing the complete paper.
+
+---
+
+# Pending additions
+
+Later reconciliation items may add advisor questions here, especially if AR-06 reveals that known-class/backbone error decomposition would require new measurement.
