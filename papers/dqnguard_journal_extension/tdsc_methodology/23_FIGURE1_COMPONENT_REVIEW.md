@@ -284,3 +284,40 @@ The final MILCOM DQNGuard hero used the same publication pattern:
 - manuscript inclusion: `\includegraphics[width=\textwidth]{figures/hero_figure/hero_dqnguard_pipeline_s22_tikz.pdf}`.
 
 Therefore the TDSC Figure 1 reproducibility contract intentionally mirrors the already successful MILCOM workflow.
+
+
+---
+
+# 13. Regression correction from reproducible v4 comparison
+
+User compared the earlier high-quality preview against the first reproducible v4 render and identified four concrete regressions.
+
+Corrections now applied in the authoritative TikZ source:
+
+1. **Pre-deployment label clearance**
+   - expanded the overall/evaluated-system height;
+   - enlarged the pre-deployment region vertically;
+   - moved the internal geometry objects downward relative to the phase label.
+
+2. **Cross-target switch → selector routing**
+   - restored a real vertical gap between the switch box and geometry-adaptive selector;
+   - restored the compact two-line switch label;
+   - the dashed arrow now has a visible run/tail and is not overlaid on either box.
+
+3. **Confidence/feature geometry separation**
+   - confidence-space geometry moved upward;
+   - feature-space geometry moved downward;
+   - a visible vertical gap now separates the two expert boxes.
+
+4. **Selected deployment configuration → live path**
+   - preserved a three-segment dashed route:
+     descend from deployment configuration → horizontal turn through the whitespace corridor above the live outputs → vertical descent directly into the configured RF decision path;
+   - the horizontal joint is no longer crowded against the Known PA evidence box.
+
+5. **Vertical-space economy**
+   - reduced bottom margins between outer context, evaluated-system frame, and live-inference region;
+   - reassigned that reclaimed space to pre-deployment configuration.
+
+The target-unknown banner itself was deliberately **not** redesigned during this correction. Its visual treatment remains deferred under AQ-04 so immediate geometry defects can be judged independently first.
+
+Latest standalone TikZ compile after these corrections: **PASS**.
