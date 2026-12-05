@@ -171,7 +171,7 @@ Draft-surface constraint: do not add a new backbone-error/KR decomposition discu
 
 ## AR-07 — What “deployment / information boundary” means
 **Priority:** P1  
-**Status:** PROPOSED RESOLUTION — AWAITING USER REVIEW
+**Status:** LOCKED / CLOSED
 
 Need reader-facing definition:
 - what information exists when the selector is fit/used;
@@ -300,7 +300,7 @@ A figure passes only if the full prose+caption+visual system lets the reviewer e
 
 ## AR-14 — Contributions ↔ RQs ↔ evidence objects
 **Priority:** P1  
-**Status:** ACCEPTED
+**Status:** LOCKED / CLOSED
 
 Maintain explicit alignment:
 - C1 / RQ1 / Fig. 2 — surrogate dependence;
