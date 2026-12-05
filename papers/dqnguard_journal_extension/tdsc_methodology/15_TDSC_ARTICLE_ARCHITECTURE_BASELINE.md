@@ -40,8 +40,10 @@ Jobs:
 - VarMax;
 - learned decision heads / RF-adapted DQN-IDS;
 - RF open-set sensing;
-- clustering / feature-geometry alternatives if AR-05 supports them;
-- original DQNGuard relation where needed.
+- feature-/distance-based OSR and clustering alternatives, including RF K-means/centroid methods and their representation-dependence;
+- original DQNGuard relation where needed;
+- distinguish runtime clustering-based rejection from this article's pre-deployment feature-geometry surrogate selection;
+- establish that confidence-space and feature-space evidence are distinct families without claiming clustering is intrinsically inferior.
 
 This section functions as a deficiency/positioning map, not a literature inventory. The Introduction must already establish the surrogate-dependence problem and preview the complementary-geometry response so the literature can be interpreted against the paper's actual scientific question.
 
@@ -116,6 +118,7 @@ RQ3 is the center of gravity of the article.
 Required jobs:
 - interpret structured surrogate dependence as an operational reliability/dependability concern without repetitive wording;
 - explain why confidence-space and feature-space geometry complement one another;
+- answer the practitioner question about clustering-based RF OSR without anti-clustering rhetoric;
 - interpret Known rejection as a co-equal operating cost;
 - explain target-blind deployment/information constraints;
 - interpret residual failures/regret;
