@@ -60,7 +60,7 @@
 \fill[targetbg] (8,63.2) rectangle (154,67.9);
 \draw[targetstroke,dashed,line width=0.55pt,rounded corners=0.7mm] (8,63.2) rectangle (154,67.9);
 \node[font=\fontsize{5.7}{6.3}\selectfont,text=targetstroke,align=center] at (81,65.55)
-  {\textbf{Future target unknown unavailable during configuration} --- samples, labels, and outcomes appear only after the choice is fixed};
+  {\textbf{Target unknown unavailable during configuration} --- no target samples, labels, or outcomes influence the choice};
 
 % Phase bands.
 \fill[prebg] (8,39.2) rectangle (154,61.2);
@@ -76,8 +76,8 @@
 % ------------------------------------------------------------------
 % Pre-deployment configuration.
 % ------------------------------------------------------------------
-\node[box,text width=26mm] (configs) at (24,49.0)
-  {\textbf{Candidate surrogate configurations}\\finite labeled proxy-open pool\\candidate withheld from closed-set training};
+\node[box,text width=28mm] (configs) at (24,49.0)
+  {\textbf{Candidate surrogate\\configurations}\\one candidate withheld from backbone training};
 
 \node[conf,text width=25mm] (confgeom) at (61,54.0)
   {\textbf{Confidence-space geometry}\\top-1 confidence; top-two gap; entropy};
@@ -88,37 +88,30 @@
 \node[adapt,text width=25mm] (selector) at (99,49.0)
   {\textbf{Geometry-adaptive selector}\\chooses which geometry nomination to trust};
 
-\node[box,text width=20mm] (selected) at (128,49.0)
-  {\textbf{Selected surrogate configuration}};
-
-\node[box,text width=19mm] (calibrate) at (146.0,49.0)
-  {\textbf{DQNGuard calibration}\\known + selected-surrogate evidence};
+\node[box,text width=29mm] (deploymentcfg) at (137.0,49.0)
+  {\textbf{Selected deployment\\configuration}\\surrogate choice + DQNGuard calibration};
 
 \node[box,text width=24mm,font=\sffamily\fontsize{5.4}{6.0}\selectfont] (theta) at (99,58.2)
-  {cross-target switch $\theta$\\fit on other historical targets};
+  {\textbf{Cross-target switch $\theta$}\\fit on other target behaviors};
 
 \draw[arr] (configs.east) -- (confgeom.west);
 \draw[arr] (configs.east) -- (featgeom.west);
 \draw[confarr] (confgeom.east) -- ($(selector.west)+(0,2.2)$);
 \draw[featarr] (featgeom.east) -- ($(selector.west)+(0,-2.2)$);
 \draw[configarr] (theta.south) -- (selector.north);
-\draw[arr] (selector.east) -- (selected.west);
-\draw[arr] (selected.east) -- (calibrate.west);
+\draw[arr] (selector.east) -- (deploymentcfg.west);
 
 % ------------------------------------------------------------------
 % Live inference.
 % ------------------------------------------------------------------
 \node[box,text width=16mm] (ota) at (19,22.0)
-  {\textbf{OTA RF window}\\400k complex I/Q};
+  {\textbf{OTA RF window}\\complex I/Q};
 
 \node[box,text width=20mm] (domains) at (46,22.0)
   {\textbf{Multi-domain input}\\IQ / FFT / DCT / polar};
 
-\node[box,text width=20mm] (backbone) at (75,22.0)
-  {\textbf{Selected PA backbone}\\8-channel evidence};
-
-\node[box,text width=20mm] (guard) at (104,22.0)
-  {\textbf{Configured DQNGuard}\\fixed live decision path};
+\node[box,text width=31mm] (livepath) at (91,22.0)
+  {\textbf{Configured RF decision path}\\selected PA backbone\\+ DQNGuard};
 
 \node[draw=featstroke,fill=knownbg,rounded corners=0.9mm,line width=0.5pt,
       text width=15mm,align=center,inner sep=0.9mm,
@@ -131,22 +124,20 @@
   {\textbf{Unknown behavior candidate}};
 
 \draw[arr] (ota.east) -- (domains.west);
-\draw[arr] (domains.east) -- (backbone.west);
-\draw[arr] (backbone.east) -- (guard.west);
-\draw[arr] (guard.east) -- (known.west);
-\draw[arr] (guard.east) -- (unknown.west);
+\draw[arr] (domains.east) -- (livepath.west);
+\draw[arr] (livepath.east) -- (known.west);
+\draw[arr] (livepath.east) -- (unknown.west);
 
 % Configuration-to-live relationships.
-\draw[configarr] (selected.south) |- ($(backbone.north)+(0,1.2)$) -- (backbone.north);
-\draw[configarr] (calibrate.south) |- ($(guard.north)+(0,1.2)$) -- (guard.north);
+\draw[configarr] (deploymentcfg.south) |- ($(livepath.north)+(0,1.2)$) -- (livepath.north);
 
 % ------------------------------------------------------------------
 % Contextual downstream consumer outside evaluated-system frame.
 % ------------------------------------------------------------------
 \node[draw=contextstroke,fill=white,rounded corners=1.2mm,line width=0.55pt,
-      text width=25mm,align=center,inner sep=1.2mm,
-      font=\sffamily\fontsize{6.2}{6.9}\selectfont] (downstream) at (174,22.0)
-  {\textbf{Downstream cyber/EMS reasoning}\\fusion, interpretation, response support};
+      text width=27mm,align=center,inner sep=1.2mm,
+      font=\sffamily\fontsize{6.2}{6.9}\selectfont] (downstream) at (175,22.0)
+  {\textbf{Downstream\\cyber/EMS reasoning}\\fusion, interpretation, response support};
 
 \draw[arr] (known.east) -- ++(6,0) |- ($(downstream.west)+(0,3.2)$);
 \draw[arr] (unknown.east) -- ++(6,0) |- ($(downstream.west)+(0,-3.2)$);
