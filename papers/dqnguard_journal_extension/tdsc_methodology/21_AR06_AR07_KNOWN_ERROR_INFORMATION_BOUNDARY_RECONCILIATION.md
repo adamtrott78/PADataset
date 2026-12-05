@@ -1,6 +1,6 @@
 # 21 — AR-06 / AR-07 Reconciliation Candidate: Known-Side Error and Target-Blind Information Boundary
 
-Status: **PROPOSED — AWAITING USER REVIEW**
+Status: **LOCKED / CLOSED — USER APPROVED 2026-12-04**
 
 Purpose:
 reconcile:
@@ -389,7 +389,7 @@ Interpret the boundary as:
 
 # 12. Proposed AR-06 disposition
 
-**ACCEPT WITH METRIC-SEMANTICS CORRECTION**
+**LOCKED / CLOSED — ACCEPTED WITH METRIC-SEMANTICS CORRECTION**
 
 Freeze:
 - KR and backbone misclassification are distinct;
@@ -404,7 +404,7 @@ Add a post-first-draft advisor question on whether this exact decomposition earn
 
 # 13. Proposed AR-07 disposition
 
-**ACCEPT / LOCK TARGET-BLIND LIFECYCLE BOUNDARY**
+**LOCKED / CLOSED — TARGET-BLIND LIFECYCLE BOUNDARY ACCEPTED**
 
 Freeze:
 - target-blind information boundary as the public concept;
@@ -415,3 +415,37 @@ Freeze:
 - switching threshold is learned from other historical target outcomes under leave-one-target-out fitting;
 - full-data refit is future-deployment form only, not evidence for the reported 30 cases;
 - finite candidate-surrogate availability is an explicit assumption/limitation.
+
+
+---
+
+# 14. Final disposition
+
+User explicitly approved and locked AR-06 and AR-07.
+
+## AR-06 — LOCKED
+
+Internal scientific semantics are frozen:
+- KR and backbone misclassification are distinct;
+- backbone error is a floor on final known-label error, not on KR;
+- the 5% KR budget does not mechanically add five percentage points of error;
+- an exact rejection-induced known-accuracy loss can be computed from existing evaluator outputs if later desired.
+
+**Initial-draft constraint:** do not add a new backbone-error/KR decomposition discussion, table field, or training/model-selection interpretation before advisor review. The standard KR budget/metric remains in the manuscript where the existing method and Results require it. The optional AR-06 expansion is deferred to AQ-03.
+
+## AR-07 — LOCKED
+
+The article now uses **target-blind information boundary** as the primary validity concept.
+
+Frozen lifecycle:
+1. known-only backbone training/model selection;
+2. pre-deployment candidate-surrogate evidence;
+3. geometry-adaptive selection using a cross-target switch learned from other historical target outcomes;
+4. DQNGuard configuration;
+5. live RF inference with no per-window surrogate reselection/recalibration;
+6. evaluation-only revelation of the current target outcomes.
+
+Frozen claim:
+**no samples, labels, or outcomes from the current target unknown influence its surrogate choice.**
+
+Finite labeled candidate-surrogate availability is an explicit assumption/limitation. Full-data switch refitting is future-deployment configuration, not reported historical performance evidence.
