@@ -1,0 +1,22 @@
+{
+  "slug": "2024_yu_dqn_open_set_iiot",
+  "title": "Deep Q-Network-Based Open-Set Intrusion Detection Solution for Industrial Internet of Things",
+  "doi": "10.1109/JIOT.2023.3333903",
+  "venue": "IEEE Internet of Things Journal",
+  "analyzed_version": "IEEE Xplore published PDF",
+  "publication_details": "Vol. 11, No. 7, 1 April 2024, pp. 12536-12550",
+  "pdf_filename": "Deep_Q-Network-Based_Open-Set_Intrusion_Detection_Solution_for_Industrial_Internet_of_Things.pdf",
+  "pdf_sha256": "d38961bd2c5df2e2581140d602af87e3bd8d6de61578f28caae1aa3b4979fdbc",
+  "pdf_pages": 15,
+  "page_size": "612 x 792 pts (US Letter)",
+  "mathpix_filename": "Deep_Q-Network-Based_Open-Set_Intrusion_Detection_Solution_for_Industrial_Internet_of_Things.md",
+  "mathpix_sha256": "538ad9628a98e10f33a8d80f2e86db9f980b44742fefe64e71de5698037165ff",
+  "mathpix_complete_through_references_and_bios": true,
+  "rendered_page_count": 15,
+  "contact_sheet_created": true,
+  "figure_count": 13,
+  "table_count": 8,
+  "algorithm_blocks_observed": 2,
+  "visual_audit": "All 15 pages rendered and visually inspected; Mathpix structure cross-checked against published PDF.",
+  "verification_date": "2026-12-01"
+}

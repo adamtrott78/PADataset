@@ -1,0 +1,11 @@
+Field,MILCOM fixed-Scan reference,Journal robustness study,Journal B/C gate
+Evidence role,Historical fixed-surrogate baseline,Expanded robustness baseline,Deployable selector result
+Surrogate condition,Fixed Scan surrogate,All 20 ordered target-surrogate directions,Target-blind B/C expert gate over four candidates
+Replications,Historical MILCOM seed/configuration,6 per direction,6 per target; outer leave-one-target-out gate evaluation
+Evaluation units,4 held-out target folds,120 directional cases,30 held-out target×rep decisions
+Unknown F1,0.865,0.6975 ± 0.3056,0.9104 ± 0.1093
+Known rejection,0.050,0.0557 ± 0.0090,0.0562 ± 0.0060
+OSR macro-F1,0.881,0.8037 ± 0.1375,0.9039 ± 0.0718
+Unknown AUROC,0.891,Not frozen in canonical 120-row table,Not a gate selection metric
+Selection / calibration,Fixed surrogate; known-only 5% budget,No target-aware selector; evaluates transfer sensitivity,Rule-B margin gates Rule B vs Rule C; no held-out target outcomes at inference
+Claim boundary,Establishes fixed-surrogate DQNGuard result,Measures surrogate/seed transfer risk,Measures leakage-safe recovery of surrogate-selection performance

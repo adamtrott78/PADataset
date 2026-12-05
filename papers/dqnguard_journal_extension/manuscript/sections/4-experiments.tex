@@ -1,0 +1,82 @@
+The evaluation is designed to measure three forms of robustness: sensitivity to the target--surrogate pairing, sensitivity to the data partition, and sensitivity to backbone-training randomness. The protocol also strengthens the information boundary around the target unknown: model selection, surrogate scoring, and adaptive surrogate selection are completed before target-unknown outcomes are observed.
+
+\subsection{OTA Dataset and PA Taxonomy}
+\label{subsec:journal_dataset}
+
+The OTA corpus introduced with DQNGuard~\cite{trott2026dqnguardjournalprior} contains WiFi, Bluetooth, and Zigbee emissions exhibiting five preliminary-action behaviors: Scan, Burst, Sustain, Hop, and Replay. Captures were collected with two Ettus USRP N210 software-defined radios centered at 2.437~GHz with transmit/receive gains of 30/10~dB. Each spliced window contains 400,000 complex I/Q samples. At 12.5~MS/s, one window spans 32~ms.
+
+As described in Section~\ref{subsec:inherited_dqnguard}, each window is converted into the eight-channel IQ/FFT/DCT/polar representation and reduced to a sequence length of 16,384 by adaptive average pooling. The present experiments retain the same five-behavior taxonomy and OTA capture lineage while expanding the robustness protocol and tightening the information available during model and surrogate selection.
+
+\subsection{From Fixed-Surrogate Feasibility to Replicated Robustness}
+\label{subsec:study_evolution}
+
+The original DQNGuard study contained two distinct experimental objects that serve different purposes here. Its fixed-Scan evaluation showed that DQNGuard can achieve a strong open-set operating point when the surrogate is fixed. A separate Target--Surrogate Matrix then showed that performance can change sharply when the surrogate behavior changes. The present study rebuilds the complete Target--Surrogate evaluation with the finalized backbone-training recipe, target-quarantined model selection, and repeated data/training realizations. Table~\ref{tab:study_evolution} summarizes this progression.
+
+\begin{table*}[t]
+    \centering
+    \caption{Progression from the original DQNGuard evaluations to the present robustness study.}
+    \label{tab:study_evolution}
+    \small
+    \input{../tables/t00_study_evolution.tex}
+\end{table*}
+
+The distinction matters when historical numbers are interpreted. The original fixed-Scan headline and the original Target--Surrogate Matrix were produced by different experimental protocols. The present robustness study therefore uses the earlier results as motivation and historical reference points while drawing its quantitative conclusions from the repeated protocol defined below.
+
+\subsection{Complete Target--Surrogate Robustness Design}
+\label{subsec:complete_ts_design}
+
+For target behavior $t$, every other PA is evaluated as a candidate surrogate. The five-behavior taxonomy therefore produces
+\begin{equation}
+    5\times4=20
+\end{equation}
+ordered target--surrogate directions. For each direction, the target and surrogate are excluded from the three-class known set. The target remains quarantined until held-out evaluation.
+
+Each direction is evaluated under six robustness replications. Five replications vary the train/validation/test partition while holding the backbone training seed fixed. A sixth retains the reference partition and changes the backbone training seed, which changes model initialization and stochastic training/DataLoader behavior. The DQNGuard evaluator seed remains fixed. This design yields
+\begin{equation}
+    20\times6=120
+\end{equation}
+directional cases.
+
+The six settings are intentionally not a full factorial sweep over partition and training seeds. The five data partitions measure sensitivity to sample assignment, while the additional training-seed realization provides a targeted check of training randomness on the reference partition. Results are therefore reported both across all 120 cases and as the mean and dispersion across the six replications for each ordered target--surrogate direction.
+
+\subsection{Backbone Training and Target Isolation}
+\label{subsec:backbone_training}
+
+Every target--surrogate configuration trains the closed-set backbone on the remaining three known behaviors. The finalized backbone recipe was selected using known-validation evidence and is then reused across the robustness campaign. The current configuration allows up to 60 training epochs with early stopping, uses learning rate $7.05\times10^{-5}$, batch size 8, label smoothing 0.1, entropy-loss weight 0.1, dropout 0.3, gradient clipping at 0.5, and a plateau learning-rate scheduler.
+
+The target unknown is excluded from backbone training and checkpoint selection. Checkpoint selection uses known-validation performance only, and target-open validation is disabled. After a backbone is fixed, DQNGuard and the comparison heads operate on the corresponding held-out evidence under the information rules defined for each method. This target quarantine prevents the behavior that will serve as the true unknown from influencing the representation or surrogate-selection policy before evaluation.
+
+\subsection{Decision-Head Comparison}
+\label{subsec:method_comparison_design}
+
+The 120-case robustness table evaluates three open-set decision families:
+
+\begin{itemize}
+    \item \textbf{DQNGuard}, using the decision layer and 5\% known-rejection budget defined in Section~\ref{subsec:inherited_dqnguard};
+    \item \textbf{RF-adapted DQN-IDS}, a comparison decision head based on the confidence-state DQN formulation of Tiwari et al.; and
+    \item \textbf{VarMax}, the confidence/uncertainty decision baseline.
+\end{itemize}
+
+The DQN-IDS comparator adapts the published confidence-state decision concept to RF evidence and is evaluated as a comparison head in the current PA setting. Its role is to test the learned confidence-state alternative under RF conditions; it is not presented as a literal reproduction of the original IIoT deployment.
+
+\subsection{Surrogate-Selection Evaluation}
+\label{subsec:selector_eval}
+
+For each target behavior under each robustness replication, the four non-target behaviors are the candidate surrogates. The study therefore contains
+\begin{equation}
+    5\times6=30
+\end{equation}
+surrogate-selection cases, with four candidates in each case.
+
+We compare the geometry-adaptive selector with four target-blind reference policies: uniform random surrogate selection, the surrogate-recall baseline, the confidence-geometry selector, and the feature-geometry selector. Uniform random selection is represented by the mean performance of the four candidates within a case. Two retrospective upper bounds are also reported: the better of the two geometric selectors after outcomes are observed and the best-performing surrogate among all four candidates. These retrospective quantities are used only to measure remaining selection opportunity.
+
+The geometry-adaptive threshold follows the outer leave-one-target-out procedure in Section~\ref{subsec:crossfit}. When one target behavior is held out, all six of its selection cases are excluded while the threshold is fit on the 24 cases belonging to the other four targets. The held-out target contributes no samples or outcomes to its fitted threshold.
+
+\subsection{Metrics and Statistical Reporting}
+\label{subsec:journal_metrics}
+
+The primary unknown-detection metric is Unknown F1 (U-F1). We also report known rejection (KR), the fraction of known test samples rejected as unknown, and OSR macro-F1, which averages the known classes and the unknown class. KR is an operating-cost metric: improvement in unknown detection is useful only when known PA evidence is retained at an acceptable rate. OSR macro-F1 provides a joint summary of known-class and unknown-class performance.
+
+For the method comparison, means and sample standard deviations are computed across the 120 directional cases. Target--surrogate heatmaps report the mean across the six robustness replications for each ordered direction. Selector policies are evaluated over the 30 surrogate-selection cases. For the geometry-adaptive selector we report mean and sample standard deviation, 95\% confidence intervals for U-F1, KR, and OSR macro-F1, surrogate rank, and U-F1 regret relative to the retrospective best surrogate.
+
+The confidence intervals for the final selector are computed over the 30 held-out surrogate-selection cases. Case-level rank and regret retain the target and replication identity so that aggregate improvement can be interpreted together with residual target-specific failures.

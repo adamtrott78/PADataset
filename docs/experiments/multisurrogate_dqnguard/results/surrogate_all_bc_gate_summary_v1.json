@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "analysis_id": "mth602_surrogate_all_bc_gate_v1",
+  "task_id": "mth602-final-multisurrogate-dqnguard-v1",
+  "status": "FROZEN_STOP_RULE_MET",
+  "protocol": {
+    "outer_cv": "leave-one-target-out",
+    "targets": [
+      "PA1",
+      "PA2",
+      "PA3",
+      "PA4",
+      "PA8"
+    ],
+    "reps": [
+      "p0t0",
+      "p1t0",
+      "p2t0",
+      "p3t0",
+      "p4t0",
+      "p0t1"
+    ],
+    "decision_groups": 30,
+    "candidates_per_group": 4,
+    "target_firewall": true,
+    "gate_feature": "Rule-B top1-minus-top2 confidence_geometry_score margin over four surrogate candidates",
+    "gate_rule": "TRUST_RULE_C iff B_margin >= threshold; else TRUST_RULE_B",
+    "fold_thresholds": {
+      "PA1": 43.11987258921783,
+      "PA2": 39.37067277177854,
+      "PA3": 39.37067277177854,
+      "PA4": 39.37067277177854,
+      "PA8": 37.09454743902094
+    },
+    "final_refit_threshold": 39.37067277177854,
+    "crossfit_predictions_identical_to_final_refit": true,
+    "stop_before_tree_or_logistic": true
+  },
+  "metrics": {
+    "expert_choice_accuracy": {
+      "correct": 24,
+      "total": 30,
+      "value": 0.8
+    },
+    "disagreement_only_accuracy": {
+      "correct": 22,
+      "total": 28,
+      "value": 0.7857142857142857
+    },
+    "selected_uf1": {
+      "mean": 0.9103961213087348,
+      "sd": 0.10928507596959668,
+      "ci95": [
+        0.8695884032856123,
+        0.9512038393318574
+      ]
+    },
+    "selected_kr": {
+      "mean": 0.056167271940118946,
+      "sd": 0.006045677019237678,
+      "ci95": [
+        0.05390977904027818,
+        0.05842476483995971
+      ]
+    },
+    "selected_osr_macro_f1": {
+      "mean": 0.9039167075076544,
+      "sd": 0.07183488239759814,
+      "ci95": [
+        0.8770931215870948,
+        0.930740293428214
+      ]
+    },
+    "top1": {
+      "count": 18,
+      "total": 30
+    },
+    "top2": {
+      "count": 24,
+      "total": 30
+    },
+    "uf1_regret": {
+      "mean": 0.03142637120715231,
+      "median": 0,
+      "worst": 0.29467409776392983
+    },
+    "kr_regret": {
+      "mean": 0.00993818857743435,
+      "worst": 0.023419550878233095
+    },
+    "kr_shift_vs_random": 0.0005071986084309141
+  },
+  "paired_uf1_improvement": {
+    "vs_rule_b": {
+      "mean": 0.05695963572501552,
+      "ci95": [
+        0.019335879339315125,
+        0.09458339211071592
+      ]
+    },
+    "vs_rule_c": {
+      "mean": 0.08189400051706125,
+      "ci95": [
+        0.006602720705088272,
+        0.15718528032903423
+      ]
+    },
+    "vs_random": {
+      "mean": 0.21287089282149102,
+      "ci95": [
+        0.1436674096628908,
+        0.2820743759800912
+      ]
+    }
+  },
+  "gap_closure": {
+    "random_uf1": 0.6975252284872437,
+    "rule_b_uf1": 0.8534364855837192,
+    "rule_c_uf1": 0.8285021207916735,
+    "bc_meta_oracle_uf1": 0.9278340436972048,
+    "four_surrogate_oracle_uf1": 0.941822492515887,
+    "full_oracle_gap_closed_from_random": 0.8713601180426338,
+    "bc_meta_oracle_gap_remaining": 0.017437922388469973,
+    "rule_b_to_bc_meta_gain_closed": 0.7656116298619604
+  },
+  "tail_suppression": {
+    "c_loses_to_b_by_at_least_0_10": {
+      "cases": 7,
+      "gate_demotes_c": 7
+    },
+    "c_beats_b_by_at_least_0_10": {
+      "cases": 9,
+      "gate_promotes_c": 7
+    },
+    "PA2": {
+      "gate_B_choices": 6,
+      "total": 6,
+      "mean_gate_regret": 0.011612166541431879,
+      "rule_c_prior_mean_regret": 0.2982
+    },
+    "avoided_catastrophes": [
+      {
+        "target": "PA2",
+        "rep": "p0t1",
+        "delta_c_minus_b": -0.6689775940203189
+      },
+      {
+        "target": "PA4",
+        "rep": "p0t1",
+        "delta_c_minus_b": -0.5844045186874987
+      }
+    ]
+  },
+  "provenance": {
+    "PADataset_execution_sha": "befe383fd67c8bca8d8ce370344b33c7e13cd52f",
+    "final_non_p0t0_geometry_actions_head": "7cfe0ab61cc16785f4d267273b48a63361c595dd",
+    "canonical_direction_rows": 120,
+    "group_rows": 30,
+    "generated_on": "2026-12-01"
+  }
+}

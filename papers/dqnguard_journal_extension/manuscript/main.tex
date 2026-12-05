@@ -1,0 +1,78 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{placeins}
+\usepackage{stfloats}
+\usepackage{balance}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\newcommand{\TODO}[1]{\textbf{\textcolor{red}{[TODO: #1]}}}
+
+\graphicspath{{../figures/}{../../milcom2026/figures/hero_figure/}}
+
+\newcommand{\figref}[1]{Fig.~\ref{#1}}
+\newcommand{\tabref}[1]{Table~\ref{#1}}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+
+\title{DQNGuard: Robust Target-Blind Surrogate Selection for Open-World RF Preliminary-Action Detection}
+
+\author{Adam Trott, Cameron Popillo, Nathaniel D. Bastian, Roulin Zhou, and Gokhan Kul%
+\thanks{A. Trott and G. Kul are with the Department of Computer and Information Science, University of Massachusetts Dartmouth, Dartmouth, MA, USA.}%
+\thanks{C. Popillo and R. Zhou are with the College of Engineering, University of Massachusetts Dartmouth, Dartmouth, MA, USA.}%
+\thanks{N. D. Bastian is with the Army Cyber Institute, United States Military Academy, West Point, NY, USA.}%
+}
+
+\begin{document}
+\raggedbottom
+
+\maketitle
+
+\begin{abstract}
+\input{sections/0-abstract}
+\end{abstract}
+
+\begin{IEEEkeywords}
+open-set recognition, RF signal classification, preliminary actions, target-blind calibration, surrogate selection, robustness, deep reinforcement learning
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:introduction}
+\input{sections/1-intro}
+
+\section{Related Work}
+\label{sec:related}
+\input{sections/2-related}
+
+\section{Methodology}
+\label{sec:methodology}
+\input{sections/3-methodology}
+
+\section{Experimental Design}
+\label{sec:experiments}
+\input{sections/4-experiments}
+
+\section{Results}
+\label{sec:results}
+\input{sections/5-results}
+
+\section{Discussion and Limitations}
+\label{sec:discussion}
+\input{sections/6-discussion}
+
+\section{Conclusion}
+\label{sec:conclusion}
+\input{sections/7-conclusion}
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
