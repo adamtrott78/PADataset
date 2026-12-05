@@ -139,7 +139,7 @@ Locked AR-05 resolution:
 
 ## AR-06 — Known-rejection interpretation vs backbone classification error
 **Priority:** P1  
-**Status:** OPEN — CONCEPTUAL CHECK FIRST
+**Status:** PROPOSED RESOLUTION — AWAITING USER REVIEW
 
 User hypothesis:
 some observed known-side error may be attributable to the closed-set classifier itself, and this might establish a floor separate from OSR rejection.
@@ -157,11 +157,19 @@ Potential outputs:
 - optional error decomposition if data already exist;
 - advisor-gated follow-on measurement if it requires reruns.
 
+Proposed AR-06 resolution:
+- KR is distinct from closed-set misclassification;
+- backbone-only known error is a floor on final known-label error, not on KR;
+- the 5% KR budget does not mechanically add five percentage points to classifier error;
+- incremental known-accuracy loss from OSR rejection is `known_closed_acc - known_osr_acc`;
+- evaluator summaries already contain the required per-case fields, so an exact aggregate decomposition may require only post-processing, not model reruns;
+- whether that decomposition earns manuscript space is advisor-gated after the initial draft.
+
 ---
 
 ## AR-07 — What “deployment / information boundary” means
 **Priority:** P1  
-**Status:** OPEN — EXPLANATION / WORDING
+**Status:** PROPOSED RESOLUTION — AWAITING USER REVIEW
 
 Need reader-facing definition:
 - what information exists when the selector is fit/used;
@@ -171,6 +179,15 @@ Need reader-facing definition:
 - what candidate-surrogate availability the deployment scenario assumes.
 
 This is a validity boundary, not a claim that the paper implements the whole battlefield deployment system.
+
+Proposed AR-07 resolution:
+- use **target-blind information boundary** as the primary public concept;
+- explicitly separate backbone training, pre-deployment candidate-surrogate evidence, geometry-adaptive selection, DQNGuard configuration, live RF inference, and evaluation-only target outcomes;
+- state that the switch threshold is learned from historical outcomes of other target behaviors under leave-one-target-out fitting;
+- avoid the broader claim that no unknown outcomes are ever used;
+- freeze the precise claim: no samples, labels, or outcomes from the **current target unknown** influence its surrogate choice;
+- full-data threshold refit is future-deployment form only and is not used for reported performance;
+- finite labeled candidate-surrogate availability is an explicit deployment assumption/limitation.
 
 ---
 
