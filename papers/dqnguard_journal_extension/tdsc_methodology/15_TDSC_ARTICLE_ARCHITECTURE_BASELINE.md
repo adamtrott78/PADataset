@@ -25,35 +25,38 @@ Jobs:
 - establish the cyber/EW operational importance of RF preliminary-action sensing;
 - connect the problem to cyberspace windows of superiority without claiming that DQNGuard is the entire CWoS system;
 - explain why closed-set misclassification of novel RF behavior is dangerous to downstream reasoning;
-- identify the original DQNGuard contribution and unresolved surrogate dependence;
+- cite the original DQNGuard study, state what it established, and make the unresolved surrogate-dependence problem explicit;
 - introduce target-blind surrogate selection;
 - preview confidence-space and feature-space geometry as complementary novelty views;
+- make the predecessor → unresolved problem → present technical response legible without a study-evolution table;
 - state contributions and RQs.
 
 Operational framing is resolved by AR-01: CWoS motivates time-sensitive trustworthy RF evidence, while DQNGuard remains an RF sensing/triage layer rather than an end-to-end CWoS system.
 
-### II. Background and Surrogate-Selection Problem
-
-Jobs:
-- make inherited DQNGuard/data/model context self-contained;
-- define target unknown, surrogate behavior, candidate surrogate, known behavior/class;
-- explain the OTA/eight-channel evidence path at the level needed for the new method;
-- define the fixed-surrogate dependency;
-- define the target-blind information boundary before solution details.
-
-This section remains distinct from Related Work.
-
-### III. Related Work
+### II. Related Work
 
 Jobs:
 - position OSR/calibration;
 - VarMax;
 - learned decision heads / RF-adapted DQN-IDS;
 - RF open-set sensing;
-- original DQNGuard;
-- any clustering/feature-geometry lineage that proves necessary after AR-05 reconciliation.
+- clustering / feature-geometry alternatives if AR-05 supports them;
+- original DQNGuard relation where needed.
 
-Placement after the problem formulation is the baseline, subject to AR-04 review.
+This section functions as a deficiency/positioning map, not a literature inventory. The Introduction must already establish the surrogate-dependence problem and preview the complementary-geometry response so the literature can be interpreted against the paper's actual scientific question.
+
+### III. Background and Surrogate-Selection Problem
+
+Jobs:
+- make inherited DQNGuard/data/model context self-contained even though the MILCOM paper is supplied with the submission;
+- define target unknown, surrogate behavior, candidate surrogate, known behavior/class;
+- explain the OTA/eight-channel evidence path at the level needed for the new method;
+- define the known-rejection budget and original fixed-surrogate configuration;
+- define the target-blind information boundary before solution details;
+- distinguish pre-deployment configuration from live RF inference;
+- state the exact surrogate-selection problem.
+
+This section remains distinct from Related Work. The attached MILCOM paper is comparison evidence for novelty review, not prerequisite reading.
 
 ### IV. Target-Blind Geometry-Adaptive Surrogate Selection
 
