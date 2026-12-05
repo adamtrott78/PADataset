@@ -1,6 +1,6 @@
 # 18 — AR-02 / AR-04 Reconciliation Candidate: Extension Delta and Related-Work Placement
 
-Status: **PROPOSED — AWAITING USER REVIEW**
+Status: **LOCKED / CLOSED — USER APPROVED 2026-12-04**
 
 This note reconciles:
 - AR-02 — prior MILCOM paper supplied with the TDSC submission;
@@ -234,7 +234,7 @@ The Introduction explicitly states predecessor contribution → unresolved probl
 
 # 6. AR-02 recommended disposition
 
-**ACCEPT / LOCK after user approval**
+**LOCKED / CLOSED**
 
 The manuscript remains self-contained.
 The predecessor is cited and its limitation/new response are explicit in the Introduction.
@@ -244,7 +244,7 @@ Detailed paper-to-paper differences live in submission documentation rather than
 
 # 7. AR-04 recommended disposition
 
-**AMEND BASELINE after user approval**
+**LOCKED / CLOSED — BASELINE AMENDED**
 
 Change:
 
@@ -264,3 +264,34 @@ The key idea is preserved:
 **the problem is established before Related Work**—but it is established in the **Introduction**, not by forcing a dedicated Background section ahead of the literature.
 
 This is better supported by the TDSC exemplar set and preserves the user's preference that Background/Problem remain distinct from Related Work.
+
+
+---
+
+# 8. Final disposition
+
+User explicitly approved both reconciliation items.
+
+## AR-02 — LOCKED
+
+The original MILCOM DQNGuard paper is treated as:
+- required prior-work comparison material for submission;
+- explicitly cited scientific lineage;
+- **not** prerequisite reading.
+
+The TDSC article remains self-contained and makes the predecessor → unresolved problem → present response visible in the Introduction. Detailed paper-to-paper differences remain a submission-documentation responsibility rather than a manuscript history table.
+
+## AR-04 — LOCKED
+
+Frozen top-level sequence:
+
+I. Introduction  
+II. Related Work  
+III. Background and Surrogate-Selection Problem  
+IV. Target-Blind Geometry-Adaptive Surrogate Selection  
+V. Experimental Design  
+VI. Results  
+VII. Discussion  
+VIII. Conclusion
+
+The Introduction establishes the scientific problem and conceptual response before Related Work. Section III then supplies the detailed inherited machinery, information boundary, lifecycle, and formal surrogate-selection problem needed by Section IV.
