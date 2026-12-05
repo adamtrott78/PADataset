@@ -139,7 +139,7 @@ Locked AR-05 resolution:
 
 ## AR-06 — Known-rejection interpretation vs backbone classification error
 **Priority:** P1  
-**Status:** PROPOSED RESOLUTION — AWAITING USER REVIEW
+**Status:** LOCKED / CLOSED
 
 User hypothesis:
 some observed known-side error may be attributable to the closed-set classifier itself, and this might establish a floor separate from OSR rejection.
@@ -157,13 +157,15 @@ Potential outputs:
 - optional error decomposition if data already exist;
 - advisor-gated follow-on measurement if it requires reruns.
 
-Proposed AR-06 resolution:
+Locked AR-06 resolution:
 - KR is distinct from closed-set misclassification;
 - backbone-only known error is a floor on final known-label error, not on KR;
 - the 5% KR budget does not mechanically add five percentage points to classifier error;
 - incremental known-accuracy loss from OSR rejection is `known_closed_acc - known_osr_acc`;
 - evaluator summaries already contain the required per-case fields, so an exact aggregate decomposition may require only post-processing, not model reruns;
 - whether that decomposition earns manuscript space is advisor-gated after the initial draft.
+
+Draft-surface constraint: do not add a new backbone-error/KR decomposition discussion before advisor review. Keep the ordinary KR budget/metric where scientifically required; defer the new decomposition/interpretation surface to AQ-03.
 
 ---
 
@@ -180,7 +182,7 @@ Need reader-facing definition:
 
 This is a validity boundary, not a claim that the paper implements the whole battlefield deployment system.
 
-Proposed AR-07 resolution:
+Locked AR-07 resolution:
 - use **target-blind information boundary** as the primary public concept;
 - explicitly separate backbone training, pre-deployment candidate-surrogate evidence, geometry-adaptive selection, DQNGuard configuration, live RF inference, and evaluation-only target outcomes;
 - state that the switch threshold is learned from historical outcomes of other target behaviors under leave-one-target-out fitting;
