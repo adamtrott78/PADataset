@@ -127,5 +127,9 @@ can be computed by post-processing existing results without model retraining.
 
 ### Current recommendation
 
-**Do not block the initial draft.**
-Use precise metric semantics in the draft now. Ask advisor afterward whether the exact decomposition earns a table value, short paragraph, supplement item, or no additional surface.
+**Keep this entire additional decomposition behind the advisor gate.**
+Do not add a new backbone-error/KR decomposition paragraph, table value, or training/model-selection discussion to the initial draft.
+
+The existing manuscript may still define and report the ordinary Known rejection budget/metric where the current DQNGuard method and Results require it; that is not the optional AR-06 expansion.
+
+After the advisor reviews the first draft, ask whether the explicit decomposition should appear as a table value, short paragraph, supplement item, or not at all.
