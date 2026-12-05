@@ -97,8 +97,9 @@ Pipeline:
 **Candidate surrogate configurations**
 → complementary geometry views
 → **geometry-adaptive selector**
-→ **selected surrogate configuration**
-→ **DQNGuard calibration**
+→ **selected deployment configuration**
+
+The final configuration box combines the selected surrogate choice with DQNGuard calibration so the figure does not over-fragment the pre-deployment pipeline.
 
 Candidate-configuration box explicitly states:
 - finite labeled proxy-open pool;
@@ -133,13 +134,10 @@ Pipeline:
 
 **OTA RF window**
 → **IQ / FFT / DCT / polar**
-→ **selected PA backbone**
-→ **configured DQNGuard**
+→ **configured RF decision path** (selected PA backbone + DQNGuard)
 → **Known PA evidence** OR **Unknown behavior candidate**.
 
-Dashed vertical arrows connect:
-- selected surrogate configuration → selected PA backbone;
-- DQNGuard calibration → configured DQNGuard.
+A dashed configuration arrow connects the selected deployment configuration to the fixed live decision path.
 
 This makes the configuration/live relationship visible without putting the selector in the live path.
 
@@ -216,3 +214,30 @@ The following remain visual-design decisions, not scientific architecture questi
 - final two-column height.
 
 No scientific semantics should change during rendering without reopening the corresponding architecture item.
+
+
+---
+
+# 10. First render self-review
+
+The initial v3 render was inspected before user review.
+
+Corrections already applied:
+- removed the old visual implication that one backbone feeds all surrogate candidates;
+- simplified the candidate-configuration box to prevent text overload;
+- combined selected-surrogate choice and DQNGuard calibration into one **Selected deployment configuration** box;
+- combined the selected backbone and configured DQNGuard into one **Configured RF decision path** box for live inference;
+- removed dataset-specific sample-count clutter from the OTA box;
+- replaced awkward automatic word breaks with explicit layout;
+- retained the cross-target switch as a dashed fitting input rather than live evidence;
+- retained the target-unknown boundary as a banner rather than a routed data object;
+- kept downstream cyber/EMS reasoning outside the evaluated-system frame but inside the CWoS context.
+
+Current self-assessment:
+- the lifecycle split is immediately legible;
+- the two geometries dominate the pre-deployment selection story;
+- the target-blind boundary is visible without becoming the main visual;
+- the live path is substantially simpler than v2;
+- the outer CWoS context is subordinate to the evaluated mechanism.
+
+No component is locked until user review.
