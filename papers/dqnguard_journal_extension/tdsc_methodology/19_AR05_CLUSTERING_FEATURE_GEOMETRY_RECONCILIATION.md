@@ -1,6 +1,6 @@
 # 19 — AR-05 Reconciliation Candidate: Clustering, K-means, and Feature-Geometry Alternatives
 
-Status: **PROPOSED — AWAITING USER REVIEW**
+Status: **LOCKED / CLOSED — USER APPROVED 2026-12-04**
 
 Purpose:
 reconcile the recurring practitioner question:
@@ -292,7 +292,7 @@ a clustering runtime baseline can be proposed later if the advisor believes dire
 
 # 13. Proposed AR-05 disposition
 
-**ACCEPT WITH BOUNDED RELATED-WORK / DISCUSSION AMENDMENT**
+**LOCKED / CLOSED — ACCEPTED WITH BOUNDED RELATED-WORK / DISCUSSION AMENDMENT**
 
 Add clustering/distance-based OSR as a legitimate related-work family and explicitly distinguish its role from DQNGuard's pre-deployment feature-geometry selector.
 
@@ -305,3 +305,22 @@ Freeze these claims:
 - our own RQ3 evidence, not generic literature, must prove that neither geometry alone suffices in the present task;
 - no energy/runtime superiority claim;
 - no new clustering experiment before the initial draft.
+
+
+---
+
+# 14. Final disposition
+
+User explicitly approved AR-05.
+
+AR-05 is locked with these constraints:
+- K-means / feature-distance OSR remains a legitimate related-work family;
+- the article does not use clustering as a strawman;
+- feature geometry is described as representation-dependent, not inherently inferior;
+- the DQNGuard feature-geometry selector remains a **pre-deployment surrogate-selection expert**, not the live rejector;
+- confidence-space geometry is framed as complementary evidence;
+- the present RQ3 evidence must establish complementarity;
+- no unmeasured K-means energy/runtime inferiority claim;
+- no new K-means experiment before the initial draft.
+
+The question of adding a direct K-means runtime baseline after the first draft is moved to the durable advisor-question queue.
