@@ -82,3 +82,50 @@ Ask advisor after reviewing the complete paper.
 # Pending additions
 
 Later reconciliation items may add advisor questions here, especially if AR-06 reveals that known-class/backbone error decomposition would require new measurement.
+
+
+---
+
+## AQ-03 — Should we add an explicit known-side error decomposition?
+
+**Origin:** AR-06
+
+### Question for advisor
+
+Would the paper benefit from explicitly decomposing known-side error into:
+- backbone-only known-class error;
+- additional accuracy loss caused by OSR rejection;
+- total post-rejection known error?
+
+### Why it might help
+
+- prevents readers from interpreting KR as total known-side error;
+- makes the 5% known-rejection budget operationally precise;
+- separates classifier limitations from open-set routing cost;
+- could strengthen the CWoS argument about preserving useful known evidence.
+
+### Why it may not be necessary
+
+- KR and OSR macro-F1 already expose the principal operating tradeoff;
+- adding another metric family may increase table/Discussion complexity;
+- the article's central contribution is surrogate selection, not error-accounting methodology.
+
+### Existing data status
+
+The evaluator already writes:
+- `known_closed_acc`;
+- `known_osr_acc`;
+- `known_reject_rate`
+
+for each case.
+
+Therefore, if the frozen final-study `osr_summary.csv` files remain available, the key incremental quantity
+
+`known_closed_acc - known_osr_acc`
+
+can be computed by post-processing existing results without model retraining.
+
+### Current recommendation
+
+**Do not block the initial draft.**
+Use precise metric semantics in the draft now. Ask advisor afterward whether the exact decomposition earns a table value, short paragraph, supplement item, or no additional surface.
