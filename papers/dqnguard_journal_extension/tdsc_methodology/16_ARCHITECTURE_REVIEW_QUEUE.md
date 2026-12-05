@@ -107,7 +107,7 @@ Locked AR-04 resolution:
 
 ## AR-05 — Clustering / K-means / multi-domain feature-geometry alternative
 **Priority:** P0/P1  
-**Status:** PROPOSED RESOLUTION — AWAITING USER REVIEW
+**Status:** LOCKED / CLOSED
 
 User concern:
 signal practitioners naturally ask why feature-space clustering alone is not sufficient for anomaly detection / CWoS use.
@@ -126,7 +126,7 @@ unless evidence supports the claim.
 Need:
 targeted literature review before changing Related Work or claims.
 
-Proposed AR-05 resolution:
+Locked AR-05 resolution:
 - treat K-means / feature-distance OSR as legitimate, not a strawman;
 - explain that its effectiveness depends on useful learned geometry and an added rejection/calibration rule;
 - distinguish runtime clustering-based rejection from this article's pre-deployment feature-geometry surrogate selection;
