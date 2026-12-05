@@ -131,9 +131,22 @@ Required jobs:
 - bound the finite labeled candidate-surrogate availability assumption;
 - bound generalization beyond the historical target behaviors;
 - clearly localized limitations;
-- concise data/code availability statement if retained.
+- concise data/code availability statement.
 
 AR-06 is locked internally: Known rejection and backbone misclassification are distinct error channels. The first draft does **not** add a new backbone-error/KR decomposition surface; that optional analysis remains advisor-gated in AQ-03. Standard KR budget/metric definitions remain where required by the existing method and Results.
+
+### Data and Code Availability surface
+
+Use one compact **Data and Code Availability** paragraph at the end of Discussion, immediately before Conclusion.
+
+It should:
+- point to the public PADataset/code repository and public dataset location once finalized;
+- identify the availability of regeneration/evaluation materials at a reader-facing level;
+- use a persistent dataset DOI/citation if one exists at submission time;
+- avoid internal CSV/JSON/SHA/run-ID/checkpoint provenance;
+- avoid becoming a contribution bullet or standalone reproducibility narrative.
+
+Exact URLs/citations remain unfrozen until the public package is finalized.
 
 ### VIII. Conclusion
 
@@ -141,7 +154,7 @@ Jobs:
 - restate the operational problem;
 - restate target-blind geometry-adaptive response;
 - couple Unknown F1 gains with Known rejection;
-- reiterate the wider cyber/EW/CWoS significance at the evidence-supported level;
+- reiterate the wider cyber/EW/CWoS significance at the evidence-supported level, using the AR-01 boundary that DQNGuard supplies RF evidence to downstream reasoning rather than implementing the full CWoS system;
 - state residual boundary succinctly;
 - end on dependable open-world RF sensing significance, not a future-work list.
 
@@ -182,6 +195,8 @@ Preferred caption semantics:
 
 Whether the pre-deployment/live split ultimately renders as two visual lanes, two subpanels, or one annotated flow remains deferred to figure review.
 
+AR-09 is closed: the outer CWoS frame and downstream cyber/EMS reasoning cue are retained because they communicate operational context, while the inner evaluated mechanism remains visually dominant. Figure review may change rendering, not this semantic boundary.
+
 ### Figure 2 — replicated target–surrogate matrix
 Primary RQ1 evidence proving structured surrogate dependence.
 
@@ -192,10 +207,12 @@ Exact U-F1 / KR / OSR macro-F1 for DQNGuard, RF-adapted DQN-IDS, and VarMax.
 Exact results for random selection, surrogate-recall baseline, confidence-geometry selector, feature-geometry selector, geometry-adaptive selector, and retrospective ideal diagnostics. Conventional readable layout required.
 
 ### Figure 3 — geometry-adaptive regime map
-Primary RQ3 mechanism/evidence figure. Must make expert disagreement, threshold direction, correct switching, incorrect switching, and need for adaptation immediately legible.
+Primary RQ3 mechanism/evidence figure. Must make expert disagreement, threshold direction, correct switching, incorrect switching, and need for adaptation immediately legible. This figure must prove complementarity from the present study rather than relying on literature claims.
 
 ### Figure 4 — residual-risk matrix
 Primary RQ4 evidence. Must localize where the adaptive policy fails and by how much.
+
+Its job is specifically **surrogate-selection residual risk / U-F1 regret**, not decomposition of backbone error, Known rejection, or all sources of system error. The optional AR-06 known-side decomposition remains advisor-gated and does not expand Figure 4 in the initial draft.
 
 ## Removed from default main text
 
@@ -245,3 +262,13 @@ Working drafting policy:
 - compress only after the full scientific story exists;
 - target a final paper near 12 formatted pages;
 - cut duplicated evidence before cutting definitions, information-boundary explanation, RQ setup, figure interpretation, or limitations.
+
+
+## Advisor-gated post-draft additions
+
+The initial draft does **not** add new measurement campaigns for:
+- direct K-means runtime OSR comparison;
+- edge compute / latency / memory / energy;
+- explicit known-side error decomposition.
+
+These remain in `20_ADVISOR_QUESTION_QUEUE.md` and may be authorized only after advisor review of the complete first draft.
