@@ -195,7 +195,7 @@ Locked AR-07 resolution:
 
 ## AR-08 — Optional lightweight edge-compute / energy evidence
 **Priority:** P2  
-**Status:** DEFERRED / ADVISOR-GATED
+**Status:** LOCKED / CLOSED — DEFERRED TO ADVISOR GATE
 
 Potential value:
 support edge-deployment relevance with latency, compute, memory, or energy evidence.
@@ -206,35 +206,33 @@ Risks:
 - four-day initial-draft deadline;
 - may broaden scope away from frozen contribution.
 
-Current recommendation:
-do not block initial draft.
-Record as optional advisor decision after draft review.
-
-A no-new-experiment argument remains available:
-geometry-based surrogate selection occurs before live target deployment; it need not add per-window clustering/search cost to the deployed DQNGuard inference path.
+Locked resolution:
+- no edge-compute/latency/memory/energy experiment before the initial draft;
+- keep AQ-02 as a post-draft advisor decision;
+- any future measurement must separate pre-deployment configuration cost from live per-window inference cost;
+- make no efficiency claim without measurements.
 
 ---
 
 ## AR-09 — Figure 1 operational framing vs mechanism clarity
 **Priority:** P1  
-**Status:** OPEN FOR FIGURE REVIEW
+**Status:** LOCKED / CLOSED — RENDERING REMAINS FOR FIGURE REVIEW
 
 User agrees:
 surrogate-selector logic deserves its own clear visual and the old all-in-one hero was too sprawling.
 
-Question:
-whether to include CWoS/downstream context in Fig. 1.
-
-Baseline bias:
-keep Fig. 1 focused on evidence origins + selector + target-blind boundary.
-Operational CWoS significance belongs mainly in prose.
-A small downstream-context cue is admissible only if it does not dilute the mechanism.
+Locked resolution:
+AR-01 already resolved this dependency.
+- retain the light outer **CWoS operational context** frame;
+- retain one **downstream cyber/EMS reasoning** consumer;
+- keep the evaluated pre-deployment/live DQNGuard mechanism visually dominant;
+- rendering may change during figure review, but the semantic context/mechanism boundary is frozen.
 
 ---
 
 ## AR-10 — Figure 3 must prove geometric complementarity
 **Priority:** P0/P1  
-**Status:** ACCEPTED REQUIREMENT
+**Status:** LOCKED / CLOSED — REQUIREMENT FROZEN
 
 Figure 3 is the visual heart of RQ3.
 
@@ -253,20 +251,24 @@ This requirement is frozen; rendering remains open.
 
 ## AR-11 — Figure 4 residual failure and error attribution
 **Priority:** P1  
-**Status:** OPEN WITH AR-06 DEPENDENCY
+**Status:** LOCKED / CLOSED
 
 Figure 4 must show exactly:
 - where geometry-adaptive selection fails;
 - by how much;
 - where it succeeds.
 
-If known-class backbone error could otherwise be confused with OSR rejection error, clarify the metric semantics in prose/caption. Add new decomposition only if justified by AR-06.
+Locked resolution:
+- Figure 4 remains an RQ4 **surrogate-selection regret/residual-risk** figure;
+- it does not decompose backbone error, Known rejection, or all system error;
+- AR-06's optional known-side decomposition is advisor-gated and excluded from the initial figure;
+- prose must avoid attributing every residual system error to surrogate selection.
 
 ---
 
 ## AR-12 — Minimal figure count / no clutter
 **Priority:** P1  
-**Status:** ACCEPTED
+**Status:** LOCKED / CLOSED
 
 Default main-text inventory remains intentional and sparse.
 Do not add figures until figure review demonstrates a missing reader job.
@@ -282,7 +284,7 @@ Removed default artifacts remain removed:
 
 ## AR-13 — Holistic figure-review protocol
 **Priority:** P1  
-**Status:** ACCEPTED / BASELINE CODIFIED
+**Status:** LOCKED / CLOSED — BASELINE CODIFIED
 
 Reviewer starts with zero local figure knowledge and reads sequentially:
 intro prose → figure → caption → figure → continuation/interpretation → optional return to figure.
@@ -312,44 +314,38 @@ Do not force one contribution bullet per RQ if that creates artificial symmetry.
 
 ## AR-15 — Reproducibility / GitHub handling
 **Priority:** P1/P2  
-**Status:** OPEN — SMALL SURFACE PREFERRED
+**Status:** LOCKED / CLOSED — SMALL SURFACE
 
 User preference:
 make code/data public but avoid an internal-provenance-heavy section.
 
-Baseline recommendation:
-one concise **Data and Code Availability** statement/paragraph, with repository/data link or formal repository citation.
-No CSV/JSON/SHA/run-ID discussion.
-No reproducibility contribution bullet by default.
-
-Need final placement and IEEE-compatible link/citation form later.
+Locked resolution:
+- one concise **Data and Code Availability** paragraph at the end of Discussion, immediately before Conclusion;
+- include the public code/PADataset repository and public dataset location when finalized;
+- prefer a persistent dataset DOI/formal citation if available at submission time;
+- no CSV/JSON/SHA/run-ID/checkpoint provenance in manuscript prose;
+- no reproducibility contribution bullet;
+- exact URLs/citations remain open only until the public package is finalized.
 
 ---
 
 ## AR-16 — Conclusion must return to CWoS operational significance
 **Priority:** P1  
-**Status:** ACCEPTED SUBJECT TO AR-01
+**Status:** LOCKED / CLOSED
 
-Conclusion should reconnect:
-- target-blind unknown handling;
-- preservation of known evidence;
-- geometry-adaptive robustness;
-to the time-sensitive downstream RF/cyber sensing role established in the Introduction.
-
-Do not claim end-to-end CWoS creation or autonomous command.
+Locked resolution:
+Conclusion reconnects target-blind unknown handling, preservation of known evidence, and geometry-adaptive robustness to time-sensitive downstream cyber/EMS reasoning under the AR-01 CWoS boundary. It does not claim end-to-end CWoS creation or autonomous command.
 
 ---
 
 ## AR-17 — Discussion wording
 **Priority:** P2  
-**Status:** ACCEPTED
+**Status:** LOCKED / CLOSED
 
 Avoid awkward repeated-root phrase such as “dependence as a dependability issue.”
 
-Preferred job:
-explain **why surrogate dependence threatens reliable open-world operation**.
-
-Exact wording later.
+Locked job:
+explain **why surrogate dependence threatens reliable open-world operation**. Exact prose remains a drafting decision; avoid repeated-root phrasing such as “dependence as a dependability issue.”
 
 ---
 
