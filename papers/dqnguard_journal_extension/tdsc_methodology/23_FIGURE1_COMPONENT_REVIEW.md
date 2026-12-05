@@ -233,6 +233,8 @@ Corrections already applied:
 - retained the target-unknown boundary as a banner rather than a routed data object;
 - kept downstream cyber/EMS reasoning outside the evaluated-system frame but inside the CWoS context.
 
+Reproducible publication candidate: `figures/hero_dqnguard_geometry_pipeline_v4.tex`.
+
 Current self-assessment:
 - the lifecycle split is immediately legible;
 - the two geometries dominate the pre-deployment selection story;
@@ -241,3 +243,20 @@ Current self-assessment:
 - the outer CWoS context is subordinate to the evaluated mechanism.
 
 No component is locked until user review.
+
+
+---
+
+# 11. Reproducibility / publication asset rule
+
+The image-generation preview used during rapid visual iteration is **not** a publication asset.
+
+The reproducible publication candidate is:
+- source: `figures/hero_dqnguard_geometry_pipeline_v4.tex`;
+- output: `figures/hero_dqnguard_geometry_pipeline_v4.pdf`;
+- build contract: `figures/README.md`.
+
+This deliberately mirrors the final MILCOM hero workflow:
+standalone TikZ source compiled to vector PDF, with the manuscript including the PDF through `\includegraphics`.
+
+The target-unknown banner remains semantically required but its exact visual treatment is now also recorded as advisor question AQ-04.
