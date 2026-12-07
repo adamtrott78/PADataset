@@ -10,17 +10,9 @@
 \usepackage{placeins}
 \usepackage{stfloats}
 \usepackage{balance}
+\usepackage{url}
 
-\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
-    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
-
-\newcommand{\TODO}[1]{\textbf{\textcolor{red}{[TODO: #1]}}}
-
-\graphicspath{{../figures/}{../../milcom2026/figures/hero_figure/}}
-
-\newcommand{\figref}[1]{Fig.~\ref{#1}}
-\newcommand{\tabref}[1]{Table~\ref{#1}}
-\newcommand{\secref}[1]{Section~\ref{#1}}
+\graphicspath{{../figures/}}
 
 \title{DQNGuard: Robust Target-Blind Surrogate Selection for Open-World RF Preliminary-Action Detection}
 
@@ -32,47 +24,49 @@
 
 \begin{document}
 \raggedbottom
-
 \maketitle
 
 \begin{abstract}
-\input{sections/0-abstract}
+\input{sections/tdsc/00_abstract}
 \end{abstract}
 
 \begin{IEEEkeywords}
-open-set recognition, RF signal classification, preliminary actions, target-blind calibration, surrogate selection, robustness, deep reinforcement learning
+open-set recognition, RF sensing, preliminary actions, surrogate selection, confidence-space geometry, feature-space geometry, robustness
 \end{IEEEkeywords}
 
 \section{Introduction}
 \label{sec:introduction}
-\input{sections/1-intro}
+\input{sections/tdsc/01_introduction}
 
 \section{Related Work}
 \label{sec:related}
-\input{sections/2-related}
+\input{sections/tdsc/02_related_work}
 
-\section{Methodology}
-\label{sec:methodology}
-\input{sections/3-methodology}
+\section{Background and Surrogate-Selection Problem}
+\label{sec:problem}
+\input{sections/tdsc/03_background_problem}
+
+\section{Target-Blind Geometry-Adaptive Surrogate Selection}
+\label{sec:geometry_method}
+\input{sections/tdsc/04_geometry_method}
 
 \section{Experimental Design}
 \label{sec:experiments}
-\input{sections/4-experiments}
+\input{sections/tdsc/05_experimental_design}
 
 \section{Results}
 \label{sec:results}
-\input{sections/5-results}
+\input{sections/tdsc/06_results}
 
 \section{Discussion and Limitations}
 \label{sec:discussion}
-\input{sections/6-discussion}
+\input{sections/tdsc/07_discussion}
 
 \section{Conclusion}
 \label{sec:conclusion}
-\input{sections/7-conclusion}
+\input{sections/tdsc/08_conclusion}
 
 \balance
 \bibliographystyle{IEEEtran}
 \bibliography{references}
-
 \end{document}

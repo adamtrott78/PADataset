@@ -1,0 +1,39 @@
+The replicated study changes how surrogate-open calibration should be interpreted in DQNGuard. Surrogate identity produces large, repeatable changes across ordered behavior pairs, so a single globally fixed surrogate can hide target-specific tail risk. Surrogate choice is therefore a first-class component of the open-set decision process rather than an incidental implementation setting.
+
+\subsection{Complementary Geometric Evidence}
+\label{subsec:discussion_complementarity}
+
+Confidence-space geometry and feature-space geometry inspect different consequences of a candidate surrogate. Confidence-space geometry measures changes in classifier-output structure through top-1 confidence, top-two separation, and entropy. Feature-space geometry measures how the same surrogate occupies the learned embedding relative to known-class centroids. Confidence geometry can remain useful when novelty changes the decision surface without producing clean centroid separation; feature geometry can remain useful when the confidence response is a poor guide to the best surrogate.
+
+This feature-space view should not be conflated with runtime clustering. It neither discovers live behavior clusters nor changes the configured RF decision path. It is computed during predeployment from permitted candidate-surrogate and known evidence, and it supplies one nomination to the selector. The empirical complementarity of the two views is conceptually separate from the confidence-margin mechanism that switches between their nominations.
+
+The confidence-margin signal should be interpreted as a regime indicator, not a calibrated probability that either geometric view is correct. Across held-out target folds, the scalar rule chooses the higher-Unknown-F1 view in 24/30 cases and suppresses every observed feature-geometry loss of at least 0.10 Unknown F1 relative to confidence geometry. The remaining Hop/Partition~1 error shows that the switch localizes rather than eliminates selection risk.
+
+\subsection{Operating-Point Interpretation}
+\label{subsec:discussion_kr}
+
+The adaptive selector's Unknown-F1 gain occurs with Known rejection of 0.0562, close to the random-surrogate expectation of 0.0557 and the underlying 5\% calibration budget. That budget is implemented as the 95th percentile of known calibration scores; it does not guarantee exactly 5\% rejection on held-out known data. Unknown detection and known-evidence retention compete at the thresholded operating point, so Unknown F1 must be interpreted together with Known rejection and the resulting OSR macro-F1 of 0.9039.
+
+VarMax Surrogate-all illustrates the same tradeoff from another direction. Across 120 directional cases, it has slightly higher mean Unknown F1 than unselected fixed-surrogate DQNGuard, but substantially higher Known rejection and lower OSR macro-F1. For RF triage, the positive objective is a useful unknown-detection operating point that preserves known evidence for downstream reasoning; the three metrics therefore describe complementary deployment behavior.
+
+\subsection{Target Quarantine and Deployment Boundary}
+\label{subsec:discussion_leakage}
+
+During each outer fold, the switching threshold is learned from the other four target behaviors, where observed outcomes identify which geometric nomination is better. All six cases belonging to the held-out target are excluded. The held-out target's samples, labels, Unknown F1, Known rejection, and OSR macro-F1 remain unavailable until its surrogate decisions are fixed. The reported performance therefore estimates a cross-target switching rule, not a target-specific threshold fitted after observing the unknown.
+
+After evaluation, a full-data refit over the 30 historical target--replication cases produces a deployment-form scalar threshold and happens to reproduce the 30 cross-fitted decisions. Reported performance nevertheless remains bound to outer-fold decisions. Candidate-surrogate features, known-only calibration evidence, and frozen models are permitted at predeployment; true-target observations or outcomes are not.
+
+\subsection{Relationship to VarMax Surrogate-all}
+
+VarMax Surrogate-all allows multiple pseudo-open sources to contribute within one fixed scoring architecture and uses predicted-class banded percentile thresholds. DQNGuard instead uses surrogate evidence while fitting its learned decision head, so changing the surrogate can change both the nonlinear score function and threshold space. Raw scores from separately fitted configurations are therefore not directly comparable across surrogates.
+
+Geometry-adaptive surrogate selection operates one level earlier. It compares target-blind properties of candidate configurations and chooses which candidate will supply proxy-open evidence to DQNGuard. The selected configuration then calibrates its rejection threshold from known samples under the same 5\% budget.
+
+\subsection{Limitations}
+\label{subsec:limitations}
+
+The evidence covers Scan, Burst, Sustain, Hop, and Replay from one over-the-air corpus and capture lineage. It does not establish invariance across radios, environments, collection campaigns, or independent datasets. The method also assumes a finite candidate-surrogate pool and does not generate a proxy unknown when no suitable external surrogate exists. Its geometry switch is learned from only five target identities, and the worst residual regret remains 0.2947. Finally, the RF-adapted DQN-IDS confidence head characterizes an adaptation to common RF evidence, not a reproduction of the original intrusion-detection deployment. These boundaries motivate evaluation on independent RF corpora, broader candidate pools, and multi-class unknown sets while preserving the same target-quarantine constraint.
+
+\subsection{Data and Code Availability}
+
+The PADataset, experiment manifests, canonical result tables, and figure-regeneration sources are maintained in the public project repository. The archival dataset identifier and submission-specific availability statement will be finalized before publication.

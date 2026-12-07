@@ -1,0 +1,86 @@
+Geometry-adaptive surrogate selection evaluates the four candidate surrogates defined in Section~\ref{sec:problem} through two target-blind views. Confidence-space geometry measures changes in the classifier's output structure, and feature-space geometry measures separation in the learned representation. The method first produces one nomination from each view and then uses a cross-target confidence-margin rule to select the deployed DQNGuard configuration.
+
+\subsection{Candidate-Surrogate Evidence}
+\label{subsec:candidate_evidence}
+
+For each candidate surrogate, the trained backbone produces confidence statistics and learned embeddings from permitted known and surrogate samples. These quantities are computed during pre-deployment configuration. The current target unknown remains withheld, so candidate scoring cannot use its samples, labels, or measured open-set performance.
+
+\subsection{Complementary Geometric Evidence for Surrogate Selection}
+\label{subsec:selectors}
+
+Two target-blind views of the candidate surrogate configurations are used. The first measures how strongly surrogate samples perturb the classifier's confidence structure. The second measures separation in the learned feature representation. These views are complementary because a useful surrogate need not be characterized by a clean centroid separation in feature space, while confidence-space evidence can itself become unreliable for particular target--surrogate representations.
+
+\subsubsection{Confidence-space geometry}
+
+For candidate surrogate $s$, let $\Delta P_1(s)$ denote the decrease in top-1 softmax confidence relative to known calibration samples, $\Delta G_{12}(s)$ the decrease in the top-two probability gap, and $\Delta H(s)$ the increase in predictive entropy. Each quantity is standardized across the four candidate surrogates for the same target and robustness replication. The \emph{confidence-geometry shift score} is
+\begin{equation}
+    g_{\mathrm{conf}}(s)
+    =
+    z\!\left(\Delta P_1(s)\right)
+    +
+    z\!\left(\Delta G_{12}(s)\right)
+    +
+    z\!\left(\Delta H(s)\right).
+    \label{eq:confidence_shift_score}
+\end{equation}
+Larger values indicate a stronger open-like change in classifier confidence geometry. The confidence-geometry selector nominates
+\begin{equation}
+    s_{\mathrm{conf}}
+    =
+    \arg\max_{s\in\mathcal{S}_{t}} g_{\mathrm{conf}}(s).
+    \label{eq:confidence_selector}
+\end{equation}
+
+\subsubsection{Feature-space geometry}
+
+The second view uses the 256-dimensional backbone embedding. Known calibration samples define the known-class centroid geometry for each candidate configuration. Surrogate samples are then evaluated by their centroid margin relative to that known geometry. Let $g_{\mathrm{feat}}(s)$ denote the median centroid margin of candidate surrogate $s$; larger values indicate stronger separation from the known feature manifold. The feature-geometry selector nominates
+\begin{equation}
+    s_{\mathrm{feat}}
+    =
+    \arg\max_{s\in\mathcal{S}_{t}} g_{\mathrm{feat}}(s).
+    \label{eq:feature_selector}
+\end{equation}
+
+Confidence-space and feature-space geometry provide different evidence about whether a candidate surrogate is informative. Confidence geometry can expose open-like behavior even when the learned embedding does not separate into simple, clean centroids. Feature geometry provides an independent separation signal when the confidence response enters a regime in which its strongest candidate is not the better surrogate. The adaptive selector below uses a confidence-space regime indicator to decide which nomination to trust.
+
+\subsection{Geometry-Adaptive Surrogate Selection}
+\label{subsec:bc_gate}
+
+Let $g_{\mathrm{conf},(1)}$ and $g_{\mathrm{conf},(2)}$ be the largest and second-largest confidence-geometry shift scores among the four candidates. Their difference,
+\begin{equation}
+    m_{\mathrm{conf}}
+    =
+    g_{\mathrm{conf},(1)}
+    -
+    g_{\mathrm{conf},(2)},
+    \label{eq:confidence_margin}
+\end{equation}
+measures how strongly the leading confidence-geometry candidate separates from its runner-up. The margin serves as a regime indicator, not as a direct measure of target performance.
+
+The \emph{geometry-adaptive surrogate selector} uses threshold $\theta$ to choose between the two target-blind nominations:
+\begin{equation}
+s_{\mathrm{adapt}}
+=
+\begin{cases}
+s_{\mathrm{feat}}, & m_{\mathrm{conf}}\geq\theta,\\
+s_{\mathrm{conf}}, & m_{\mathrm{conf}}<\theta.
+\end{cases}
+\label{eq:geometry_adaptive_selector}
+\end{equation}
+A lower confidence-geometry margin therefore retains the confidence-space nomination. Once the margin reaches the fitted threshold, the selector switches to the feature-space nomination. Neither nomination nor the switching variable uses samples, labels, or outcomes from the held-out target unknown.
+
+\subsection{Cross-Target Threshold Fitting}
+\label{subsec:crossfit}
+
+The switching threshold is evaluated with outer leave-one-target-out cross-validation. Each of the five target behaviors contributes six robustness replications. To evaluate one held-out target, all six of its surrogate-selection cases are removed. The threshold is fit on the remaining 24 cases from the other four target behaviors, where the observed outcomes identify which geometric selector produced the higher held-out Unknown F1. That fitted threshold is then applied unchanged to the six cases of the held-out target.
+
+This procedure yields a threshold decision for every target without using that target's outcomes to tune its selector. At inference for the held-out target, the selector receives only the four confidence-geometry scores, four feature-geometry scores, their two surrogate nominations, and the confidence-geometry margin. Target samples, target labels, Unknown F1, Known rejection, and OSR macro-F1 are unavailable until after the surrogate choice is fixed.
+
+The five outer-fold thresholds vary modestly across the held-out targets. After cross-fitted evaluation is complete, refitting the scalar threshold on all 30 historical cases gives $\theta=39.370673$ and happens to reproduce the same 30 surrogate decisions. All performance estimates in this study use the outer-cross-validated decisions; the full-data refit is retained only as the deployment-form rule after evaluation.
+
+\subsection{Diagnostic Selection Bounds}
+\label{subsec:selection_bounds}
+
+Two non-deployable quantities measure the remaining selection opportunity. The \emph{geometry selector upper bound} chooses, after outcomes are observed, whichever geometry nomination achieved the higher Unknown F1. The \emph{ideal surrogate upper bound} chooses the highest-Unknown-F1 candidate among all four surrogate configurations. These diagnostics use evaluation-only outcomes and are never treated as deployable methods.
+
+

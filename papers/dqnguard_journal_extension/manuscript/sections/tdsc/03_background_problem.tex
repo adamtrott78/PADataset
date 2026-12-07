@@ -1,0 +1,60 @@
+\subsection{RF Preliminary Actions as Open-World Evidence}
+
+An RF preliminary action is an observable behavior that may precede, enable, or contextualize a later cyber, electromagnetic-spectrum, or cyber-physical effect. The evaluated behaviors are Scan, Burst, Sustain, Hop, and Replay. Scan represents discovery-like activity across an observed band. Burst contains repeated short transmission intervals separated by quiet gaps. Sustain represents persistent occupied-channel activity. Hop captures frequency-agile dwell and revisit behavior. Replay represents repeated waveform or template behavior. These categories provide precursor-level evidence for downstream reasoning; subsequent systems determine attack-technique hypotheses and response actions.
+
+The RF Preliminary Actions Dataset (PADataset) contains Wi-Fi, Bluetooth, and Zigbee observations across digital and over-the-air pathways and three signal-to-noise-ratio regimes. Digital windows are generated at 20 MS/s with 400,000 in-phase and quadrature samples, corresponding to 20 ms. The same 400,000 samples are transmitted and recorded over the air at 12.5 MS/s, corresponding to 32 ms. Each window is represented through raw in-phase and quadrature (IQ) samples, Fast Fourier Transform (FFT) components, Discrete Cosine Transform (DCT) coefficients, and polar magnitude and phase. The resulting eight channels are pooled to length 16,384 and processed by the multi-domain preliminary-action backbone inherited from DQNGuard~\cite{trott2026dqnguardjournalprior,wei2024multidomain}.
+
+Within the wider CWoS context, this backbone and its open-set decision layer form an RF sensing and triage component. A retained known prediction becomes preliminary-action evidence for downstream cyber or electromagnetic-spectrum reasoning. A rejected window becomes an unknown behavior candidate that can be preserved for analyst review, label development, or later model revision. The evaluated output is therefore an evidence-routing decision: preserve a supported known label or preserve uncertainty through an explicit unknown route.
+
+\subsection{Open-World Failure and Operating Cost}
+
+Let \(\mathcal{P}\) denote the five preliminary-action behaviors and let \(\mathcal{K}\subset\mathcal{P}\) be the classes available to a closed-set backbone in one evaluation condition. For an RF window \(x\), the backbone produces logits \(z=f_{\theta}(x)\), softmax probabilities \(p=\operatorname{softmax}(z)\), a closed-set prediction \(\hat{y}=\arg\max_k p_k\), and a learned feature representation \(h(x)\). A closed-set decision always returns one of the labels in \(\mathcal{K}\). An open-set decision adds an unknown outcome:
+\begin{equation}
+    \hat{y}_{\mathrm{osr}}(x)
+    \in \mathcal{K}\cup\{\texttt{unknown}\}.
+    \label{eq:osr_output}
+\end{equation}
+
+The failure considered in this article occurs when a behavior outside \(\mathcal{K}\) reaches the classifier. The formulation covers adversarial activity, benign novelty, protocol-dependent variation, and effects induced by equipment or propagation conditions, regardless of attacker knowledge of the classifier. Assigning that window to a known class corrupts the evidence supplied downstream. Rejecting every difficult window would avoid some false-known assignments but would also remove legitimate known evidence. Unknown F1 measures detection of the held-out behavior, Known rejection measures the fraction of known test samples incorrectly routed as unknown, and OSR macro-F1 summarizes performance across the known classes and the unknown class.
+
+DQNGuard controls this tradeoff through known-only budgeted thresholding. It converts predicted-class confidence-, variance-, and energy-derived statistics into an unknown score \(r(x)\). For a known-rejection budget \(\beta\), the operating threshold is
+\begin{equation}
+    \tau_{\beta}
+    =
+    Q_{1-\beta}
+    \left(
+        r(x)\mid x\in\mathcal{D}_{\mathrm{cal}}^{\mathrm{known}}
+    \right),
+    \label{eq:known_budget}
+\end{equation}
+where \(Q\) denotes a calibration quantile. The experiments use \(\beta=0.05\), placing the threshold at the 95th percentile of known-calibration unknown scores. This budget constrains calibration; the realized Known rejection on held-out known samples is measured separately.
+
+\subsection{Target, Surrogate, and Known Behaviors}
+
+DQNGuard uses labeled proxy-open evidence while the behavior that will later appear as the true unknown remains unavailable. We call the unavailable behavior the \emph{target unknown} and the proxy-open behavior the \emph{surrogate}. For target \(t\in\mathcal{P}\), the eligible surrogate set is
+\begin{equation}
+    \mathcal{S}_{t}
+    =
+    \mathcal{P}\setminus\{t\}.
+    \label{eq:candidate_surrogates}
+\end{equation}
+Each candidate \(s\in\mathcal{S}_{t}\) defines a DQNGuard configuration in which \(s\) supplies surrogate-open evidence and
+\begin{equation}
+    \mathcal{K}_{t,s}
+    =
+    \mathcal{P}\setminus\{t,s\}
+    \label{eq:known_set}
+\end{equation}
+forms the three-class known set. Reversing \(t\) and \(s\) changes both the unknown behavior and the known set, so it defines a different ordered direction.
+
+If target outcomes were available, the best surrogate could be chosen retrospectively by comparing the four resulting open-set performances. Those outcomes become visible only after a configuration is selected and evaluated. A usable policy must therefore select one candidate from \(\mathcal{S}_{t}\) using evidence available before the current target unknown is observed. The selected configuration is judged by Unknown F1 together with Known rejection and OSR macro-F1; target performance remains evaluation-only information.
+
+\subsection{Target-Blind Information Boundary}
+
+The target-blind information boundary separates permissible configuration evidence from evaluation-only outcomes. Backbone training and model selection use the known classes, with the target withheld. Candidate-surrogate confidence and feature evidence may be computed during pre-deployment configuration. Historical outcomes from other target behaviors may be used to fit the cross-target switching rule. Samples, labels, statistics, and outcomes from the current target unknown remain unavailable until its surrogate choice and DQNGuard configuration are fixed.
+
+After model training, surrogate selection is performed once as a pre-deployment configuration step. The selected surrogate determines the DQNGuard configuration used during live operation; incoming RF windows then follow the fixed calibrated inference path without rerunning surrogate selection online. Fig.~\ref{fig:hero_geometry} places this pre-deployment configuration and live decision path within the wider CWoS context. Known preliminary-action evidence and unknown behavior candidates then pass to downstream cyber or electromagnetic-spectrum reasoning.
+
+
+The resulting problem is to choose one of four candidate-surrogate configurations from permissible confidence-space and feature-space evidence while preserving the 5\% calibration budget and withholding the current target unknown. The next section develops the two geometric views and the cross-target rule that chooses between their surrogate nominations.
+
