@@ -63,7 +63,15 @@ Current preserved recomposed manuscript remains a comparison baseline, not a dis
 - `11_TDSC_COMPOSITION_HEURISTICS.md` — integrated pre-architecture TDSC composition policy
 - `12_USER_REVIEW_CROSSWALK.md` — directive-by-directive crosswalk of the Dec. 2 manual critique into the architecture policy
 
-These are methodology inputs only. They do not authorize manuscript rewriting yet.
+These files established the methodology inputs. The user has now authorized manuscript planning under the ratified Step 1 register.
+
+Current composition authorities:
+- `15_TDSC_ARTICLE_ARCHITECTURE_BASELINE.md` — preserved pre-ratification architecture baseline;
+- `20_ADVISOR_QUESTION_QUEUE.md` — active and closed advisor-review items;
+- `24_STEP1_AUTHORITATIVE_DECISION_REGISTER.md` — **current authority for all locked manuscript decisions**;
+- `25_STEP2_MANUSCRIPT_SKELETON.md` — current section/argument/evidence skeleton awaiting user review.
+
+When an older methodology or architecture file conflicts with file 24, file 24 governs.
 
 Additional methodology files:
 - `04_COMPOSITION_WRITING_EXEMPLAR_PROTOCOL.md`
