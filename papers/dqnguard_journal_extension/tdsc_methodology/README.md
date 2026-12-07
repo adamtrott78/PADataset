@@ -69,7 +69,7 @@ Current composition authorities:
 - `15_TDSC_ARTICLE_ARCHITECTURE_BASELINE.md` — preserved pre-ratification architecture baseline;
 - `20_ADVISOR_QUESTION_QUEUE.md` — active and closed advisor-review items;
 - `24_STEP1_AUTHORITATIVE_DECISION_REGISTER.md` — **current authority for all locked manuscript decisions**;
-- `25_STEP2_MANUSCRIPT_SKELETON.md` — current section/argument/evidence skeleton awaiting user review.
+- `25_STEP2_MANUSCRIPT_SKELETON.md` — **locked section/argument/evidence skeleton; Step 3 begins with the Introduction**.
 
 When an older methodology or architecture file conflicts with file 24, file 24 governs.
 
