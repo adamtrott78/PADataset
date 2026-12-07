@@ -1,6 +1,6 @@
 # 20 — Advisor Question Queue
 
-Status: **ACTIVE — POST-FIRST-DRAFT DECISION QUEUE**
+Status: **ACTIVE — POST-FIRST-DRAFT DECISION QUEUE; AQ-04 CLOSED**
 
 Purpose:
 preserve optional scientific additions that should **not** block the initial TDSC draft.
@@ -10,6 +10,18 @@ Policy:
 - present each item to the advisor with a clear scientific benefit, cost, and scope consequence;
 - do not launch new experiments from this queue without explicit advisor/user authorization;
 - items may be added as later architecture reconciliations expose additional advisor-gated decisions.
+
+---
+
+## Ratified review gates added 2026-12-07
+
+These questions remain for advisor review but do not block the first complete draft:
+
+1. Should Known rejection ever be incorporated or discussed as part of training, rather than remaining a calibration/evaluation operating constraint?
+2. Is the journal extension sufficiently distinguished from the MILCOM conference contribution?
+3. Should the operational/battlefield framing be increased or reduced in the submitted article?
+
+The 12-page policy, 95% confidence-interval policy, and Figure 1 banner are no longer open advisor questions.
 
 ---
 
@@ -137,7 +149,7 @@ After the advisor reviews the first draft, ask whether the explicit decompositio
 
 ---
 
-## AQ-04 — Should Figure 1 retain the explicit target-unknown banner?
+## AQ-04 — CLOSED: Figure 1 target-unknown banner
 
 **Origin:** Figure 1 component review / AR-07
 
@@ -158,11 +170,6 @@ Should Figure 1 keep a dedicated visual banner stating that the target unknown i
 - the same semantic boundary is already defined positively in the surrounding prose and can be reinforced in the caption;
 - a heavy red treatment can read like a warning/disclaimer rather than part of the scientific mechanism.
 
-### Current recommendation
+### Final disposition
 
-Keep the target-blind boundary **semantically mandatory** but treat the dedicated red banner as a **visual-design decision**. For the first draft, use the thinner/subordinate banner in Figure 1 v4; after the advisor sees the complete paper, ask whether to:
-1. retain it;
-2. reduce it to a small boundary annotation;
-3. remove the banner and rely on prose + caption + target-exclusion styling.
-
-Do not change the underlying target-blind claim regardless of the visual choice.
+**CLOSED by user ratification on 2026-12-07.** Retain and lock the corrected Figure 1, including the current banner. The target-blind semantic boundary remains mandatory. Any later cosmetic change requires the user to reopen the locked figure explicitly.
