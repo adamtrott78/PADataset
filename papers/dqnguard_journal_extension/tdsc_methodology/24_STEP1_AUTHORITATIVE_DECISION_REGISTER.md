@@ -240,6 +240,9 @@ Superseded values:
 
 - The corrected reproducible geometry-pipeline hero figure is locked.
 - Figure 1 is the first figure and is numbered by order of appearance/mention.
+- Preferred placement is a top-of-page float at the top of page 2.
+- If the Introduction's necessary length makes top-of-page 2 placement untenable without harming the prose, the accepted fallback is the top of page 3.
+- Do not force the figure into a mid-page placement or damage the Introduction merely to hit page 2.
 - Its red target-unknown banner is accepted; the prior banner advisor question is closed.
 - The target-blind semantic boundary remains mandatory regardless of future cosmetic edits.
 - The final handoff must identify the exact source and asset location; the user will also supply Figure 1 to the dot.
