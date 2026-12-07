@@ -1,6 +1,6 @@
 # DQNGuard TDSC Step 2 — Authoritative Manuscript Skeleton
 
-Status: **STEP 2 INITIAL BASELINE — DERIVED FROM RATIFIED STEP 1**
+Status: **LOCKED — USER RATIFIED 2026-12-07**
 
 Purpose: Fix the article’s section order, argument flow, evidence placement, visual introductions, and approximate page allocation before section prose is drafted and locked.
 
@@ -80,7 +80,7 @@ Present the four locked contributions separately: dependence characterization, c
 
 State RQ1–RQ4 compactly. Make RQ3 the center of gravity without diminishing the evidence needed by RQ1, RQ2, and RQ4.
 
-Figure 1 may be first mentioned at the end of the present-response paragraph or in Section III once the lifecycle terminology has been defined. The final placement should favor comprehension over the desire to display the hero figure immediately.
+Figure 1 should be mentioned early enough for final LaTeX assembly to place the wide figure as a top-of-page float. Preferred placement is the **top of page 2**. If the Introduction's necessary length makes that placement untenable without distorting or overcompressing the prose, the accepted fallback is the **top of page 3**. The figure must remain at the top of its page rather than being forced into a crowded mid-page position. Its formal explanatory introduction may be completed in Section III after lifecycle terminology is defined.
 
 ## 5. II. Related Work
 
@@ -283,6 +283,14 @@ Do not end with a future-work list.
 
 ## 12. Visual and table appearance order
 
+### Figure 1 page-placement rule
+
+- Preferred: top of page 2.
+- Accepted fallback: top of page 3 when required by the Introduction's necessary length.
+- Preserve top-of-page placement in either case.
+- During final IEEEtran assembly, treat Figure 1 as a top-priority wide float and adjust only non-substantive local spacing before considering prose compression.
+- Do not move Figure 1 later merely to simplify LaTeX float handling.
+
 Provisional order, governed by first mention:
 
 1. **Figure 1:** locked operational geometry pipeline.
@@ -319,9 +327,9 @@ For each section, lock:
 - visual/table introduction and interpretation;
 - remaining advisor gates.
 
-## 14. Step 2 completion criteria
+## 14. Step 2 completion and next action
 
-Step 2 is complete when the user ratifies:
+Step 2 was fully ratified by the user on 2026-12-07, including:
 - section order;
 - section jobs;
 - RQ placement;
@@ -331,4 +339,4 @@ Step 2 is complete when the user ratifies:
 - visual/table appearance order;
 - section drafting/locking order.
 
-After ratification, begin Step 3 with the Introduction.
+Next action: begin Step 3 with the Introduction. Draft the section under this locked skeleton, then present it for exact-prose review and section lock.
