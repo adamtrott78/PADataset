@@ -3,7 +3,7 @@ The evaluation measures surrogate dependence, robustness to data and training va
 \subsection{Dataset and Capture Conditions}
 \label{subsec:journal_dataset}
 
-The PADataset corpus used in the original DQNGuard study contains Wi-Fi, Bluetooth, and Zigbee emissions exhibiting Scan, Burst, Sustain, Hop, and Replay~\cite{trott2026dqnguardjournalprior}. Captures use two Ettus USRP N210 software-defined radios centered at 2.437~GHz with transmit and receive gains of 30 and 10~dB. Each over-the-air window contains 400,000 complex samples recorded at 12.5~MS/s and therefore spans 32~ms. The digital source windows contain the same number of samples generated at 20~MS/s, corresponding to 20~ms. The experiments retain the pooled representation length of 16,384 described in Section~\ref{sec:problem}.
+The evaluation uses the PADataset corpus and signal representation described in Section~\ref{sec:problem}. The evaluated over-the-air (OTA) captures were collected using two Ettus USRP N210 software-defined radios centered at 2.437~GHz, with transmit and receive gains of 30 and 10~dB, respectively.
 
 \subsection{Complete Ordered-Direction Study}
 \label{subsec:complete_ts_design}
@@ -12,15 +12,15 @@ Each behavior is evaluated as the target unknown with each of the other four beh
 \begin{equation}
     5\times4=20
 \end{equation}
-ordered target--surrogate directions. Target and surrogate exchange changes the unknown behavior and the three-class known set, so the reverse pairing is a separate direction.
+ordered target--surrogate directions. Exchanging the target and surrogate changes both the unknown behavior and the three-class known set, so the reverse pairing defines a separate direction.
 
-Each direction is evaluated under six robustness replications. Five replications vary the train, validation, and test partition while holding the backbone training seed fixed. The sixth retains the reference partition and changes the backbone training seed, affecting initialization, stochastic training operations, and DataLoader ordering. The DQNGuard evaluator seed remains fixed. The complete fixed-surrogate experiment therefore contains
+Each direction is evaluated under six robustness replications. Five replications use distinct training, validation, and test partitions while holding the backbone training seed fixed. The sixth retains the reference partition and changes the backbone training seed, affecting initialization, stochastic training operations, and DataLoader ordering. The DQNGuard evaluator seed remains fixed. The complete fixed-surrogate experiment therefore contains
 \begin{equation}
     20\times6=120
 \end{equation}
 directional cases.
 
-The design is not a full factorial sweep over partition and training seeds. The five partitions measure sensitivity to sample assignment, while the additional training-seed replication provides a targeted check of training randomness on the reference partition.
+Together, the six replications characterize two sources of robustness variation: five data partitions measure sensitivity to sample assignment at a fixed backbone training seed, and the additional replication measures training randomness by changing the backbone training seed on the reference partition.
 
 \subsection{Backbone Training and Target Isolation}
 \label{subsec:backbone_training}
@@ -36,33 +36,24 @@ The fixed-surrogate experiment evaluates three open-set decision families:
 \begin{itemize}
     \item \textbf{DQNGuard}, using predicted-class calibration and a 5\% known-rejection budget;
     \item \textbf{RF-adapted DQN-IDS}, a comparison confidence head based on the DQN formulation of Tiwari et al.~\cite{tiwaridqn}; and
-    \item \textbf{VarMax Surrogate-all}, using predicted-class banded-percentile thresholds derived from all permitted surrogate evidence~\cite{baye2024varmax,broggi2025varmax}.
+    \item \textbf{VarMax Surrogate-all}, which applies VarMax scoring~\cite{baye2024varmax}, predicted-class banded-percentile thresholding from its RF adaptation~\cite{trott2026model}, and the Surrogate-all configuration used in the original DQNGuard study~\cite{trott2026dqnguardjournalprior}.
 \end{itemize}
 
-The three methods retain their defined operating-point procedures and are not described as budget-matched. Directional method summaries report all 120 cases. Comparisons involving geometry-adaptive DQNGuard use a common target--replication unit: the fixed-surrogate reference is the mean of the four eligible DQNGuard configurations, and the adaptive method contributes the one configuration it selected. Five targets under six replications yield 30 matched comparisons.
+Each method is evaluated at the operating point defined by its own calibration procedure: DQNGuard applies its 5\% known-rejection budget, while RF-adapted DQN-IDS and VarMax Surrogate-all apply their respective decision procedures. Directional method summaries report all 120 cases. Comparisons involving geometry-adaptive DQNGuard use a common target--replication unit: the fixed-surrogate reference is the mean of the four eligible DQNGuard configurations, and the adaptive method contributes the one configuration it selected. Five targets under six replications yield 30 matched comparisons.
 
 \subsection{Surrogate-Selection Policies}
 \label{subsec:selector_eval}
 
-Within each target--replication group, four candidate surrogates are available. The study compares:
-\begin{itemize}
-    \item uniform random surrogate expectation, computed as the mean outcome across the four candidates;
-    \item a surrogate-recall reference policy;
-    \item the confidence-geometry selector;
-    \item the feature-geometry selector;
-    \item geometry-adaptive surrogate selection;
-    \item the geometry selector upper bound; and
-    \item the ideal surrogate upper bound.
-\end{itemize}
+Within each target--replication group, four candidate surrogates are available. The evaluated policies are the uniform random surrogate expectation, computed as the mean outcome across the four candidates; a surrogate-recall reference policy; the confidence-geometry selector; the feature-geometry selector; and geometry-adaptive surrogate selection. The geometry selector upper bound and ideal surrogate upper bound use evaluation outcomes to quantify the remaining selection opportunity.
 
-The two upper bounds use evaluation outcomes retrospectively and are diagnostic only. Geometry-adaptive selection uses the outer leave-one-target-out protocol from Section~\ref{subsec:crossfit}. Holding out one target removes all six of its groups while the switching threshold is fit on the 24 groups belonging to the other four targets. The fitted threshold is then applied unchanged to the six held-out groups.
+Geometry-adaptive selection uses the outer leave-one-target-out protocol from Section~\ref{subsec:crossfit}. Holding out one target removes all six of its groups while the switching threshold is fit on the 24 groups belonging to the other four targets. The fitted threshold is then applied unchanged to the six held-out groups.
 
 \subsection{Metrics and Statistical Reporting}
 \label{subsec:journal_metrics}
 
 Unknown F1 measures binary detection of the held-out behavior. Known rejection is the fraction of known test samples incorrectly routed as unknown. OSR macro-F1 averages performance across the known classes and the unknown class. Regret is the Unknown-F1 loss between the selected surrogate and the ideal surrogate upper bound for the same target--replication group.
 
-Means and sample standard deviations summarize the 120 fixed-surrogate cases. Direction matrices report six-replication means for each ordered direction. Selector policies are evaluated over the 30 matched target--replication groups. Two-sided 95\% Student-$t$ intervals summarize selector means and paired differences. The study reports effect magnitude, per-target behavior, surrogate rank, regret, and failure frequency without primary null-hypothesis tests. These intervals characterize variation across the evaluated conditions and do not imply universal performance over unobserved RF taxonomies.
+Means and sample standard deviations summarize the 120 fixed-surrogate cases. Direction matrices report six-replication means for each ordered direction. Selector policies are evaluated over the 30 matched target--replication groups. Results are reported through per-target performance, paired differences between selection policies, surrogate rank, regret, failure frequency, and two-sided 95\% confidence intervals for selector means and paired differences across the evaluated conditions.
 
 \subsection{Research-Question Mapping}
 
