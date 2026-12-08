@@ -13,7 +13,7 @@
 ## Table II — Target-blind selector comparison over 30 matched groups
 
 - **Purpose:** Answer RQ3 and summarize RQ4 with comparable target--replication units.
-- **Rows:** Uniform random surrogate expectation; surrogate-recall policy; confidence-space geometry; feature-space geometry; geometry-adaptive surrogate selection; geometry selector upper bound; ideal surrogate upper bound.
+- **Rows:** Uniform random surrogate expectation; surrogate-recall selector; confidence-space geometry; feature-space geometry; geometry-adaptive surrogate selection; geometry selector upper bound; ideal surrogate upper bound.
 - **Core columns:** Unknown F1; Known rejection; OSR macro-F1; top-1 count; top-2 count; mean regret. Include 95% confidence intervals in compact form for the adaptive row and paired-gain text in Results if table width becomes excessive.
 - **Sources:** `final_method_comparison_v1.csv`, `selector_group_outcomes_v1.csv`, and `surrogate_all_bc_gate_summary_v1.json`.
 - **Output:** `papers/dqnguard_journal_extension/tables/t02_selector_comparison.tex`.

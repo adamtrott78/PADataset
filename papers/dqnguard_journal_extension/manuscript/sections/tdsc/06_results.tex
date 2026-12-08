@@ -1,14 +1,14 @@
-The results answer the four research questions in sequence. RQ1 characterizes target--surrogate variability, RQ2 compares decision heads under the same expanded robustness protocol, RQ3 evaluates target-blind surrogate selection, and RQ4 examines tail suppression and the remaining selector errors.
+The results are organized around the four research questions. RQ1 characterizes target--surrogate variability, RQ2 compares decision heads under the expanded robustness protocol, RQ3 evaluates target-blind surrogate selection, and RQ4 examines tail suppression and the remaining selector errors.
 
 \subsection{RQ1: Surrogate Identity Produces Structured Transfer Variability}
 \label{subsec:rq1_results}
 
-Fig.~\ref{fig:surrogate_dependence} directly measures DQNGuard's dependence on surrogate identity. Rows are target unknown behaviors, columns are candidate surrogate behaviors, and each off-diagonal cell is the mean Unknown F1 across the six robustness replications defined in Section~\ref{subsec:complete_ts_design}.
+Fig.~\ref{fig:surrogate_dependence} reports DQNGuard target--surrogate transfer. Rows are held-out target unknowns, columns are candidate surrogates, and cells report mean Unknown F1 across the six robustness replications defined in Section~\ref{subsec:complete_ts_design}. The diagonal is omitted because a target unknown cannot also serve as its own surrogate. The accompanying summary shows the four candidate-surrogate means for each target.
 
 \begin{figure*}[t]
     \centering
     \includegraphics[width=0.96\textwidth]{fig02_surrogate_dependence.pdf}
-    \caption{Surrogate identity creates structured DQNGuard transfer variability. (a) Each off-diagonal matrix cell reports mean Unknown F1 across six robustness replications for one ordered target--surrogate direction; ``--'' marks the ineligible target-equals-surrogate diagonal and bold marks the best surrogate for each target. (b) The four candidate-surrogate means for each target expose the available selection range.}
+    \caption{Surrogate dependence in DQNGuard. The target--surrogate matrix reports mean Unknown F1 across six robustness replications. Higher values indicate stronger transfer from the column surrogate to the row target, and bold entries mark the best surrogate for each target. The accompanying candidate-surrogate means show the available selection range.}
     \label{fig:surrogate_dependence}
 \end{figure*}
 
@@ -44,16 +44,16 @@ Within each target behavior and robustness replication, the four candidate surro
     \resizebox{\textwidth}{!}{\input{../tables/t02_selector_comparison.tex}}
 \end{table*}
 
-Uniform random surrogate selection yields U-F1 0.6975, KR 0.0557, and OSR macro-F1 0.8037. The surrogate-recall baseline raises U-F1 to 0.8289. The confidence-geometry selector reaches 0.8534, while the feature-geometry selector reaches 0.8285. Their KR remains tightly grouped between 0.0549 and 0.0580. The two geometric views therefore provide useful target-blind evidence without purchasing higher unknown detection through broad rejection of known samples.
+Uniform random surrogate selection yields U-F1 0.6975, KR 0.0557, and OSR macro-F1 0.8037. The surrogate-recall selector raises Unknown F1 to 0.8289. The confidence-geometry selector reaches 0.8534, while the feature-geometry selector reaches 0.8285. Their KR remains tightly grouped between 0.0549 and 0.0580. The two geometric views therefore provide useful target-blind evidence without purchasing higher unknown detection through broad rejection of known samples.
 
-The geometry-adaptive selector combines those two views. Its selected U-F1 is $0.9104\pm0.1093$ with 95\% CI $[0.8696,0.9512]$. Known rejection is $0.0562\pm0.0060$ with 95\% CI $[0.0539,0.0584]$, and OSR macro-F1 is $0.9039\pm0.0718$ with 95\% CI $[0.8771,0.9307]$. The paired U-F1 improvement is 0.0570 over confidence geometry, 0.0819 over feature geometry, and 0.2129 over the random-surrogate expectation.
+The geometry-adaptive selector combines those two views. Its selected U-F1 is $0.9104\pm0.1093$ with 95\% CI $[0.8696,0.9512]$. Known rejection is $0.0562\pm0.0060$ with 95\% CI $[0.0539,0.0584]$, and OSR macro-F1 is $0.9039\pm0.0718$ with 95\% CI $[0.8771,0.9307]$. OSR macro-F1 incorporates the per-class F1 scores of the three known classes and the unknown class, capturing known-class confusion alongside unknown-detection performance. The paired U-F1 improvement is 0.0570 over confidence geometry, 0.0819 over feature geometry, and 0.2129 over the random-surrogate expectation.
 
 Fig.~\ref{fig:geometry_regime} shows why the confidence margin is useful as a switching signal. The horizontal axis is the difference between the largest and second-largest confidence-geometry shift scores. Cases to the left of the fitted threshold use the confidence-geometry nomination; cases to the right use the feature-geometry nomination. The vertical axis is U-F1(feature)$-$U-F1(confidence), so positive values favor feature geometry and negative values favor confidence geometry. Correct switching therefore lies in the lower-left and upper-right regions.
 
 \begin{figure*}[t]
     \centering
     \includegraphics[width=0.80\textwidth]{fig03_geometry_adaptive_regime.pdf}
-    \caption{Geometry-adaptive surrogate-selection regime map over the 30 held-out target--replication cases. Positive vertical values indicate that the feature-geometry selector achieved higher held-out U-F1; negative values favor the confidence-geometry selector. The shaded vertical band spans the five outer-fold thresholds, and the dashed line shows the full-data refit used only as a descriptive deployment-form threshold after cross-fitted evaluation. Performance estimates use the outer-fold decisions.}
+    \caption{Geometry-adaptive surrogate-selection regime map over the 30 held-out target--replication cases. Positive vertical values indicate that the feature-geometry selector achieved higher held-out Unknown F1; negative values favor the confidence-geometry selector. The shaded vertical band spans the five outer-fold thresholds, and the dashed line shows the full-data refit used as the descriptive deployment-form threshold after cross-fitted evaluation. Orange-outlined points mark cases in which the adaptive selector chose the lower-Unknown-F1 geometric view. Performance estimates use the outer-fold decisions.}
     \label{fig:geometry_regime}
 \end{figure*}
 
@@ -64,12 +64,12 @@ The adaptive selector chooses the higher-U-F1 geometry view in 24/30 cases (80.0
 
 The mean gains in RQ3 hide an important robustness effect. In seven of the 30 cases, the feature-geometry selector loses at least 0.10 U-F1 relative to confidence geometry. The adaptive selector switches to confidence geometry in all seven.
 
-Fig.~\ref{fig:residual_risk} resolves the final selector case by case. Rows are target unknown behaviors; columns are the five partition realizations and the additional training-seed replication. Each cell reports the geometry view selected by the cross-fitted policy and its U-F1 regret relative to the ideal surrogate upper bound.
+Fig.~\ref{fig:residual_risk} resolves the final selector case by case. Rows are target unknown behaviors; columns are the five partition realizations and the additional training-seed replication. Each cell reports the adaptive selector's Unknown-F1 regret relative to the ideal surrogate upper bound. Blue and orange color branches distinguish confidence-space and feature-space selections, respectively, while color intensity increases with regret.
 
 \begin{figure*}[t]
     \centering
     \includegraphics[width=0.86\textwidth]{fig04_residual_risk.pdf}
-    \caption{Residual surrogate-selection risk for the geometry-adaptive selector. Each cell shows the selected geometry view (Conf. or Feat.) and U-F1 regret to the ideal surrogate upper bound for one target behavior and robustness replication. The outlined cell is the largest residual miss. Regret is nonnegative; zero indicates that the adaptive selector chose the ideal surrogate upper bound.}
+    \caption{Residual surrogate-selection risk for the geometry-adaptive selector. Each cell reports Unknown-F1 regret to the ideal surrogate upper bound for one target behavior and robustness replication. Blue and orange color branches indicate confidence-space and feature-space selections, respectively, with increasing intensity representing greater regret; numeric text color preserves the selected geometry at zero regret. The outlined cell marks the largest residual miss.}
     \label{fig:residual_risk}
 \end{figure*}
 

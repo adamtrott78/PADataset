@@ -44,14 +44,16 @@ Each method is evaluated at the operating point defined by its own calibration p
 \subsection{Surrogate-Selection Policies}
 \label{subsec:selector_eval}
 
-Within each target--replication group, four candidate surrogates are available. The evaluated policies are the uniform random surrogate expectation, computed as the mean outcome across the four candidates; a surrogate-recall reference policy; the confidence-geometry selector; the feature-geometry selector; and geometry-adaptive surrogate selection. The geometry selector upper bound and ideal surrogate upper bound use evaluation outcomes to quantify the remaining selection opportunity.
+Within each target--replication group, four candidate surrogates are available. The evaluated policies are the uniform random surrogate expectation, computed as the mean outcome across the four candidates; the surrogate-recall selector; the confidence-geometry selector; the feature-geometry selector; and geometry-adaptive surrogate selection. The geometry selector upper bound and ideal surrogate upper bound use evaluation outcomes to quantify the remaining selection opportunity.
+
+The surrogate-recall selector chooses the configuration with the highest rejection recall on its available surrogate evidence.
 
 Geometry-adaptive selection uses the outer leave-one-target-out protocol from Section~\ref{subsec:crossfit}. Holding out one target removes all six of its groups while the switching threshold is fit on the 24 groups belonging to the other four targets. The fitted threshold is then applied unchanged to the six held-out groups.
 
 \subsection{Metrics and Statistical Reporting}
 \label{subsec:journal_metrics}
 
-Unknown F1 measures binary detection of the held-out behavior. Known rejection is the fraction of known test samples incorrectly routed as unknown. OSR macro-F1 averages performance across the known classes and the unknown class. Regret is the Unknown-F1 loss between the selected surrogate and the ideal surrogate upper bound for the same target--replication group.
+Unknown F1 measures binary detection of the held-out behavior. Known rejection is the fraction of known test samples incorrectly routed as unknown. OSR macro-F1 averages the per-class F1 scores of the three known classes and the unknown class. Regret is the Unknown-F1 loss between the selected surrogate and the ideal surrogate upper bound for the same target--replication group.
 
 Means and sample standard deviations summarize the 120 fixed-surrogate cases. Direction matrices report six-replication means for each ordered direction. Selector policies are evaluated over the 30 matched target--replication groups. Results are reported through per-target performance, paired differences between selection policies, surrogate rank, regret, failure frequency, and two-sided 95\% confidence intervals for selector means and paired differences across the evaluated conditions.
 
