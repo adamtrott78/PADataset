@@ -1,6 +1,6 @@
 # 20 — Advisor Question Queue
 
-Status: **ACTIVE — POST-FIRST-DRAFT DECISION QUEUE; AQ-04 CLOSED**
+Status: **CLOSED to active questions as of 2026-12-08.** The entries below preserve the prior discussion agenda for provenance. For current decisions see the [decision register](24_STEP1_AUTHORITATIVE_DECISION_REGISTER.md) and [Second-draft additions](30_SECOND_DRAFT_ADDITIONS.md). The old edge-cost and standalone known-side decomposition questions are deferred, not first- or second-draft commitments. No new experiment is authorized here.
 
 Purpose:
 preserve optional scientific additions that should **not** block the initial TDSC draft.
@@ -15,7 +15,7 @@ Policy:
 
 ## Ratified review gates added 2026-12-07
 
-These questions remain for advisor review but do not block the first complete draft:
+These were the questions before the December 8 advisor discussion:
 
 1. Should Known rejection ever be incorporated or discussed as part of training, rather than remaining a calibration/evaluation operating constraint?
 2. Is the journal extension sufficiently distinguished from the MILCOM conference contribution?
@@ -25,7 +25,7 @@ The 12-page policy, 95% confidence-interval policy, and Figure 1 banner are no l
 
 ---
 
-## AQ-01 — Should we add a direct K-means / clustering runtime OSR baseline?
+## AQ-01 — Resolved: plan a later K-means runtime OSR comparison
 
 **Origin:** AR-05
 
@@ -50,7 +50,7 @@ Would a direct K-means or centroid-distance live OSR baseline materially strengt
 ### Current recommendation
 
 **Do not add before the initial draft.**
-Ask advisor after reviewing the complete paper.
+Superseded by the December 8 decision: see the second-draft additions for the two planned operating points.
 
 ---
 
@@ -139,7 +139,7 @@ can be computed by post-processing existing results without model retraining.
 
 ### Current recommendation
 
-**Keep this entire additional decomposition behind the advisor gate.**
+**Historical recommendation:** defer this standalone decomposition.
 Do not add a new backbone-error/KR decomposition paragraph, table value, or training/model-selection discussion to the initial draft.
 
 The existing manuscript may still define and report the ordinary Known rejection budget/metric where the current DQNGuard method and Results require it; that is not the optional AR-06 expansion.

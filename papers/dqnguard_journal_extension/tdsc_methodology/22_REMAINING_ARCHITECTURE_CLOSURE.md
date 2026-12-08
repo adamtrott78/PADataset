@@ -6,7 +6,7 @@ This record closes the remaining article-architecture questions after AR-01 thro
 
 ## AR-08 — Edge compute / energy
 
-Locked as **post-first-draft advisor-gated**.
+Deferred; no measurement campaign scheduled.
 
 No new latency, compute, memory, or energy campaign blocks the initial draft.
 AQ-02 owns the later decision.
@@ -128,6 +128,6 @@ Exact sentence-level wording remains for drafting.
 The architecture queue is now closed except for:
 - actual component/figure rendering and holistic review;
 - exact public data/code URLs at release time;
-- post-first-draft advisor-gated optional additions (AQ-01/AQ-02/AQ-03).
+- later revisions and optional additions tracked in [Second-draft additions](30_SECOND_DRAFT_ADDITIONS.md).
 
 No new experiment is required to begin article drafting/component construction.

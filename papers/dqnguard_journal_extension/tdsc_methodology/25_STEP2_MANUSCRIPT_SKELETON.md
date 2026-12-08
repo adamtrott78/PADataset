@@ -4,7 +4,7 @@ Status: **LOCKED — USER RATIFIED 2026-12-07**
 
 Purpose: Fix the article’s section order, argument flow, evidence placement, visual introductions, and approximate page allocation before section prose is drafted and locked.
 
-This skeleton is not final prose. It is the contract each drafted section must satisfy.
+This skeleton is not final prose. It is the contract each drafted section must satisfy. The December 8 advisor decisions add an unnumbered acknowledgment after the Conclusion and before the references. Keep the first-draft Introduction as written; see [Second-draft additions](30_SECOND_DRAFT_ADDITIONS.md) for the later wording pass.
 
 ## 1. Global narrative sequence
 
@@ -325,7 +325,7 @@ For each section, lock:
 - citations;
 - terminology;
 - visual/table introduction and interpretation;
-- remaining advisor gates.
+- approved disclosure and acknowledgment requirements.
 
 ## 14. Step 2 completion and next action
 

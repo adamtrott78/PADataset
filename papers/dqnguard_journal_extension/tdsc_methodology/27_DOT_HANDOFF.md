@@ -66,14 +66,12 @@ Use `manuscript/main.tex` and the `sections/tdsc/` sources. First produce a clea
 
 Run at minimum: two LaTeX passes around BibTeX, unresolved-reference/citation scan, overfull-box scan, font/vector inspection for figures, and a manual page-by-page visual audit. Record toolchain versions and exact build command.
 
-## Advisor gates still open
+## Advisor decisions and revision plan
 
-1. Whether and how to discuss Known rejection during training.
-2. Exact journal-extension distinctness wording relative to the MILCOM paper.
-3. Final amount of operational framing.
+The December 8 discussion closed the prior advisor gates. For the first draft, retain the existing Introduction and CWoS framing, keep Nathaniel D. Bastian on the byline, and include the MILCOM disclosure and funding acknowledgment after the Conclusion. Verify the research award wording against the published MILCOM acknowledgment. Track later analyses, extension wording, and feedback from the first-draft read in [Second-draft additions](30_SECOND_DRAFT_ADDITIONS.md). Adam will send Bastian the near-final manuscript for review before submission.
 
-The page limit and adequacy of the journal-extension scope are settled. The red banner in Figure 1 is closed and accepted. The NUWC anecdote is excluded.
+The 12-page submission limit and Figure 1 banner remain settled. The NUWC anecdote is excluded.
 
 ## Completion condition
 
-The handoff is complete only when every section and every figure/table has been audited with the user, the final paper compiles reproducibly, all claims trace to canonical evidence, open advisor decisions are resolved, and the PDF fits the 12-page submission limit without degrading the central argument.
+The handoff is complete only when every section and every figure/table has been audited with the user, the final paper compiles reproducibly, all claims trace to canonical evidence, pre-submission reviews and disclosure requirements are complete, and the PDF fits the 12-page submission limit without degrading the central argument.

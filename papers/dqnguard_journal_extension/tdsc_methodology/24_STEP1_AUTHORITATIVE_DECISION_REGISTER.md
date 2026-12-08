@@ -172,7 +172,7 @@ The design is not a full partition × training-seed factorial.
 - The 5% budget constrains calibration; it does not guarantee exactly 5% rejection on held-out known samples.
 - Always report observed held-out Known rejection with Unknown F1 and OSR macro-F1.
 - VarMax Surrogate-all and the RF-adapted DQN-IDS confidence head retain their defined operating-point procedures and are not called budget-matched unless a separate matched-budget evaluation is performed.
-- Any new claim involving Known rejection during training remains advisor-gated.
+- The first draft retains the frozen Known rejection calibration and evaluation protocol. The advisor requested a later analysis of backbone performance and its relationship to observed Known rejection; see [Second-draft additions](30_SECOND_DRAFT_ADDITIONS.md).
 
 ## 13. Baselines and comparison units
 
@@ -292,10 +292,10 @@ Omit the NUWC anecdote.
 - Never fabricate citations, measurements, procedures, or provenance.
 - Reuse the frozen TDSC, composition, terminology, figure/table, and reviewer-clarity heuristics identified in the final handoff.
 
-## 19. Deferred and advisor-gated work
+## 19. Advisor decisions and deferred work
 
 Deferred from the initial article:
-- new direct K-means runtime baseline;
+- direct K-means runtime comparison (planned after the first draft; see [Second-draft additions](30_SECOND_DRAFT_ADDITIONS.md));
 - compute, latency, memory, or energy measurement campaign;
 - explicit known-side error decomposition;
 - generated or synthetic unknown experiments;
@@ -303,10 +303,7 @@ Deferred from the initial article:
 - redundant per-target visualizations;
 - final figure generation and LaTeX assembly in this workstream.
 
-Active advisor gates:
-1. whether Known rejection should ever be incorporated or discussed as part of training;
-2. whether the journal extension is sufficiently distinguished from the MILCOM contribution;
-3. whether the operational/battlefield framing should be increased or reduced.
+Advisor discussion (2026-12-08): no open items in the prior review queue. Retain the current CWoS framing and existing Nathaniel D. Bastian byline. Include the MILCOM extension disclosure and funding acknowledgment in the first draft; retain the current Introduction for advisor review. The near-final manuscript goes to Bastian for review before submission. Later analyses and the Introduction wording pass are tracked in [Second-draft additions](30_SECOND_DRAFT_ADDITIONS.md).
 
 Closed questions:
 - 12-page policy is fixed;
@@ -319,7 +316,7 @@ Closed questions:
 - A section becomes locked after user review.
 - Reopen locked material only for factual correction, evidence inconsistency, terminology consistency, advisor-required change, or a downstream result that materially changes the claim.
 - Do not reopen settled sections for aesthetic churn alone.
-- Advisor-gated items remain separate from accepted manuscript content.
+- Keep proposed second-draft analyses and edits separate from accepted manuscript content until reviewed.
 - Older conflicting terminology and plans are superseded, not silently reused.
 
 ## 21. Handoff obligations
@@ -332,7 +329,7 @@ The final dot handoff must include:
 - remaining figure specifications;
 - exemplar-derived composition and reviewer-clarity heuristics and their locations;
 - data/provenance boundaries;
-- active advisor gates;
+- advisor decisions, deferred additions, and pre-submission review requirements;
 - LaTeX assembly and validation checklist;
 - exact definition of completion.
 

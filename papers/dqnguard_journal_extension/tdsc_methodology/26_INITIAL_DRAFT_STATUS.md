@@ -13,10 +13,13 @@
 
 - Sentence-level prose and transition refinement.
 - Full claim-to-source verification and bibliography normalization.
-- Advisor-gated decisions: KR discussion during training, exact extension-distinctness wording relative to the MILCOM paper, and the final amount of operational framing.
 - Figure-by-figure visual audit after generation.
 - IEEE page-layout tuning and strategic compression after advisor feedback.
 - Final dataset DOI/archival availability wording.
+
+## Advisor decisions and second-draft work
+
+The prior advisor gates are closed. The first draft includes the MILCOM extension disclosure and funding acknowledgment; CWoS framing and the existing Nathaniel D. Bastian byline remain. Confirm the exact research sponsor/award wording from the final MILCOM copy. Follow [Second-draft additions](30_SECOND_DRAFT_ADDITIONS.md) after advisor review, not during first-draft composition.
 
 ## Page policy
 

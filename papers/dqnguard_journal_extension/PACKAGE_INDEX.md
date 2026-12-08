@@ -23,6 +23,7 @@ The older numbered files directly under `manuscript/sections/` are retained for 
 ## Completion documents
 
 - `tdsc_methodology/26_INITIAL_DRAFT_STATUS.md`
+- [Second-draft additions and advisor follow-up](tdsc_methodology/30_SECOND_DRAFT_ADDITIONS.md)
 - `tdsc_methodology/27_DOT_HANDOFF.md`
 - `tdsc_methodology/28_FIGURE_SPECIFICATIONS.md`
 - `tdsc_methodology/29_TABLE_SPECIFICATIONS.md`

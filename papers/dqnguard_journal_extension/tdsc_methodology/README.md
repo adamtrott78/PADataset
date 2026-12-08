@@ -67,7 +67,8 @@ These files established the methodology inputs. The user has now authorized manu
 
 Current composition authorities:
 - `15_TDSC_ARTICLE_ARCHITECTURE_BASELINE.md` — preserved pre-ratification architecture baseline;
-- `20_ADVISOR_QUESTION_QUEUE.md` — active and closed advisor-review items;
+- `20_ADVISOR_QUESTION_QUEUE.md` — historical advisor-review queue, closed December 8;
+- `30_SECOND_DRAFT_ADDITIONS.md` — advisor decisions and living revision backlog;
 - `24_STEP1_AUTHORITATIVE_DECISION_REGISTER.md` — **current authority for all locked manuscript decisions**;
 - `25_STEP2_MANUSCRIPT_SKELETON.md` — **locked section/argument/evidence skeleton; Step 3 begins with the Introduction**.
 
