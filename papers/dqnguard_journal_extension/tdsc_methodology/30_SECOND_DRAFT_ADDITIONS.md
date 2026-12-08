@@ -30,6 +30,10 @@ The advisor endorsed this comparison for the final work. It is out of scope for 
 - **Retrospective K-means upper bound:** Sweep threshold settings using evaluation labels to identify the setting with the best OSR macro-F1, or another objective ratified before running the study. Label this an outcome-informed diagnostic upper bound, never a target-blind or deployable operating point. Report its achieved Known rejection alongside its score.
 - Before implementing, settle the feature representation, the clustering and decision rule, the calibration split and threshold grid, and the matched evaluation units and metrics. Keep this runtime baseline conceptually separate from feature geometry used for predeployment surrogate nomination. Preserve existing frozen results.
 
+## Exploratory training-seed sensitivity
+
+See the [exploratory findings](31_EXPLORATORY_TRAINING_SEED_SENSITIVITY.md) for the reference-matched comparisons and the Burst and Hop cases. Both ideal-surrogate change rates were 20%; the single alternate training seed showed larger score shifts, but does not establish greater variance from training seeds than from data partitions. The training seed changes multiple stochastic training operations, so the comparison does not isolate weight initialization. Preserve the first-draft Results. Additional seeds are a later experiment candidate, not a Draft 1 or Draft 2 requirement; the proposed reference-partition design balances the number of seed and partition levels without estimating their interaction.
+
 ## Other deferred items
 
 Standalone known-side error decomposition and compute, latency, memory, or energy measurements are not scheduled. The earlier queue is archived; do not reopen these without a concrete need and explicit scope approval.
