@@ -68,7 +68,7 @@ Run at minimum: two LaTeX passes around BibTeX, unresolved-reference/citation sc
 
 ## Advisor decisions and revision plan
 
-The December 8 discussion closed the prior advisor gates. For the first draft, retain the existing Introduction and CWoS framing, keep Nathaniel D. Bastian on the byline, and include the MILCOM disclosure and funding acknowledgment after the Conclusion. The funding paragraph retains the supplied MILCOM agreement and grant numbers and disclaimer, with separate SFS credit. Track later analyses, extension wording, and feedback from the first-draft read in [Second-draft additions](30_SECOND_DRAFT_ADDITIONS.md). Adam will send Bastian the near-final manuscript for review before submission.
+The December 8 discussion closed the prior advisor gates. For the first draft, retain the existing Introduction and CWoS framing, keep Nathaniel D. Bastian on the byline, and include the MILCOM disclosure and funding acknowledgment after the Conclusion. The funding paragraph retains the supplied MILCOM agreement and grant numbers and disclaimer. NSF Grant 2234915 is UMass Dartmouth's CyberCorps Scholarship for Service award. Track later analyses, extension wording, and feedback from the first-draft read in [Second-draft additions](30_SECOND_DRAFT_ADDITIONS.md). Adam will send Bastian the near-final manuscript for review before submission.
 
 The 12-page submission limit and Figure 1 banner remain settled. The NUWC anecdote is excluded.
 
