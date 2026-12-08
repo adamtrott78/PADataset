@@ -4,7 +4,7 @@ Updated 2026-12-08 from Adam's discussion with his advisor. This is the living l
 
 ## First-draft decisions and pre-submission follow-through
 
-- **Acknowledgment:** After the Conclusion and before References, include two paragraphs: one explicitly disclosing the MILCOM 2026 DQNGuard precursor and one recognizing both research support through Nathaniel D. Bastian and Adam Trott's NSF CyberCorps Scholarship for Service support. Confirm exact research sponsor/award wording and any required disclaimer from the final MILCOM copy; do not borrow numbers from related papers. The current draft uses provisional wording for the research award.
+- **Acknowledgment:** After the Conclusion and before References, include two paragraphs: one explicitly disclosing the MILCOM 2026 DQNGuard precursor and one recognizing both research support through Nathaniel D. Bastian and Adam Trott's NSF CyberCorps Scholarship for Service support. The funding paragraph uses the MILCOM wording supplied by Adam, including USMA Cooperative Agreement W911NF-22-2-0160, NSF Grant 2234915, and the disclaimer, with separate SFS credit.
 - **CWoS framing and authorship:** Retain the current CWoS framing. Nathaniel D. Bastian, whose concept informs that framing, already appears on the byline. Adam will send him the near-final manuscript for review before submission. This is a submission step, not a blocker for the first draft.
 - **Introduction:** Keep the current first-draft wording and argument flow. The acknowledgment handles explicit disclosure now; the Introduction wording review happens after the advisor reads the draft.
 

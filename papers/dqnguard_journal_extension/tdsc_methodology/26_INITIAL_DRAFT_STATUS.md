@@ -19,7 +19,7 @@
 
 ## Advisor decisions and second-draft work
 
-The prior advisor gates are closed. The first draft includes the MILCOM extension disclosure and funding acknowledgment; CWoS framing and the existing Nathaniel D. Bastian byline remain. Confirm the exact research sponsor/award wording from the final MILCOM copy. Follow [Second-draft additions](30_SECOND_DRAFT_ADDITIONS.md) after advisor review, not during first-draft composition.
+The prior advisor gates are closed. The first draft includes the MILCOM extension disclosure and funding acknowledgment; CWoS framing and the existing Nathaniel D. Bastian byline remain. The funding paragraph uses the supplied MILCOM acknowledgment with separate SFS credit. Follow [Second-draft additions](30_SECOND_DRAFT_ADDITIONS.md) after advisor review, not during first-draft composition.
 
 ## Page policy
 
