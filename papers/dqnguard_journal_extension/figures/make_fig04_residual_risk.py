@@ -127,7 +127,8 @@ def draw(rows, out):
         ax.set_xlabel("Robustness replication", labelpad=6)
         ax.set_ylabel("Target unknown", labelpad=6)
         for spine in ax.spines.values():
-            spine.set_visible(False)
+            spine.set_edgecolor("black")
+            spine.set_linewidth(0.65)
 
         for row in rows:
             x = rep_order.index(row["rep"])
@@ -135,7 +136,8 @@ def draw(rows, out):
             value = float(row["regret"])
             branch = row["selected_geometry"]
             bg = BASE if value == 0 else ramps[branch](value / 0.30)
-            ax.add_patch(Rectangle((x, y), 1, 1, facecolor=bg, edgecolor="white", linewidth=1))
+            ax.add_patch(Rectangle((x, y), 1, 1, facecolor=bg, edgecolor="none", linewidth=0,
+                                   antialiased=False))
             ax.text(x + 0.5, y + 0.5, f"{value:.3f}",
                     color=COLORS[branch][1], ha="center", va="center",
                     fontsize=8.7, fontweight="bold" if row["is_max"] == "true" else "normal")
