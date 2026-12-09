@@ -28,8 +28,8 @@ ERRORS = {
     ("PA4", "p1t0"), ("PA8", "p1t0"),
 }
 ANNOTATIONS = {
-    ("PA2", "p0t1"): ("severe_feature_loss", "Burst, training seed", -0.668978, (4.1, -0.735)),
-    ("PA4", "p0t1"): ("severe_feature_loss", "Hop, training seed", -0.584405, (58, -0.562)),
+    ("PA2", "p0t1"): ("severe_feature_loss", "Burst, alternate seed", -0.668978, (4.1, -0.735)),
+    ("PA4", "p0t1"): ("severe_feature_loss", "Hop, alternate seed", -0.584405, (58, -0.562)),
     ("PA4", "p1t0"): ("largest_residual_miss", "Hop, Partition 1", 0.294674, (2.9, 0.378)),
 }
 FIELDS = (
