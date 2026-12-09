@@ -1,0 +1,78 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{placeins}
+\usepackage{stfloats}
+\usepackage{balance}
+\usepackage{url}
+
+\graphicspath{{../figures/}}
+
+\title{DQNGuard: Robust Target-Blind Surrogate Selection for Open-World RF Preliminary-Action Detection}
+
+\author{Adam Trott, Cameron Popillo, Nathaniel D. Bastian, Ruolin Zhou, and Gokhan Kul%
+\thanks{A. Trott and G. Kul are with the Department of Computer and Information Science, University of Massachusetts Dartmouth, Dartmouth, MA, USA.}%
+\thanks{C. Popillo and R. Zhou are with the Department of Electrical and Computer Engineering, University of Massachusetts Dartmouth, Dartmouth, MA, USA.}%
+\thanks{N. D. Bastian is with the Army Cyber Institute, United States Military Academy, West Point, NY, USA.}%
+}
+
+\begin{document}
+\raggedbottom
+\maketitle
+
+\begin{abstract}
+\input{sections/tdsc/00_abstract}
+\end{abstract}
+
+\begin{IEEEkeywords}
+open-set recognition, RF sensing, preliminary actions, surrogate selection, confidence-space geometry, feature-space geometry, robustness
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:introduction}
+\input{sections/tdsc/01_introduction}
+
+\section{Related Work}
+\label{sec:related}
+\input{sections/tdsc/02_related_work}
+
+\section{Background and Surrogate-Selection Problem}
+\label{sec:problem}
+\input{sections/tdsc/03_background_problem}
+
+\section{Target-Blind Geometry-Adaptive Surrogate Selection}
+\label{sec:geometry_method}
+\input{sections/tdsc/04_geometry_method}
+
+\section{Experimental Design}
+\label{sec:experiments}
+\input{sections/tdsc/05_experimental_design}
+
+\section{Results}
+\label{sec:results}
+\input{sections/tdsc/06_results}
+
+\section{Discussion and Limitations}
+\label{sec:discussion}
+\input{sections/tdsc/07_discussion}
+
+\section{Conclusion}
+\label{sec:conclusion}
+\input{sections/tdsc/08_conclusion}
+
+\section*{Acknowledgment}
+This article extends our previous work, \emph{DQNGuard: Towards Open-World RF Preliminary-Action Detection}, presented at IEEE MILCOM 2026~\cite{trott2026dqnguardjournalprior}.
+
+This work was supported in part by the U.S. Military Academy (USMA) under Cooperative Agreement No.~W911NF-22-2-0160 and by the National Science Foundation (NSF) under Grant Number~2234915, the CyberCorps Scholarship for Service award to the University of Massachusetts Dartmouth. The views and conclusions expressed in this paper are those of the authors and do not reflect the official policy or position of the USMA, NSF, U.S. Army, U.S. Department of War, or U.S. Government.
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

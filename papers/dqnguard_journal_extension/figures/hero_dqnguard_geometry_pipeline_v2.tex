@@ -1,0 +1,150 @@
+\documentclass[tikz,border=1.5pt]{standalone}
+\usepackage{xcolor}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,calc}
+
+\definecolor{ink}{HTML}{3F4852}
+\definecolor{rfbg}{HTML}{F6F7F9}
+\definecolor{backbonebg}{HTML}{EDF1F6}
+\definecolor{selectbg}{HTML}{EFF5FA}
+\definecolor{decisionbg}{HTML}{E8F0F7}
+\definecolor{boxfill}{HTML}{FFFFFF}
+\definecolor{bluefill}{HTML}{DCEAF6}
+\definecolor{bluestroke}{HTML}{2F638F}
+\definecolor{greenfill}{HTML}{E6F1E2}
+\definecolor{greenstroke}{HTML}{4E7D4E}
+\definecolor{redfill}{HTML}{FFF0EE}
+\definecolor{redstroke}{HTML}{B23A3A}
+\definecolor{knownfill}{HTML}{DCEFD7}
+\definecolor{unknownfill}{HTML}{F9DEDA}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1mm,y=1mm,
+  font=\sffamily,
+  outer/.style={draw=ink,rounded corners=1.6mm,line width=0.65pt},
+  divider/.style={draw=ink!70,line width=0.45pt},
+  block/.style={draw=ink,fill=boxfill,rounded corners=0.9mm,line width=0.42pt,
+                align=center,inner sep=0.9mm,font=\sffamily\fontsize{5.6}{6.2}\selectfont},
+  confblock/.style={draw=bluestroke,fill=bluefill,rounded corners=0.9mm,line width=0.48pt,
+                align=center,inner sep=0.9mm,font=\sffamily\fontsize{5.6}{6.2}\selectfont},
+  featblock/.style={draw=greenstroke,fill=greenfill,rounded corners=0.9mm,line width=0.48pt,
+                align=center,inner sep=0.9mm,font=\sffamily\fontsize{5.6}{6.2}\selectfont},
+  adaptblock/.style={draw=bluestroke,fill=bluefill!75,rounded corners=0.9mm,line width=0.55pt,
+                align=center,inner sep=0.9mm,font=\sffamily\fontsize{5.6}{6.2}\selectfont},
+  guardblock/.style={draw=bluestroke,fill=bluefill,rounded corners=0.9mm,line width=0.52pt,
+                align=center,inner sep=0.9mm,font=\sffamily\fontsize{5.6}{6.2}\selectfont},
+  arr/.style={-{Stealth[length=1.25mm,width=0.95mm]},draw=ink,line width=0.44pt},
+  confarr/.style={-{Stealth[length=1.25mm,width=0.95mm]},draw=bluestroke,line width=0.46pt},
+  featarr/.style={-{Stealth[length=1.25mm,width=0.95mm]},draw=greenstroke,line width=0.46pt}
+]
+
+% One enclosing frame with four aligned sections.
+\fill[rfbg]       (0,0)   rectangle (41,60);
+\fill[backbonebg] (41,0)  rectangle (84,60);
+\fill[selectbg]   (84,0)  rectangle (145,60);
+\fill[decisionbg] (145,0) rectangle (182,60);
+
+\draw[outer] (0,0) rectangle (182,60);
+\draw[divider] (41,0) -- (41,60);
+\draw[divider] (84,0) -- (84,60);
+\draw[divider] (145,0) -- (145,60);
+\draw[divider] (0,52) -- (182,52);
+
+\node[font=\sffamily\bfseries\fontsize{8}{9}\selectfont] at (20.5,56.3) {RF Observation};
+\node[font=\sffamily\bfseries\fontsize{8}{9}\selectfont] at (62.5,56.3) {PA Backbone};
+\node[font=\sffamily\bfseries\fontsize{8}{9}\selectfont] at (114.5,56.3) {Target-Blind Surrogate Selection};
+\node[font=\sffamily\bfseries\fontsize{8}{9}\selectfont] at (163.5,56.3) {DQNGuard Decision};
+
+% Quarantine is a boundary condition, not a routed signal.
+\fill[redfill] (85.0,46.2) rectangle (180.7,50.8);
+\draw[redstroke,line width=0.45pt,rounded corners=0.5mm] (85.0,46.2) rectangle (180.7,50.8);
+\node[text width=91mm,align=center,font=\sffamily\fontsize{5.6}{6.2}\selectfont,text=redstroke]
+at (132.85,48.5)
+{\textbf{Held-out target unknown:} excluded from training, surrogate selection, and threshold fitting; used only for final evaluation};
+
+% -------------------------------------------------------------------------
+% RF observation: deliberately staggered downward to create real arrow runs.
+% -------------------------------------------------------------------------
+\node[block,text width=9.5mm] (window) at (6.5,40.0)
+{\textbf{OTA RF window}\\complex I/Q};
+
+\node[block,text width=12.0mm] (domains) at (20.3,30.0)
+{\textbf{Multi-domain transform}\\IQ / FFT / DCT / polar};
+
+\node[block,text width=10.0mm] (pooled) at (33.0,18.0)
+{\textbf{8-channel input}\\adaptive avg. pool\\$16{,}384$};
+
+\draw[arr] (window.east) -- (domains.west);
+\draw[arr] (domains.east) -- (pooled.west);
+
+% -------------------------------------------------------------------------
+% PA backbone: rises back upward, making the evidence path a clean zigzag.
+% -------------------------------------------------------------------------
+\node[block,text width=10.5mm] (branches) at (50.5,24.5)
+{\textbf{8 parallel Conv1D branches}};
+
+\node[block,text width=10.5mm] (fusion) at (61.5,30.0)
+{\textbf{Feature fusion}\\1024 $\rightarrow$ 512 $\rightarrow$ 256};
+
+\node[block,text width=11.5mm] (evidence) at (77.0,40.0)
+{\textbf{Backbone evidence}\\confidence\\logits\\256-D embedding};
+
+\draw[arr] (pooled.east) -- (branches.west);
+\draw[arr] (branches.east) -- (fusion.west);
+\draw[arr] (fusion.east) -- (evidence.west);
+
+% -------------------------------------------------------------------------
+% Surrogate selection: wide vertical fan-out and fan-in with straight arrows.
+% -------------------------------------------------------------------------
+\node[block,text width=11.0mm] (candidates) at (91.5,34.0)
+{\textbf{4 candidate surrogates}\\proxy-open evidence};
+
+\node[confblock,text width=18.0mm] (confgeom) at (111.0,41.0)
+{\textbf{Confidence geometry}\\top-1 drop; gap drop; entropy rise};
+
+\node[featblock,text width=18.0mm] (featgeom) at (111.0,17.0)
+{\textbf{Feature geometry}\\surrogate separation from known centroids};
+
+\node[adaptblock,text width=15.5mm] (adaptive) at (134.0,27.0)
+{\textbf{Geometry-adaptive selector}\\low margin $\rightarrow$ confidence\\high margin $\rightarrow$ feature};
+
+\draw[arr] (evidence.east) -- (candidates.west);
+\draw[arr] (candidates.east) -- (confgeom.west);
+\draw[arr] (candidates.east) -- (featgeom.west);
+
+% Separate attachment points keep the two incoming routes visually distinct.
+\draw[confarr] (confgeom.east) -- ($(adaptive.west)+(0,3.0)$);
+\draw[featarr] (featgeom.east) -- ($(adaptive.west)+(0,-3.0)$);
+
+% -------------------------------------------------------------------------
+% DQNGuard decision: vertically spaced pipeline using the full panel height.
+% -------------------------------------------------------------------------
+\node[guardblock,text width=25.0mm] (selected) at (163.5,39.0)
+{\textbf{Selected surrogate}\\supplies proxy-open evidence};
+
+\node[guardblock,text width=25.0mm] (guard) at (163.5,25.5)
+{\textbf{DQNGuard}\\predicted-class calibration\\confidence / variance / energy};
+
+\node[guardblock,text width=25.0mm] (threshold) at (163.5,12.5)
+{\textbf{Known-rejection threshold}\\5\% calibration budget};
+
+\node[draw=greenstroke,fill=knownfill,rounded corners=0.8mm,line width=0.45pt,
+      text width=10.5mm,align=center,inner sep=0.8mm,
+      font=\sffamily\fontsize{5.6}{6.2}\selectfont] (known) at (156.0,4.0)
+{\textbf{Known PA}};
+
+\node[draw=redstroke,fill=unknownfill,rounded corners=0.8mm,line width=0.45pt,
+      text width=10.5mm,align=center,inner sep=0.8mm,
+      font=\sffamily\fontsize{5.6}{6.2}\selectfont] (unknown) at (171.0,4.0)
+{\textbf{Unknown}};
+
+\draw[arr] (adaptive.east) -- (selected.west);
+\draw[arr] (selected.south) -- (guard.north);
+\draw[arr] (guard.south) -- (threshold.north);
+\draw[arr] (threshold.south) -- (known.north);
+\draw[arr] (threshold.south) -- (unknown.north);
+
+\end{tikzpicture}
+\end{document}

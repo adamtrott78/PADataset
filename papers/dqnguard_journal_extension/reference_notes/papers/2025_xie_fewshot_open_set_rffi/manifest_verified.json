@@ -1,0 +1,21 @@
+{
+  "slug": "2025_xie_fewshot_open_set_rffi",
+  "title": "A Novel Radio Frequency Fingerprint Identification Scheme for Few-Shot Open-Set Recognition",
+  "doi": "10.1109/JIOT.2025.3559183",
+  "venue": "IEEE Internet of Things Journal",
+  "analyzed_version": "IEEE Xplore published PDF",
+  "publication_details": "Vol. 12, No. 13, 1 July 2025, pp. 25691-25706",
+  "pdf_filename": "A_Novel_Radio_Frequency_Fingerprint_Identification_Scheme_for_Few-Shot_Open-Set_Recognition.pdf",
+  "pdf_sha256": "25863ea83a5f9a3648c6784304a696a88141fd1c82e5ef62847cdb4592852294",
+  "pdf_pages": 16,
+  "page_size": "612 x 792 pts (US Letter)",
+  "mathpix_filename": "A_Novel_Radio_Frequency_Fingerprint_Identification_Scheme_for_Few-Shot_Open-Set_Recognition.md",
+  "mathpix_sha256": "a3ceea35a3a75ce83300ef127bcd33d2175d82f564b247f517ddbec9ee6be766",
+  "mathpix_chars": 86294,
+  "mathpix_image_links": 16,
+  "mathpix_complete_through_references_and_bios": true,
+  "rendered_page_count": 16,
+  "contact_sheet_created": true,
+  "visual_audit": "All 16 pages rendered/inspected; Mathpix structure cross-checked against published PDF. Ten figure environments and seven table environments identified.",
+  "verification_date": "2026-12-01"
+}

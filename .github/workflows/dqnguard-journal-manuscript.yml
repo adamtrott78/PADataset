@@ -1,0 +1,104 @@
+name: DQNGuard Journal Manuscript Build
+
+on:
+  push:
+    branches:
+      - mth602-final-multisurrogate-dqnguard-v1
+    paths:
+      - "papers/dqnguard_journal_extension/**"
+      - "docs/experiments/multisurrogate_dqnguard/results/**"
+      - ".github/workflows/dqnguard-journal-manuscript.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  manuscript:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: papers/dqnguard_journal_extension/manuscript
+
+    steps:
+      - name: Checkout exact source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python render dependencies
+        run: python -m pip install --upgrade pip numpy pandas matplotlib
+
+      - name: Install LaTeX and PDF tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            latexmk \
+            texlive-latex-base \
+            texlive-latex-extra \
+            texlive-fonts-recommended \
+            texlive-science \
+            texlive-publishers \
+            poppler-utils
+
+      - name: Regenerate frozen paper assets
+        run: make assets
+
+      - name: Reject unresolved manuscript TODOs
+        run: |
+          if grep -R -n '\\TODO{' sections; then
+            echo "Unresolved manuscript TODO found."
+            exit 1
+          fi
+
+      - name: Compile IEEE journal manuscript
+        run: make manuscript
+
+      - name: Verify PDF and references
+        run: |
+          test -s build/main.pdf
+          pdfinfo build/main.pdf
+          if grep -E "Citation .* undefined|Reference .* undefined|There were undefined references" build/main.log; then
+            echo "Unresolved citation/reference warning found."
+            exit 1
+          fi
+
+      - name: Record PDF SHA-256
+        run: sha256sum build/main.pdf | tee build/main.pdf.sha256
+
+      - name: Upload manuscript validation artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dqnguard-journal-manuscript
+          path: |
+            papers/dqnguard_journal_extension/manuscript/build/main.pdf
+            papers/dqnguard_journal_extension/manuscript/build/main.pdf.sha256
+            papers/dqnguard_journal_extension/manuscript/build/main.log
+            papers/dqnguard_journal_extension/manuscript/build/main.bbl
+          if-no-files-found: error
+
+      - name: Stage and test standalone Overleaf source
+        run: |
+          set -Eeuo pipefail
+          src="$RUNNER_TEMP/dqnguard-overleaf-source"
+          test_dir="$(mktemp -d "$RUNNER_TEMP/dqnguard-overleaf-test.XXXXXXXX")"
+          python3 ../tools/stage_overleaf.py "$src"
+          cp -a "$src/." "$test_dir/"
+          cd "$test_dir"
+          latexmk -pdf -halt-on-error -interaction=nonstopmode -file-line-error -outdir=build main.tex
+          test -s build/main.pdf
+          pdfinfo build/main.pdf | grep '^Pages:'
+          if grep -E 'Citation .* undefined|Reference .* undefined|There were undefined references' build/main.log; then
+            exit 1
+          fi
+
+      - name: Upload Overleaf project ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: DQNGuard-Overleaf
+          path: ${{ runner.temp }}/dqnguard-overleaf-source/
+          if-no-files-found: error

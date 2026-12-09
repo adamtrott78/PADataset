@@ -1,0 +1,11 @@
+method,role,uf1_mean,uf1_sd,kr_mean,kr_sd,osr_macro_f1_mean,osr_macro_f1_sd,notes
+DQNGuard_all_directions,method_baseline,0.6975,0.3056,0.0557,0.0090,0.8037,0.1375,"120 target<-surrogate directions"
+DQN-IDS-style_all_directions,method_baseline,0.3106,0.3477,0.1782,0.3042,0.5579,0.1449,"120 target<-surrogate directions"
+VarMax_all_directions,method_baseline,0.7184,0.2099,0.1459,0.0289,0.7599,0.0867,"120 target<-surrogate directions"
+uniform_random_surrogate_expectation,selector_baseline,0.697525228487,0.181600785301,0.055660073332,0.004514750589,0.803737669585,0.084623444550,"30 group-wise averages over four DQNGuard surrogate candidates"
+Rule_A,selector,0.8289,0.1689,0.0580,0.0086,0.8585,0.1046,"frozen historical Rule A, 30 decisions"
+Rule_B,selector,0.853436485584,0.151049108968,0.057100436269,0.007529746041,0.870744307325,0.095776677655,"confidence_geometry_score, 30 decisions"
+Rule_C,selector,0.828502120792,0.178890514922,0.054873601397,0.009288661299,0.853209448758,0.095163635123,"sur_centroid_margin_median, 30 decisions"
+Frozen_BC_margin_gate_v1,selector,0.910396121309,0.109285075970,0.056167271940,0.006045677019,0.903916707508,0.071834882398,"outer leave-one-target-out cross-fit; stop-rule gate"
+BC_retrospective_meta_oracle,diagnostic_oracle,0.927834043697,0.089972146673,0.056202605919,0.007238674371,0.916335303671,0.062052806219,"diagnostic only; retrospectively picks better of B/C"
+Full_four_surrogate_oracle,diagnostic_oracle,0.941822492516,0.090493162805,0.055320767114,0.007766869593,0.9321,0.0619,"retrospective best of four surrogate candidates"
