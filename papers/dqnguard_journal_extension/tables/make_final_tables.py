@@ -39,7 +39,7 @@ assert all(r["target"] != r["surrogate"] for r in directions)
 assert len({(r["target"], r["surrogate"]) for r in directions}) == 20
 
 tab1 = ["\\begin{tabular}{@{}lccc@{}}","\\toprule","Method & Unknown F1 & Known rejection & OSR macro-F1 \\\\","\\midrule"]
-labels1 = ["DQNGuard","\\shortstack[l]{RF-adapted DQN-IDS\\\\confidence head}","VarMax Surrogate-all"]
+labels1 = ["DQNGuard","RF-adapted DQN-IDS","VarMax Surrogate-all"]
 labels2 = ["Uniform random surrogate expectation","Surrogate-recall selector","Confidence-space geometry","Feature-space geometry","Geometry-adaptive surrogate selection","Geometry selector upper bound$^\\dagger$","Ideal surrogate upper bound$^\\dagger$"]
 for label, prefix, method in zip(labels1, ("DQNGuard", "DQN-IDS", "VarMax"),
                                  ("DQNGuard_all_directions", "DQN-IDS-style_all_directions", "VarMax_all_directions")):
