@@ -1,0 +1,31 @@
+target,target_name,rep,replication_name,selected_geometry,selected_surrogate,selected_uf1,ideal_surrogate,ideal_uf1,selected_rank,regret,is_max
+PA1,Scan,p0t0,Reference,Feature geometry,Hop,0.8000830009452885,Hop,0.8000830009452885,1,0.0,false
+PA1,Scan,p1t0,Partition 1,Feature geometry,Hop,0.8698468534168419,Hop,0.8698468534168419,1,0.0,false
+PA1,Scan,p2t0,Partition 2,Feature geometry,Hop,0.9335258939831578,Hop,0.9335258939831578,1,0.0,false
+PA1,Scan,p3t0,Partition 3,Feature geometry,Hop,0.906170257268354,Hop,0.906170257268354,1,0.0,false
+PA1,Scan,p4t0,Partition 4,Feature geometry,Hop,0.9426122037317196,Hop,0.9426122037317196,1,0.0,false
+PA1,Scan,p0t1,Alternate seed,Feature geometry,Hop,0.9593683958690538,Hop,0.9593683958690538,1,0.0,false
+PA2,Burst,p0t0,Reference,Confidence geometry,Replay,0.984758990646242,Replay,0.984758990646242,1,0.0,false
+PA2,Burst,p1t0,Partition 1,Confidence geometry,Replay,0.9831602961931828,Replay,0.9831602961931828,1,0.0,false
+PA2,Burst,p2t0,Partition 2,Confidence geometry,Replay,0.9864707706621182,Replay,0.9864707706621182,1,0.0,false
+PA2,Burst,p3t0,Partition 3,Confidence geometry,Sustain,0.9140660521638492,Replay,0.9837390514124404,2,0.06967299924859127,false
+PA2,Burst,p4t0,Partition 4,Confidence geometry,Replay,0.987024070446302,Replay,0.987024070446302,1,0.0,false
+PA2,Burst,p0t1,Alternate seed,Confidence geometry,Replay,0.98287922705314,Replay,0.98287922705314,1,0.0,false
+PA3,Sustain,p0t0,Reference,Confidence geometry,Replay,0.9834358549142868,Burst,0.987175513366912,3,0.0037396584526252497,false
+PA3,Sustain,p1t0,Partition 1,Confidence geometry,Scan,0.985850150777082,Hop,0.988966239407396,2,0.0031160886303139845,false
+PA3,Sustain,p2t0,Partition 2,Confidence geometry,Replay,0.9367788070859744,Replay,0.9367788070859744,1,0.0,false
+PA3,Sustain,p3t0,Partition 3,Confidence geometry,Replay,0.8968895214970486,Scan,0.9880657160570364,4,0.09117619455998782,false
+PA3,Sustain,p4t0,Partition 4,Confidence geometry,Replay,0.9847835322287876,Replay,0.9847835322287876,1,0.0,false
+PA3,Sustain,p0t1,Alternate seed,Confidence geometry,Replay,0.9416876194307552,Scan,0.9875108916642464,3,0.04582327223349125,false
+PA4,Hop,p0t0,Reference,Feature geometry,Scan,0.5237947122861586,Scan,0.5237947122861586,1,0.0,false
+PA4,Hop,p1t0,Partition 1,Confidence geometry,Replay,0.5916445303066892,Scan,0.886318628070619,3,0.29467409776392983,true
+PA4,Hop,p2t0,Partition 2,Confidence geometry,Scan,0.961582410654478,Scan,0.961582410654478,1,0.0,false
+PA4,Hop,p3t0,Partition 3,Confidence geometry,Scan,0.9538578214185924,Scan,0.9538578214185924,1,0.0,false
+PA4,Hop,p4t0,Partition 4,Feature geometry,Scan,0.898533724340176,Scan,0.898533724340176,1,0.0,false
+PA4,Hop,p0t1,Alternate seed,Confidence geometry,Scan,0.9754837699818036,Scan,0.9754837699818036,1,0.0,false
+PA8,Replay,p0t0,Reference,Feature geometry,Hop,0.9738869278623944,Burst,0.9792627621225628,2,0.005375834260168411,false
+PA8,Replay,p1t0,Partition 1,Confidence geometry,Sustain,0.8099936346276257,Burst,0.9643776402397092,3,0.15438400561208343,false
+PA8,Replay,p2t0,Partition 2,Confidence geometry,Sustain,0.9318961293483586,Burst,0.9855516552566764,2,0.05365552590831779,false
+PA8,Replay,p3t0,Partition 3,Confidence geometry,Sustain,0.836353979950873,Burst,0.9716999570026972,2,0.13534597705182416,false
+PA8,Replay,p4t0,Partition 4,Confidence geometry,Sustain,0.9587222321304718,Burst,0.9858516164043724,2,0.027129384273900548,false
+PA8,Replay,p0t1,Alternate seed,Confidence geometry,Sustain,0.9167422680412372,Burst,0.9754403662605726,3,0.05869809821933547,false
