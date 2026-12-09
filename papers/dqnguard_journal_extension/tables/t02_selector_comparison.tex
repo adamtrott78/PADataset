@@ -1,0 +1,15 @@
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Selector & Unknown F1 & Known rejection & OSR macro-F1 & Top-1 & Top-2 & Mean regret \\
+\midrule
+Uniform random surrogate expectation & 0.6975 & 0.0557 & 0.8037 & -- & -- & 0.2443 \\
+Surrogate-recall selector & 0.8289 & 0.0580 & 0.8585 & 10/30 & 22/30 & 0.1129 \\
+Confidence-space geometry & 0.8534 & 0.0571 & 0.8707 & 10/30 & 22/30 & 0.0884 \\
+Feature-space geometry & 0.8285 & 0.0549 & 0.8532 & 12/30 & 19/30 & 0.1133 \\
+\textbf{Geometry-adaptive surrogate selection} & 0.9104 $\pm$ 0.1093 & 0.0562 $\pm$ 0.0060 & 0.9039 $\pm$ 0.0718 & 18/30 & 24/30 & 0.0314 \\
+\quad 95\% confidence interval & $[0.8696, 0.9512]$ & $[0.0539, 0.0584]$ & $[0.8771, 0.9307]$ & -- & -- & -- \\
+Geometry selector upper bound$^\dagger$ & 0.9278 & 0.0562 & 0.9163 & 20/30 & 28/30 & 0.0140 \\
+Ideal surrogate upper bound$^\dagger$ & 0.9418 & 0.0553 & 0.9321 & 30/30 & 30/30 & 0.0000 \\
+\bottomrule
+\multicolumn{7}{@{}l}{\footnotesize $^\dagger$ Retrospective upper bound; uses held-out outcomes.}\\
+\end{tabular}

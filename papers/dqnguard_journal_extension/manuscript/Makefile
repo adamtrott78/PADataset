@@ -6,15 +6,14 @@ OUT=build
 all: manuscript
 
 assets:
-	python3 ../figures/make_f01_dqnguard_allseed_ts_uf1.py
-	python3 ../figures/make_f02_comparator_directional_uf1.py
-	python3 ../figures/make_f05_geometry_adaptive_regime.py
-	python3 ../figures/make_f06_residual_risk_matrix.py
-	python3 ../tables/make_core_tables.py
-	cd ../figures && pdflatex -interaction=nonstopmode -halt-on-error hero_dqnguard_geometry_pipeline_v2.tex
+	python3 ../tables/make_final_tables.py
+	@test -s ../figures/hero_dqnguard_geometry_pipeline_v4.pdf
+	@test -s ../figures/fig02_surrogate_dependence.pdf
+	@test -s ../figures/fig03_geometry_adaptive_regime.pdf
+	@test -s ../figures/fig04_residual_risk.pdf
 
 hero:
-	cd ../figures && pdflatex -interaction=nonstopmode -halt-on-error hero_dqnguard_geometry_pipeline.tex
+	cd ../figures && pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error hero_dqnguard_geometry_pipeline_v4.tex
 
 manuscript:
 	mkdir -p $(OUT)
