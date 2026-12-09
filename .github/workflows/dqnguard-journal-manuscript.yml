@@ -80,3 +80,25 @@ jobs:
             papers/dqnguard_journal_extension/manuscript/build/main.log
             papers/dqnguard_journal_extension/manuscript/build/main.bbl
           if-no-files-found: error
+
+      - name: Stage and test standalone Overleaf source
+        run: |
+          set -Eeuo pipefail
+          src="$RUNNER_TEMP/dqnguard-overleaf-source"
+          test_dir="$(mktemp -d "$RUNNER_TEMP/dqnguard-overleaf-test.XXXXXXXX")"
+          python3 ../tools/stage_overleaf.py "$src"
+          cp -a "$src/." "$test_dir/"
+          cd "$test_dir"
+          latexmk -pdf -halt-on-error -interaction=nonstopmode -file-line-error -outdir=build main.tex
+          test -s build/main.pdf
+          pdfinfo build/main.pdf | grep '^Pages:'
+          if grep -E 'Citation .* undefined|Reference .* undefined|There were undefined references' build/main.log; then
+            exit 1
+          fi
+
+      - name: Upload Overleaf project ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: DQNGuard-Overleaf
+          path: ${{ runner.temp }}/dqnguard-overleaf-source/
+          if-no-files-found: error
