@@ -12,11 +12,11 @@ ROOT = FIGURES.parents[2]
 DATA = ROOT / "docs/experiments/multisurrogate_dqnguard/results"
 STEM = "fig03_geometry_adaptive_regime"
 TARGETS = {
-    "PA1": ("Scan", "#0072B2", "o"),
-    "PA2": ("Burst", "#E69F00", "s"),
-    "PA3": ("Sustain", "#009E73", "^"),
-    "PA4": ("Hop", "#D55E00", "D"),
-    "PA8": ("Replay", "#CC79A7", "p"),
+    "PA1": ("Scan", "#0072B2"),
+    "PA2": ("Burst", "#E69F00"),
+    "PA3": ("Sustain", "#009E73"),
+    "PA4": ("Hop", "#D55E00"),
+    "PA8": ("Replay", "#CC79A7"),
 }
 REPS = {
     "p0t0": "Reference", "p1t0": "Partition 1", "p2t0": "Partition 2",
@@ -144,16 +144,14 @@ def draw(rows, low, high, refit, out):
         ax.set_axisbelow(True)
         ax.spines[["top", "right"]].set_visible(False)
 
-        for target, (name, color, marker) in TARGETS.items():
+        for target, (_, color) in TARGETS.items():
             for row in (r for r in rows if r["target"] == target):
                 x = float(row["confidence_margin"])
                 y = float(row["feature_minus_confidence_uf1"])
                 error = row["strict_switching_error"] == "true"
-                if error:
-                    ax.scatter(x, y, marker=marker, s=56, facecolor="none", edgecolor=error_edge,
-                               linewidth=1.55, zorder=5)
-                ax.scatter(x, y, marker=marker, s=24, facecolor=color, edgecolor=edge,
-                           linewidth=0.45, zorder=6 if error else 4)
+                ax.scatter(x, y, marker="o", s=32, facecolor=color,
+                           edgecolor=error_edge if error else edge,
+                           linewidth=1.10, zorder=5 if error else 4)
 
         for row in rows:
             key = (row["target"], row["rep"])
@@ -181,12 +179,12 @@ def draw(rows, low, high, refit, out):
         ax.set_xlabel("Confidence-geometry margin (log scale)")
         ax.set_ylabel("Feature minus confidence Unknown F1")
         handles = [
-            Line2D([], [], marker=marker, color="none", markerfacecolor=color,
-                   markeredgecolor=edge, markeredgewidth=0.55, markersize=5, label=name)
-            for name, color, marker in TARGETS.values()
+            Line2D([], [], marker="o", color="none", markerfacecolor=color,
+                   markeredgecolor=edge, markeredgewidth=1.10, markersize=32**0.5, label=name)
+            for name, color in TARGETS.values()
         ]
-        handles.append(Line2D([], [], marker="o", color="none", markerfacecolor="none",
-                              markeredgecolor=error_edge, markeredgewidth=1.5, markersize=6,
+        handles.append(Line2D([], [], marker="o", color="none", markerfacecolor="#97a4af",
+                              markeredgecolor=error_edge, markeredgewidth=1.10, markersize=32**0.5,
                               label="Switching error"))
         fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.540, 0.07),
                    ncol=6, frameon=False, fontsize=7.5, columnspacing=1.2, handletextpad=0.4)
