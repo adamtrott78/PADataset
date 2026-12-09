@@ -122,8 +122,9 @@ def draw(rows, low, high, refit, out):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
+    from matplotlib.ticker import MultipleLocator
 
-    edge, error_edge = "#242c36", "#8b1232"
+    edge, error_edge = "#242c36", "#ba2548"
     with plt.rc_context({
         "font.family": "DejaVu Sans", "font.size": 8, "pdf.fonttype": 42,
         "ps.fonttype": 42, "axes.linewidth": 0.55, "axes.labelsize": 8.5,
@@ -136,11 +137,14 @@ def draw(rows, low, high, refit, out):
         ax.set_ylim(-0.79, 0.43)
         ax.set_xticks([3, 5, 10, 20, 40, 80, 160, 320],
                       ["3", "5", "10", "20", "40", "80", "160", "320"])
-        ax.set_yticks([-0.75, -0.5, -0.25, 0, 0.25])
+        ax.yaxis.set_major_locator(MultipleLocator(0.20))
+        ax.yaxis.set_minor_locator(MultipleLocator(0.10))
+        ax.tick_params(axis="y", which="minor", length=2, color="#aeb8c4")
         ax.axvspan(low, high, color="#b8cce4", alpha=0.55, zorder=0)
         ax.axvline(refit, color="#243b56", linestyle=(0, (4, 3)), linewidth=0.9, zorder=2)
         ax.axhline(0, color="#737e89", linewidth=0.65, zorder=1)
-        ax.grid(axis="y", color="#e2e6eb", linewidth=0.55)
+        ax.grid(axis="y", which="major", color="#dae1e8", linewidth=0.55)
+        ax.grid(axis="y", which="minor", color="#edf0f4", linewidth=0.45)
         ax.set_axisbelow(True)
         ax.spines[["top", "right"]].set_visible(False)
 
