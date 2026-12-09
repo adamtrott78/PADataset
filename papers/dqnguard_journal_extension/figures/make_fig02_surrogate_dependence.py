@@ -113,7 +113,7 @@ def export_plot(rows, out):
         "xtick.labelsize": 7.5, "ytick.labelsize": 7.5,
     }):
         fig = plt.figure(figsize=(7.16, 3.15), facecolor="white")
-        # Explicit positions keep the square matrix, scale, and range display
+        # Explicit positions keep the square matrix, scale, and dot plot
         # separated at the final IEEE print width.
         heat = fig.add_axes((0.145, 0.21, 0.308, 0.70))
         cax = fig.add_axes((0.466, 0.21, 0.013, 0.70))
@@ -158,7 +158,6 @@ def export_plot(rows, out):
             group = [r for r in rows if r["target"] == target]
             values = [float(r["uf1_mean"]) for r in group]
             color = PA[target][1]
-            ranges.vlines(i, min(values), max(values), color=color, linewidth=1, zorder=2)
             ranges.scatter(
                 [i + (index[r["surrogate"]] - 2) * 0.075 for r in group],
                 values, c=color, s=21, edgecolors="#222831", linewidths=0.45,

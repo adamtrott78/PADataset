@@ -3,12 +3,12 @@ The results are organized around the four research questions. RQ1 characterizes 
 \subsection{RQ1: Surrogate Identity Produces Structured Transfer Variability}
 \label{subsec:rq1_results}
 
-Fig.~\ref{fig:surrogate_dependence} reports DQNGuard target--surrogate transfer. Rows are held-out target unknowns, columns are candidate surrogates, and cells report mean Unknown F1 across the six robustness replications defined in Section~\ref{subsec:complete_ts_design}. The diagonal is omitted because a target unknown cannot also serve as its own surrogate. The accompanying summary shows the four candidate-surrogate means for each target.
+Fig.~\ref{fig:surrogate_dependence} reports DQNGuard target--surrogate transfer. In the heatmap on the left, rows are held-out target unknowns, columns are candidate surrogates, and cells report mean Unknown F1 across the six robustness replications defined in Section~\ref{subsec:complete_ts_design}. The diagonal is omitted because a target unknown cannot also serve as its own surrogate. The dot plot on the right shows the four candidate-surrogate means for each target, with one dot per candidate.
 
 \begin{figure*}[t]
     \centering
     \includegraphics[width=0.96\textwidth]{fig02_surrogate_dependence.pdf}
-    \caption{Surrogate dependence in DQNGuard. The target--surrogate matrix reports mean Unknown F1 across six robustness replications. Higher values indicate stronger transfer from the column surrogate to the row target, and bold entries mark the best surrogate for each target. The accompanying candidate-surrogate means show the available selection range.}
+    \caption{Surrogate dependence in DQNGuard. Left: target--surrogate heatmap of mean Unknown F1 across six robustness replications. Bold entries mark the best surrogate for each target. Right: per-target surrogate dot plot, with one dot for each of the four eligible surrogate means. The vertical spread shows how much performance varies with surrogate choice.}
     \label{fig:surrogate_dependence}
 \end{figure*}
 
