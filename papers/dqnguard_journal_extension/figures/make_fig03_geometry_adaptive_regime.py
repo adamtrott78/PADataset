@@ -123,7 +123,7 @@ def draw(rows, low, high, refit, out):
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
 
-    edge, error_edge = "#242c36", "#d64219"
+    edge, error_edge = "#242c36", "#8b1232"
     with plt.rc_context({
         "font.family": "DejaVu Sans", "font.size": 8, "pdf.fonttype": 42,
         "ps.fonttype": 42, "axes.linewidth": 0.55, "axes.labelsize": 8.5,
@@ -183,7 +183,7 @@ def draw(rows, low, high, refit, out):
                    markeredgecolor=edge, markeredgewidth=1.10, markersize=32**0.5, label=name)
             for name, color in TARGETS.values()
         ]
-        handles.append(Line2D([], [], marker="o", color="none", markerfacecolor="#97a4af",
+        handles.append(Line2D([], [], marker="o", color="none", markerfacecolor="none",
                               markeredgecolor=error_edge, markeredgewidth=1.10, markersize=32**0.5,
                               label="Switching error"))
         fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.540, 0.07),
